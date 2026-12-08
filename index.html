@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0B3D2E">
+  <meta name="description" content="Joyce Family / Muintir Seoighe — Irish roadmap to July 2027. A draft Connacht Irish learning plan with 25 milestones.">
+  <title>Joyce Family / Muintir Seoighe — Irish Roadmap to Ireland, July 2027</title>
+  <link rel="icon" href="assets/crest_white.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,650;1,8..60,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#north-star">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <div class="brand">
+        <img src="assets/crest_white.png" width="1400" height="2243" alt="Joyce family crest">
+        <div>
+          <p class="kicker">The Joyce Family · Muintir Seoighe</p>
+          <h1>Irish Roadmap to Ireland, July&nbsp;2027</h1>
+          <p class="deck">From first words to giving it a shot, Dec 2026 to July 2027</p>
+        </div>
+      </div>
+      <svg class="braid" viewBox="0 0 240 14" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <pattern id="braid" width="24" height="14" patternUnits="userSpaceOnUse">
+            <path d="M0 7 C6 1 12 1 12 7 S18 13 24 7" fill="none" stroke="#E3A72F" stroke-width="1.6"></path>
+            <path d="M0 7 C6 13 12 13 12 7 S18 1 24 7" fill="none" stroke="#1F8A5B" stroke-width="1.6"></path>
+          </pattern>
+        </defs>
+        <rect width="240" height="14" fill="url(#braid)"></rect>
+      </svg>
+      <p class="header-meta">DRAFT for Mr. Joyce's edits · Dec 8, 2026 to July 2027 · about 30 weeks · Connacht Irish</p>
+      <p class="header-progress" id="header-progress" aria-hidden="true">0 of 25 milestones done, 25 remaining.</p>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <nav class="toc" aria-label="On this page">
+      <a href="#north-star">North star</a>
+      <a href="#journey">Map</a>
+      <a href="#smart-goal">SMART goal</a>
+      <a href="#expectations">What is realistic</a>
+      <a href="#roadmap">At a glance</a>
+      <a href="#phase-plans">Phase goals</a>
+      <a href="#week">A typical week</a>
+      <a href="#resources">Resources</a>
+      <a href="#dialect">Dialect</a>
+      <a href="#people">Real people</a>
+      <a href="#grammar">Grammar</a>
+      <a href="#faith">Faith</a>
+      <a href="#checks">Checks</a>
+      <a href="#phrases">Phrases</a>
+      <a href="#after">After July 2027</a>
+      <a href="#open">To confirm</a>
+      <a href="#links">Links</a>
+    </nav>
+
+    <main>
+      <div class="callout">
+        <p><strong>DRAFT</strong> for Mr. Joyce's edits. Written Dec 8, 2026. Every Irish phrase is a draft to check with Cormac. Anything not confirmed is marked.</p>
+      </div>
+
+      <section id="north-star">
+        <h2>North star</h2>
+        <hr class="rule">
+        <blockquote>
+          <p>If I find a native speaker, I want to give it a shot.</p>
+          <footer>Mr. Joyce</footer>
+        </blockquote>
+        <p>Everything builds toward being ready and willing to try a simple conversation in Irish whenever the chance comes up. It is not a scheduled meeting. Success is making the attempt, even if the other person answers in English.</p>
+      </section>
+
+      <section id="journey">
+        <div class="section-head">
+          <h2>Journey map</h2>
+          <div class="view-switch" role="group" aria-label="Map view">
+            <button type="button" data-view="all" aria-pressed="true">All Ireland</button>
+            <button type="button" data-view="connacht" aria-pressed="false">Connacht</button>
+          </div>
+        </div>
+        <hr class="rule">
+        <p>A general map of Ireland. Official Gaeltacht areas can be shown or hidden. Connacht is shaded as the dialect region for this plan. The shade is a simplified shape, not an official boundary. The milestones below belong to the learning phases. The dates are learning dates.</p>
+        <div class="journey-layout">
+        <div class="map-column">
+        <label class="toggle">
+          <input id="gael-toggle" type="checkbox" checked>
+          Show Gaeltacht areas
+        </label>
+        <figure>
+          <div class="map-frame" id="map-frame">
+            <svg id="map" role="img" aria-label="Map of Ireland with Connacht shaded and official Gaeltacht areas marked"></svg>
+          </div>
+          <p id="map-status" class="map-status" role="status">Loading map.</p>
+          <figcaption>
+            <ul class="legend">
+              <li><span class="swatch connacht" aria-hidden="true"></span>Connacht, the dialect region (simplified)</li>
+              <li><span class="swatch gael" aria-hidden="true"></span>Official Gaeltacht (Tailte Éireann boundary data, simplified)</li>
+            </ul>
+          </figcaption>
+        </figure>
+        </div>
+        <div class="panel-column">
+        <div id="progress-block" class="progress-block" aria-live="polite">
+          <p id="progress">0 of 25 milestones done, 25 remaining.</p>
+        </div>
+        <p id="save-note" class="fine"></p>
+
+        <div class="phase-switch" role="group" aria-label="Phase">
+          <button type="button" data-phase="0">0 Sounds</button>
+          <button type="button" data-phase="1">1 Foundations</button>
+          <button type="button" data-phase="2">2 Past and present</button>
+          <button type="button" data-phase="3">3 Scenarios</button>
+          <button type="button" data-phase="4">4 Rehearse</button>
+        </div>
+        <div id="phase-list"></div>
+        <div class="tick-tools">
+          <button type="button" id="export-ticks">Export ticks</button>
+          <label class="btn">Import ticks
+            <input id="import-file" type="file" accept="application/json,.json">
+          </label>
+          <button type="button" id="clear-ticks">Clear all ticks</button>
+        </div>
+        <p id="tick-message" role="status" hidden></p>
+        <p class="fine">Map: Natural Earth coastline (public domain). Gaeltacht boundaries © Tailte Éireann, CC BY 4.0, simplified for display. The official map decides any boundary question. Connacht is shaded only to show the dialect region.</p>
+        </div>
+        </div>
+      </section>
+
+      <section id="smart-goal">
+        <h2>The SMART goal</h2>
+        <hr class="rule">
+        <h3>Specific</h3>
+        <p>By the end of June 2027, start and keep going a slow, simple exchange in Irish of two to three minutes: greet, give his name and where he is from, say he is learning, ask two or three simple questions, and ask for a repeat or slower speech.</p>
+        <h3>Measurable</h3>
+        <p>In a final role-play with Cormac he does all of those tasks in Irish, using phrases like "Arís, le do thoil" as needed, and records a two-minute talk without reading it, compared with his December and monthly recordings. No scores.</p>
+        <h3>Achievable</h3>
+        <p>About 4.5 hours a week for about 30 weeks, roughly 140 hours (my estimate). Target: low end of A2 on familiar topics only.</p>
+        <h3>Relevant</h3>
+        <p>It serves his wish to try, and his faith. It is a goal about trying, not fluency.</p>
+        <h3>Time-bound</h3>
+        <p>Phase checks Dec 27, Feb 28, Apr 25, Jun 15; a recording on the last Sunday of each month; final check Jun 27, 2027.</p>
+      </section>
+
+      <details class="fold" id="expectations">
+        <summary><h2>What is realistic</h2></summary>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Level</th><th>Meaning</th><th>When</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>A1</td>
+                <td>Introduce himself, ask and answer very simple questions, slow speech</td>
+                <td>By about Mar 2027</td>
+              </tr>
+              <tr>
+                <td>A2 (low)</td>
+                <td>Short practised exchanges on food, directions, and everyday topics</td>
+                <td>By late Jun 2027 if the plan holds</td>
+              </tr>
+              <tr>
+                <td>B1</td>
+                <td>Cope with most everyday situations, describe experiences</td>
+                <td>Not realistic by July</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>From zero, about 30 weeks at this pace most likely reaches the low end of A2. That is not fluency. Real speech in a Gaeltacht will often be too fast, and many speakers will answer in English; that is normal. No reliable source for hours per level in Irish, so 140 hours is a rough guide. Mr. Joyce did a lot of Duolingo Irish years ago; some will likely return, but the plan assumes square one.</p>
+      </details>
+
+      <details class="fold" id="roadmap">
+        <summary><h2>Roadmap at a glance</h2></summary>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Phase</th><th>Dates</th><th>Level</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>0 Sounds</td><td>Dec 8 to Dec 31</td><td>Start of A1</td></tr>
+              <tr><td>1 Foundations</td><td>Jan 1 to Feb 28</td><td>A1</td></tr>
+              <tr><td>2 Past and present</td><td>Mar 1 to Apr 30</td><td>A1 toward A2</td></tr>
+              <tr><td>3 Scenarios</td><td>May 1 to Jun 15</td><td>Low A2</td></tr>
+              <tr><td>4 Rehearse</td><td>Jun 16 to July 2027</td><td>Low A2, consolidated</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <details class="fold" id="phase-plans">
+        <summary><h2>Phase goals</h2></summary>
+        <h3>Phase 0: sounds (Dec 8 to Dec 31)</h3>
+        <ul>
+          <li>Goal: by Dec 31, read simple Irish words aloud with the right broad and slender sounds and say 10 set phrases.</li>
+          <li>Grammar: spelling and sound only; no tenses.</li>
+          <li>Thread: hear the first line of the Ár nAthair.</li>
+          <li>Check: Dec 27 one-minute baseline recording and first self-assessment chat.</li>
+        </ul>
+        <h3>Phase 1: foundations (Jan 1 to Feb 28)</h3>
+        <ul>
+          <li>Goal: introduce himself in about eight sentences and answer five simple questions in a slow role-play.</li>
+          <li>Grammar: the copula (is) against tá, séimhiú basics, numbers 1 to 20, days and times.</li>
+          <li>Thread: introduce himself and where he is from; Sé do bheatha, a Mhuire.</li>
+          <li>Check: Feb 28, plus the monthly two-minute recording from January.</li>
+        </ul>
+        <h3>Phase 2: past and present (Mar 1 to Apr 30)</h3>
+        <ul>
+          <li>Goal: talk about the past in about eight simple sentences; order a drink and a meal in a short role-play.</li>
+          <li>Grammar: present and past tenses, urú basics, prepositional pronouns (agam, agat, liom, leat).</li>
+          <li>Thread: Glory Be.</li>
+          <li>Optional: an in-person beginner intensive, if he chooses one.</li>
+          <li>Check: Apr 25.</li>
+        </ul>
+        <h3>Phase 3: scenarios (May 1 to Jun 15)</h3>
+        <ul>
+          <li>Goal: three role-plays of two to three minutes each (pub, B&B, directions), mostly in Irish, repeat/slower lines allowed.</li>
+          <li>Grammar: future tense, more prepositional pronouns, numbers with nouns and prices, the genitive through place names.</li>
+          <li>Thread: Mass responses and prayers.</li>
+          <li>Check: Jun 15.</li>
+        </ul>
+        <h3>Phase 4: rehearse and settle (Jun 16 to July 2027)</h3>
+        <ul>
+          <li>Goal: the final check on Jun 27, with all tasks from the SMART goal.</li>
+          <li>No new grammar; reuse what is known and rehearse the opener An bhfuil cead agam beagán Gaeilge a labhairt leat? (draft, see phrases).</li>
+          <li>Plan for an English reply: thank them, try one more line, and let it go if they prefer English.</li>
+          <li>Do not cram. Rest is part of the plan.</li>
+        </ul>
+      </details>
+
+      <details class="fold" id="week">
+        <summary><h2>A typical week</h2></summary>
+        <p>About 4 h 40 min.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Day</th><th>Min</th><th>What</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Mon</td><td>35</td><td>Duolingo 10, Cormac unit 25</td></tr>
+              <tr><td>Tue</td><td>30</td><td>Duolingo 10, Abair listen and repeat 20</td></tr>
+              <tr><td>Wed</td><td>35</td><td>Duolingo 10, Cormac dialogue or grammar 25</td></tr>
+              <tr><td>Thu</td><td>30</td><td>Shadowing 15, native media 15</td></tr>
+              <tr><td>Fri</td><td>30</td><td>Duolingo 10, Cormac review 20</td></tr>
+              <tr><td>Sat</td><td>75</td><td>Textbook 30, Cormac role-play 45 (or a class)</td></tr>
+              <tr><td>Sun</td><td>45</td><td>Media 20, prayers 10, review or recording 15</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>A class adds 90 minutes, so drop the Saturday block that week. Miss a day and nothing resets; no streaks or points.</p>
+      </details>
+
+      <details class="fold" id="resources">
+        <summary><h2>Resources and roles</h2></summary>
+        <div class="rows">
+          <article class="row">
+            <div class="lead">40 min</div>
+            <div>
+              <h3>Duolingo Irish</h3>
+              <p>Vocabulary and habit supplement only; fixed 10 minutes on four days; no streaks or XP.</p>
+            </div>
+          </article>
+          <article class="row">
+            <div class="lead">115 min</div>
+            <div>
+              <h3>Cormac chats</h3>
+              <p>Structured units, dialogues, corrections, role-plays, monthly self-assessment. Cormac cannot judge pronunciation reliably.</p>
+            </div>
+          </article>
+          <article class="row">
+            <div class="lead">45 min</div>
+            <div>
+              <h3>Connacht audio from Abair.ie</h3>
+              <p>45 min/week (with prayers): ga_CO_pmc_piper voice; synthetic, so check sounds against real recordings.</p>
+            </div>
+          </article>
+          <article class="row">
+            <div class="lead">35 min</div>
+            <div>
+              <h3>Native media</h3>
+              <p>Raidió na Gaeltachta, TG4 and Cúla4, Tuairisc.ie, Gaeilge Weekly podcast.</p>
+            </div>
+          </article>
+          <article class="row">
+            <div class="lead">30 min</div>
+            <div>
+              <h3>Textbook</h3>
+              <p>Learning Irish by Mícheál Ó Siadhail (Connemara, Cois Fharraige); grammar-heavy, own spelling in places.</p>
+            </div>
+          </article>
+          <article class="row">
+            <div class="lead">Optional</div>
+            <div>
+              <h3>A class or circle</h3>
+              <p>People matter more than any app or bot.</p>
+            </div>
+          </article>
+        </div>
+      </details>
+
+      <details class="fold" id="dialect">
+        <summary><h2>Dialect</h2></summary>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Source</th><th>Dialect</th><th>Use</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Duolingo</td><td>An Caighdeán (written standard)</td><td>Vocabulary only; do not copy its sounds</td></tr>
+              <tr><td>Cormac</td><td>Connacht</td><td>Flags standard versus Connacht forms</td></tr>
+              <tr><td>Abair voice</td><td>Connacht (sub-dialect unknown)</td><td>Sound model, then check Teanglann</td></tr>
+              <tr><td>Ó Siadhail</td><td>Connemara (Cois Fharraige)</td><td>Grammar spine</td></tr>
+              <tr><td>RnaG and TG4</td><td>Mixed Gaeltacht Irish</td><td>Hearing Ulster or Munster is normal</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li>Duolingo's course notes say it teaches the written standard. A 2024 post on a Connemara-Irish learner blog says its native audio was replaced by AI voices that do not make broad and slender distinctions; older reports say a Connacht speaker recorded it. Current state not confirmed from Duolingo itself: use it for words, not sounds.</li>
+          <li>The Mayo Gaeltacht has its own local Irish. How it differs from Connemara is not described here (nothing invented); ask local speakers.</li>
+          <li>Cormac will say which dialect a form belongs to, or that it is unsure.</li>
+        </ul>
+      </details>
+
+      <details class="fold" id="people">
+        <summary><h2>Real people</h2></summary>
+        <p>Class times on Irish sites are Irish time, about six hours ahead of Chicago.</p>
+        <div class="rows">
+          <article class="row">
+            <div class="lead">Chicago</div>
+            <div>
+              <h3>Na Gaeil Chicago, Irish American Heritage Center</h3>
+              <p>In-person and Zoom 14-week terms. Fall 2026 runs to mid-January; registration pages seen showed sales ended. Site says the spring term picks up where fall leaves off, so a beginner may have to wait. Email <a href="mailto:info@nagaeil.org">info@nagaeil.org</a>.</p>
+            </div>
+          </article>
+          <article class="row">
+            <div class="lead">Online</div>
+            <div>
+              <h3>Conradh na Gaeilge online classes</h3>
+              <p>Beginners 1 (A1.1) for complete beginners; Spring Term 2027 registration was open on the page; 10 weeks of 1.5 hours, €150 per term. Spring days and times not seen.</p>
+            </div>
+          </article>
+          <article class="row">
+            <div class="lead">Online</div>
+            <div>
+              <h3>Gael Linn online courses</h3>
+              <p>Beginners (A0 to A1), 10 weeks; only autumn 2026 dates and prices seen (€100 day, €120 evening).</p>
+            </div>
+          </article>
+          <article class="row">
+            <div class="lead">Free</div>
+            <div>
+              <h3>The Irish Hub, Ciorcal Cainte</h3>
+              <p>A free weekly Zoom conversation circle, all levels; next session date "coming soon".</p>
+            </div>
+          </article>
+          <article class="row">
+            <div class="lead">Connemara</div>
+            <div>
+              <h3>University of Galway, Carna intensive</h3>
+              <p>Beginner A1, Apr 26 to 30, 2027, €350 tuition, taught in Irish; payment due Mar 19, 2027; host family optional (€250 shared, €450 single). Takes a week off work; Mr. Joyce's call.</p>
+            </div>
+          </article>
+          <article class="row">
+            <div class="lead">Connemara</div>
+            <div>
+              <h3>Coláiste Naomh Éanna, Spiddal</h3>
+              <p>Adult beginner weeks Jul 4 to 11 and Jul 11 to 18, 2027, €400 per week for classes only, subject to demand.</p>
+            </div>
+          </article>
+          <article class="row">
+            <div class="lead">Course</div>
+            <div>
+              <h3>Scoil Acla</h3>
+              <p>Lists basic conversational and advanced adult Irish classes; no dates on the page; <a href="mailto:info@scoilacla.ie">info@scoilacla.ie</a>.</p>
+            </div>
+          </article>
+          <article class="row">
+            <div class="lead">Mayo</div>
+            <div>
+              <h3>Tourmakeady and Erris</h3>
+              <p>Community groups are listed by Mayo County Council; no verified adult beginner course in the Mayo Gaeltacht for July 2027 was found.</p>
+            </div>
+          </article>
+          </div>
+      </details>
+
+      <details class="fold" id="grammar">
+        <summary><h2>Grammar sequence</h2></summary>
+        <ol>
+          <li>Pronunciation and spelling: broad and slender (Phase 0)</li>
+          <li>The copula is against tá (Phase 1)</li>
+          <li>Séimhiú, then urú (Phases 1 and 2)</li>
+          <li>Present, past, then future tense (Phases 2 and 3)</li>
+          <li>Prepositional pronouns (Phases 2 and 3)</li>
+          <li>Numbers, 1 to 20 then with nouns (Phases 1 and 3)</li>
+          <li>The genitive, basics only, through place names (Phases 3 and 4)</li>
+        </ol>
+      </details>
+
+      <details class="fold" id="faith">
+        <summary><h2>Faith thread</h2></summary>
+        <p>Prayers run alongside lessons as prayer, not drills. Check each against a printed Irish prayer book; ask Cormac for the Connacht sound.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Prayer</th><th>Opening (draft)</th><th>From</th></tr>
+            </thead>
+            <tbody>
+              <tr><td lang="ga">Ár nAthair</td><td lang="ga">Ár nAthair atá ar neamh, go naofar d'ainm</td><td>Phase 0</td></tr>
+              <tr><td>Hail Mary</td><td lang="ga">Sé do bheatha, a Mhuire, atá lán de ghrásta, tá an Tiarna leat</td><td>Phase 1</td></tr>
+              <tr><td>Glory Be</td><td lang="ga">Glóir don Athair, agus don Mhac, agus don Spiorad Naomh</td><td>Phase 2</td></tr>
+              <tr><td>Mass responses</td><td>Wording to be checked against an Irish missal</td><td>Phase 3</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <details class="fold" id="checks">
+        <summary><h2>Milestone checks</h2></summary>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Date</th><th>Check</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Dec 27</td><td>Baseline recording and first self-assessment chat</td></tr>
+              <tr><td>Jan 31</td><td>Two-minute recording</td></tr>
+              <tr><td>Feb 28</td><td>Phase 1 check and recording</td></tr>
+              <tr><td>Mar 28</td><td>Two-minute recording</td></tr>
+              <tr><td>Apr 25</td><td>Phase 2 check and recording</td></tr>
+              <tr><td>May 30</td><td>Two-minute recording</td></tr>
+              <tr><td>Jun 15</td><td>Phase 3 check</td></tr>
+              <tr><td>Jun 27</td><td>Final check and recording</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li>Each check is a 10 to 15 minute self-assessment chat with Cormac against a can-do list (yes, partly, not yet); no score.</li>
+          <li>Compare each recording with the last for ease and sound, not perfection. Mistakes are normal.</li>
+          <li>Cormac cannot judge pronunciation reliably; if possible have a teacher or Irish speaker hear a recording once or twice before July 2027.</li>
+        </ul>
+      </details>
+
+      <details class="fold" id="phrases">
+        <summary><h2>Phrase priorities</h2></summary>
+        <ol>
+          <li>Hello and thank you: Dia duit; Go raibh maith agat.</li>
+          <li>Asking for help: Arís, le do thoil; Ní thuigim; Níos moille, le do thoil.</li>
+          <li>Where he stands: Tá mé ag foghlaim Gaeilge; Níl ach beagán Gaeilge agam.</li>
+          <li>The opener: An bhfuil cead agam beagán Gaeilge a labhairt leat? (draft, to check)</li>
+          <li>His name and where he is from.</li>
+          <li>Food and drink: Pionta, le do thoil.</li>
+          <li>Directions and prices: Cá bhfuil...? Numbers and times.</li>
+          <li>Mass and prayers.</li>
+          <li>Goodbye and thanks.</li>
+        </ol>
+      </details>
+
+      <details class="fold" id="after">
+        <summary><h2>After July 2027</h2></summary>
+        <p>Keep going at a lighter pace. Real speakers and community matter more than any app or bot: the best next step is a class or conversation circle with people (a Na Gaeil Chicago term or an online class). Cormac can keep practising with Mr. Joyce but is a tool, not a substitute for speakers. If a Gaeltacht week appealed, plan one for 2028.</p>
+      </details>
+
+      <details class="fold" id="open">
+        <summary><h2>To confirm or decide</h2></summary>
+        <ul>
+          <li>Mr. Joyce: whether to join a class (Conradh na Gaeilge or Na Gaeil) or a beginner intensive.</li>
+          <li>Not confirmed: spring 2027 class days, times and prices for Na Gaeil, Conradh na Gaeilge and Gael Linn.</li>
+          <li>The Gaeltacht areas on the map are simplified. The official map decides any boundary question.</li>
+          <li>Not confirmed: the current state of Duolingo's audio; the sub-dialect of the Abair voice.</li>
+          <li>The Fuaimeanna na Gaeilge site failed to load, so it is not listed. Only one podcast (Gaeilge Weekly) was verified.</li>
+          <li>Ticks on this page last only in the viewer's browser, and only if the viewer allows saving. To record progress on the page itself, tell Cormac.</li>
+        </ul>
+      </details>
+
+      <details class="fold" id="links">
+        <summary><h2>Links</h2></summary>
+        <ul class="link-list">
+          <li><a href="https://www.rte.ie/radio/rnag/">Raidió na Gaeltachta</a><span>RTÉ</span></li>
+          <li><a href="https://www.tg4.ie/ga">TG4</a><span>tg4.ie</span></li>
+          <li><a href="https://cula4.com/">Cúla4</a><span>cula4.com</span></li>
+          <li><a href="https://tuairisc.ie/">Tuairisc.ie</a><span>tuairisc.ie</span></li>
+          <li><a href="https://podcasts.apple.com/us/podcast/gaeilge-weekly/id1684909283">Gaeilge Weekly podcast</a><span>Apple Podcasts</span></li>
+          <li><a href="https://www.teanglann.ie/en/fuaim/">Teanglann pronunciation database</a><span>teanglann.ie</span></li>
+          <li><a href="https://abair.ie/">Abair.ie</a><span>abair.ie</span></li>
+          <li><a href="https://www.logainm.ie">Placenames Database of Ireland</a><span>logainm.ie</span></li>
+          <li><a href="https://yalebooks.yale.edu/book/9780300236675/learning-irish/">Learning Irish, Ó Siadhail</a><span>Yale University Press</span></li>
+          <li><a href="https://irish-american.org/irish-language-lessons">Irish language lessons, Chicago</a><span>irish-american.org</span></li>
+          <li><a href="https://www.nagaeil.org/">Na Gaeil Chicago</a><span>nagaeil.org</span></li>
+          <li><a href="https://cnag.ie/en/courses/location/online-classes.html">Conradh na Gaeilge online classes</a><span>cnag.ie</span></li>
+          <li><a href="https://www.gael-linn.ie/en/courses/online-courses/">Gael Linn online courses</a><span>gael-linn.ie</span></li>
+          <li><a href="https://www.theirishhub.ie/ciorcal-cainte">Ciorcal Cainte, The Irish Hub</a><span>theirishhub.ie</span></li>
+          <li><a href="https://events.universityofgalway.ie/acadamh/cursai/dianchursai/dianchursagaeilgecarna/">Carna intensive course</a><span>University of Galway</span></li>
+          <li><a href="https://colaistenaomheanna.ie/irish-language-courses/">Adult courses, Spiddal</a><span>colaistenaomheanna.ie</span></li>
+          <li><a href="https://scoilacla.ie/courses-workshops/">Scoil Acla courses</a><span>scoilacla.ie</span></li>
+          <li><a href="https://www.mayo.ie/en-ie/your-council/services/heritage-conservation/cultural-heritage/mayo-gaeltacht">Mayo Gaeltacht</a><span>mayo.ie</span></li>
+          <li><a href="https://www.mayo.ie/en-ie/your-council/services/oifig-na-gaeilge/irish-language-organisations">Irish language organisations in Mayo</a><span>mayo.ie</span></li>
+          <li><a href="https://data-osi.opendata.arcgis.com/datasets/8894ae74ccad4cc2a3ad2be169ab733c_1">Gaeltacht Areas, Ungeneralised 2024</a><span>Tailte Éireann</span></li>
+          <li><a href="https://gaeilgechonamara.com/why-not-duolingo-and-what-to-use-instead/">Why not Duolingo for Irish</a><span>Gaeilge Chonamara</span></li>
+        </ul>
+      </details>
+
+      <footer class="site-footer">
+        <p>Found by Grok Bot on Dec 8, 2026. Map: Natural Earth coastline (public domain); Gaeltacht boundaries © Tailte Éireann, CC BY 4.0, simplified. Crest: the Joyce family mark.</p>
+      </footer>
+    </main>
+  </div>
+  <noscript>
+    <p class="wrap">The map and the tick boxes need JavaScript. The rest of this page can be read without it.</p>
+  </noscript>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
