@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0B3D2E">
-  <meta name="description" content="Joyce Family / Muintir Seoighe — Irish roadmap to Ireland, July 2027. A draft learning plan in Connacht Irish, with the five-day route and 25 milestones.">
+  <meta name="description" content="Joyce Family / Muintir Seoighe — Irish roadmap to July 2027. A draft Connacht Irish learning plan with 25 milestones.">
   <title>Joyce Family / Muintir Seoighe — Irish Roadmap to Ireland, July 2027</title>
   <link rel="icon" href="assets/crest_white.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -44,7 +44,6 @@
       <a href="#journey">Map</a>
       <a href="#smart-goal">SMART goal</a>
       <a href="#expectations">What is realistic</a>
-      <a href="#trip">The trip</a>
       <a href="#roadmap">At a glance</a>
       <a href="#phase-plans">Phase goals</a>
       <a href="#week">A typical week</a>
@@ -52,11 +51,10 @@
       <a href="#dialect">Dialect</a>
       <a href="#people">Real people</a>
       <a href="#grammar">Grammar</a>
-      <a href="#heritage">Heritage</a>
       <a href="#faith">Faith</a>
       <a href="#checks">Checks</a>
       <a href="#phrases">Phrases</a>
-      <a href="#after">After the trip</a>
+      <a href="#after">After July 2027</a>
       <a href="#open">To confirm</a>
       <a href="#links">Links</a>
     </nav>
@@ -64,7 +62,6 @@
     <main>
       <div class="callout">
         <p><strong>DRAFT</strong> for Mr. Joyce's edits. Written Dec 8, 2026. Every Irish phrase is a draft to check with Cormac. Anything not confirmed is marked.</p>
-        <p>Note for publishing: this content names Mr. Joyce's family heritage and his private trip plan; review before making any copy public.</p>
       </div>
 
       <section id="north-star">
@@ -74,8 +71,7 @@
           <p>If I find a native speaker, I want to give it a shot.</p>
           <footer>Mr. Joyce</footer>
         </blockquote>
-        <p>Everything builds toward being ready and willing to try a simple conversation in Irish whenever the chance comes up on the trip. It is not a scheduled meeting. Success is making the attempt, even if the other person answers in English.</p>
-        <p>The why: Mr. Joyce's family is from Louisburgh (Cluain Cearbán), Co. Mayo, and his ancestors left during the Famine in the 1850s. Irish is part of that story. The Heritage thread states: his great-great-great-grandfather and that man's father emigrated during the Famine in the 1850s; nothing more is claimed about them.</p>
+        <p>Everything builds toward being ready and willing to try a simple conversation in Irish whenever the chance comes up. It is not a scheduled meeting. Success is making the attempt, even if the other person answers in English.</p>
       </section>
 
       <section id="journey">
@@ -83,11 +79,11 @@
           <h2>Journey map</h2>
           <div class="view-switch" role="group" aria-label="Map view">
             <button type="button" data-view="all" aria-pressed="true">All Ireland</button>
-            <button type="button" data-view="west" aria-pressed="false">West</button>
+            <button type="button" data-view="connacht" aria-pressed="false">Connacht</button>
           </div>
         </div>
         <hr class="rule">
-        <p>The learning path follows the trip route as a metaphor. Each stop holds the milestones and checkpoints of one phase. The dates are learning dates, not trip days. Select a stop on the map, or use the controls below.</p>
+        <p>A general map of Ireland. Official Gaeltacht areas can be shown or hidden. Connacht is shaded as the dialect region for this plan. The shade is a simplified shape, not an official boundary. The milestones below belong to the learning phases. The dates are learning dates.</p>
         <div class="journey-layout">
         <div class="map-column">
         <label class="toggle">
@@ -96,27 +92,20 @@
         </label>
         <figure>
           <div class="map-frame" id="map-frame">
-            <svg id="map" role="group" aria-label="Map of Ireland with the five-day route, the Gaeltacht areas, and the learning stops"></svg>
+            <svg id="map" role="img" aria-label="Map of Ireland with Connacht shaded and official Gaeltacht areas marked"></svg>
           </div>
           <p id="map-status" class="map-status" role="status">Loading map.</p>
           <figcaption>
             <ul class="legend">
+              <li><span class="swatch connacht" aria-hidden="true"></span>Connacht, the dialect region (simplified)</li>
               <li><span class="swatch gael" aria-hidden="true"></span>Official Gaeltacht (Tailte Éireann boundary data, simplified)</li>
-              <li><span class="swatch route" aria-hidden="true"></span>Five-day route</li>
-              <li><span class="swatch aran" aria-hidden="true"></span>Optional Aran crossing</li>
-              <li><span class="swatch roots" aria-hidden="true"></span>Louisburgh, family roots</li>
-              <li><span class="swatch empty" aria-hidden="true"></span>No milestones done</li>
-              <li><span class="swatch some" aria-hidden="true"></span>Some milestones done</li>
-              <li><span class="swatch done" aria-hidden="true"></span>All milestones at that stop done</li>
             </ul>
           </figcaption>
         </figure>
-        <p class="fine">Other points on the route, unlabelled: Minaun 53.9571, -10.0268; Keem 53.9672, -10.1929; Keel 53.9717, -10.0736; a Day 4 via-point near Louisburgh at 53.7759, -9.7699.</p>
         </div>
         <div class="panel-column">
         <div id="progress-block" class="progress-block" aria-live="polite">
           <p id="progress">0 of 25 milestones done, 25 remaining.</p>
-          <p id="phase-progress"></p>
         </div>
         <p id="save-note" class="fine"></p>
 
@@ -127,23 +116,7 @@
           <button type="button" data-phase="3">3 Scenarios</button>
           <button type="button" data-phase="4">4 Rehearse</button>
         </div>
-        <div class="stop-nav">
-          <button type="button" id="prev-stop">Previous stop</button>
-          <button type="button" id="next-stop">Next stop</button>
-          <label class="select-label">Stop
-            <select id="stop-select"></select>
-          </label>
-        </div>
-        <div class="stop-jump" id="stop-jump" role="group" aria-label="Stops"></div>
-
-        <article class="stop-panel" aria-labelledby="stop-title">
-          <p class="kicker-small" id="stop-kicker"></p>
-          <h3 id="stop-title"></h3>
-          <p id="offview" hidden></p>
-          <dl class="facts" id="stop-facts"></dl>
-          <ul class="phase-notes" id="phase-notes"></ul>
-          <ul class="ticks" id="ticks"></ul>
-        </article>
+        <div id="phase-list"></div>
         <div class="tick-tools">
           <button type="button" id="export-ticks">Export ticks</button>
           <label class="btn">Import ticks
@@ -152,7 +125,7 @@
           <button type="button" id="clear-ticks">Clear all ticks</button>
         </div>
         <p id="tick-message" role="status" hidden></p>
-        <p class="fine">A filled stop has all its milestones done; a dotted stop has some. The dashed circle is the optional Aran stop. Map: Natural Earth coastline (public domain). Gaeltacht boundaries © Tailte Éireann, CC BY 4.0, simplified for display. Stop positions and distances come from the trip map's coordinates, so they are approximate; the official map decides any boundary question.</p>
+        <p class="fine">Map: Natural Earth coastline (public domain). Gaeltacht boundaries © Tailte Éireann, CC BY 4.0, simplified for display. The official map decides any boundary question. Connacht is shaded only to show the dialect region.</p>
         </div>
         </div>
       </section>
@@ -161,13 +134,13 @@
         <h2>The SMART goal</h2>
         <hr class="rule">
         <h3>Specific</h3>
-        <p>By the end of June 2027, start and keep going a slow, simple exchange in Irish of two to three minutes: greet, give his name and where he is from, say his people are from Mayo, say he is learning, ask two or three simple questions, and ask for a repeat or slower speech.</p>
+        <p>By the end of June 2027, start and keep going a slow, simple exchange in Irish of two to three minutes: greet, give his name and where he is from, say he is learning, ask two or three simple questions, and ask for a repeat or slower speech.</p>
         <h3>Measurable</h3>
         <p>In a final role-play with Cormac he does all of those tasks in Irish, using phrases like "Arís, le do thoil" as needed, and records a two-minute talk without reading it, compared with his December and monthly recordings. No scores.</p>
         <h3>Achievable</h3>
         <p>About 4.5 hours a week for about 30 weeks, roughly 140 hours (my estimate). Target: low end of A2 on familiar topics only.</p>
         <h3>Relevant</h3>
-        <p>It serves the trip, the Mayo family story and his faith. It is a goal about trying, not fluency.</p>
+        <p>It serves his wish to try, and his faith. It is a goal about trying, not fluency.</p>
         <h3>Time-bound</h3>
         <p>Phase checks Dec 27, Feb 28, Apr 25, Jun 15; a recording on the last Sunday of each month; final check Jun 27, 2027.</p>
       </section>
@@ -187,43 +160,18 @@
               </tr>
               <tr>
                 <td>A2 (low)</td>
-                <td>Short practised exchanges on food, directions, family, the trip</td>
+                <td>Short practised exchanges on food, directions, and everyday topics</td>
                 <td>By late Jun 2027 if the plan holds</td>
               </tr>
               <tr>
                 <td>B1</td>
-                <td>Cope with most travel situations, describe experiences</td>
+                <td>Cope with most everyday situations, describe experiences</td>
                 <td>Not realistic by July</td>
               </tr>
             </tbody>
           </table>
         </div>
         <p>From zero, about 30 weeks at this pace most likely reaches the low end of A2. That is not fluency. Real speech in a Gaeltacht will often be too fast, and many speakers will answer in English; that is normal. No reliable source for hours per level in Irish, so 140 hours is a rough guide. Mr. Joyce did a lot of Duolingo Irish years ago; some will likely return, but the plan assumes square one.</p>
-      </details>
-
-      <details class="fold" id="trip">
-        <summary><h2>Where Irish may come up</h2></summary>
-        <p>Read (read only) from the private GitHub project gojohn-1-1/ireland-trip-map. Five-day driving route in July 2027; exact calendar dates were not in the files read.</p>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>Day</th><th>Route</th><th>Irish angle</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>1</td><td>Dublin, Dunguaire Castle, Salthill (Galway)</td><td>Galway base, nights 1 and 2</td></tr>
-              <tr><td>2</td><td>Galway; Aran Islands via Rossaveal is an alternative</td><td>Aran is inside the Gaeltacht</td></tr>
-              <tr><td>3</td><td>Kylemore, Leenane, Doolough, Louisburgh, Westport</td><td>Connemara; Louisburgh passed</td></tr>
-              <tr><td>4</td><td>Louisburgh, Achill Island, back to Westport</td><td>Achill Sound is at the Gaeltacht edge</td></tr>
-              <tr><td>5</td><td>Knock, then Shannon Airport</td><td>Knock Shrine</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <ul>
-          <li>Louisburgh is not in the official Gaeltacht. Mayo County Council lists the Mayo Gaeltacht as Tourmakeady, parts of Achill Island, and the Erris peninsula; the 2022 designation names the Achill electoral divisions Acaill, An Corrán and Dumha Éige. Most daily life in Louisburgh is in English.</li>
-          <li>Boundary check results as in the stops table; coordinates approximate; indicative only. Rossaveal and Dún Aonghasa test inside. Achill Sound and Minaun are on the boundary edge. Salthill is about 1 km outside, Leenane and Keel about 3 km, Kylemore about 5 km, Keem about 10 km, Doolough about 11 km, Louisburgh and Westport about 12 km, Dunguaire about 17 km, Knock about 27 km, Dublin about 46 km, and Shannon about 56 km. The official map decides any boundary question.</li>
-          <li>Irish was widely spoken in the west of Ireland in the 1850s (general background, not sourced here). Whether Mr. Joyce's own ancestors spoke it is likely but not proven; the page does not assume it.</li>
-          <li>Achill Sound and Minaun are the stops closest to Gaeltacht ground on the Mayo leg. Aran on Day 2 is a second chance to hear Irish.</li>
-        </ul>
       </details>
 
       <details class="fold" id="roadmap">
@@ -238,7 +186,7 @@
               <tr><td>1 Foundations</td><td>Jan 1 to Feb 28</td><td>A1</td></tr>
               <tr><td>2 Past and present</td><td>Mar 1 to Apr 30</td><td>A1 toward A2</td></tr>
               <tr><td>3 Scenarios</td><td>May 1 to Jun 15</td><td>Low A2</td></tr>
-              <tr><td>4 Rehearse</td><td>Jun 16 to departure</td><td>Low A2, consolidated</td></tr>
+              <tr><td>4 Rehearse</td><td>Jun 16 to July 2027</td><td>Low A2, consolidated</td></tr>
             </tbody>
           </table>
         </div>
@@ -250,7 +198,7 @@
         <ul>
           <li>Goal: by Dec 31, read simple Irish words aloud with the right broad and slender sounds and say 10 set phrases.</li>
           <li>Grammar: spelling and sound only; no tenses.</li>
-          <li>Thread: say Cluain Cearbán, Maigh Eo, Cruach Phádraig; hear the first line of the Ár nAthair.</li>
+          <li>Thread: hear the first line of the Ár nAthair.</li>
           <li>Check: Dec 27 one-minute baseline recording and first self-assessment chat.</li>
         </ul>
         <h3>Phase 1: foundations (Jan 1 to Feb 28)</h3>
@@ -262,25 +210,25 @@
         </ul>
         <h3>Phase 2: past and present (Mar 1 to Apr 30)</h3>
         <ul>
-          <li>Goal: tell his family story in about eight simple sentences; order a drink and a meal in a short role-play.</li>
+          <li>Goal: talk about the past in about eight simple sentences; order a drink and a meal in a short role-play.</li>
           <li>Grammar: present and past tenses, urú basics, prepositional pronouns (agam, agat, liom, leat).</li>
-          <li>Thread: heritage lines one sentence at a time; Glory Be.</li>
-          <li>Optional: Carna week Apr 26 to 30.</li>
+          <li>Thread: Glory Be.</li>
+          <li>Optional: an in-person beginner intensive, if he chooses one.</li>
           <li>Check: Apr 25.</li>
         </ul>
         <h3>Phase 3: scenarios (May 1 to Jun 15)</h3>
         <ul>
           <li>Goal: three role-plays of two to three minutes each (pub, B&B, directions), mostly in Irish, repeat/slower lines allowed.</li>
-          <li>Grammar: future tense, more prepositional pronouns, numbers with nouns and prices, genitive through place names (the Phádraig in Cruach Phádraig).</li>
-          <li>Thread: Mass responses and prayers; shops and the Knock visit.</li>
+          <li>Grammar: future tense, more prepositional pronouns, numbers with nouns and prices, the genitive through place names.</li>
+          <li>Thread: Mass responses and prayers.</li>
           <li>Check: Jun 15.</li>
         </ul>
-        <h3>Phase 4: rehearse and settle (Jun 16 to departure)</h3>
+        <h3>Phase 4: rehearse and settle (Jun 16 to July 2027)</h3>
         <ul>
           <li>Goal: the final check on Jun 27, with all tasks from the SMART goal.</li>
           <li>No new grammar; reuse what is known and rehearse the opener An bhfuil cead agam beagán Gaeilge a labhairt leat? (draft, see phrases).</li>
           <li>Plan for an English reply: thank them, try one more line, and let it go if they prefer English.</li>
-          <li>Do not cram. Rest before the trip is part of the plan.</li>
+          <li>Do not cram. Rest is part of the plan.</li>
         </ul>
       </details>
 
@@ -320,7 +268,7 @@
             <div class="lead">115 min</div>
             <div>
               <h3>Cormac chats</h3>
-              <p>Structured units, dialogues, corrections, trip role-plays, monthly self-assessment. Cormac cannot judge pronunciation reliably.</p>
+              <p>Structured units, dialogues, corrections, role-plays, monthly self-assessment. Cormac cannot judge pronunciation reliably.</p>
             </div>
           </article>
           <article class="row">
@@ -372,7 +320,7 @@
         </div>
         <ul>
           <li>Duolingo's course notes say it teaches the written standard. A 2024 post on a Connemara-Irish learner blog says its native audio was replaced by AI voices that do not make broad and slender distinctions; older reports say a Connacht speaker recorded it. Current state not confirmed from Duolingo itself: use it for words, not sounds.</li>
-          <li>The Mayo Gaeltacht (Achill, Erris, Tourmakeady) has its own local Irish. How it differs from Connemara is not described here (nothing invented); ask local speakers.</li>
+          <li>The Mayo Gaeltacht has its own local Irish. How it differs from Connemara is not described here (nothing invented); ask local speakers.</li>
           <li>Cormac will say which dialect a form belongs to, or that it is unsure.</li>
         </ul>
       </details>
@@ -420,11 +368,11 @@
             <div class="lead">Connemara</div>
             <div>
               <h3>Coláiste Naomh Éanna, Spiddal</h3>
-              <p>Adult beginner weeks Jul 4 to 11 and Jul 11 to 18, 2027, €400 per week for classes only, subject to demand. Only fits if the trip dates line up.</p>
+              <p>Adult beginner weeks Jul 4 to 11 and Jul 11 to 18, 2027, €400 per week for classes only, subject to demand.</p>
             </div>
           </article>
           <article class="row">
-            <div class="lead">Achill</div>
+            <div class="lead">Course</div>
             <div>
               <h3>Scoil Acla</h3>
               <p>Lists basic conversational and advanced adult Irish classes; no dates on the page; <a href="mailto:info@scoilacla.ie">info@scoilacla.ie</a>.</p>
@@ -437,14 +385,7 @@
               <p>Community groups are listed by Mayo County Council; no verified adult beginner course in the Mayo Gaeltacht for July 2027 was found.</p>
             </div>
           </article>
-          <article class="row">
-            <div class="lead">Faith</div>
-            <div>
-              <h3>Mass in Irish</h3>
-              <p>Galway Cathedral lists a Sunday 9:00 Aifreann as Gaeilge. No Irish-language Mass seen listed for Knock or Westport; confirm.</p>
-            </div>
-          </article>
-        </div>
+          </div>
       </details>
 
       <details class="fold" id="grammar">
@@ -458,50 +399,6 @@
           <li>Numbers, 1 to 20 then with nouns (Phases 1 and 3)</li>
           <li>The genitive, basics only, through place names (Phases 3 and 4)</li>
         </ol>
-      </details>
-
-      <details class="fold" id="heritage">
-        <summary><h2>Heritage thread</h2></summary>
-        <p>Uses only what Mr. Joyce has said. Place names:</p>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>Irish</th><th>English</th><th>Note</th></tr>
-            </thead>
-            <tbody>
-              <tr><td lang="ga">Cluain Cearbán</td><td>Louisburgh</td><td>Meadow of buttercups, per Mayo County Council</td></tr>
-              <tr><td lang="ga">Maigh Eo</td><td>Mayo</td><td></td></tr>
-              <tr><td lang="ga">Cruach Phádraig</td><td>Croagh Patrick</td><td></td></tr>
-              <tr><td lang="ga">Muraisc</td><td>Murrisk</td><td>Official placename list</td></tr>
-              <tr><td lang="ga">Cuan Mó</td><td>Clew Bay</td><td>As on Irish Wikipedia</td></tr>
-              <tr><td lang="ga">Cathair na Mart</td><td>Westport</td><td></td></tr>
-              <tr><td lang="ga">Baile Uí Fhiacháin</td><td>Newport</td><td></td></tr>
-              <tr><td lang="ga">An Mhala Raithní</td><td>Mulranny</td><td></td></tr>
-              <tr><td lang="ga">Acaill</td><td>Achill</td><td></td></tr>
-              <tr><td lang="ga">Cnoc Mhuire</td><td>Knock</td><td></td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p>Townland names: look up on logainm.ie. Phrases (drafts to check):</p>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>Say</th><th>Irish (draft)</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>My name is Connor</td><td lang="ga">Connor is ainm dom.</td></tr>
-              <tr><td>My surname is Joyce</td><td lang="ga">Seoighe an sloinne atá orm. (Seoighe is the usual Irish form; check it)</td></tr>
-              <tr><td>I'm from Iowa, I live in Chicago</td><td lang="ga">Is as Iowa mé, ach tá cónaí orm i Chicago.</td></tr>
-              <tr><td>My people are from Louisburgh in Co. Mayo</td><td lang="ga">Is as Cluain Cearbán i gContae Mhaigh Eo mo mhuintir.</td></tr>
-              <tr><td>They went to America in the Famine</td><td lang="ga">Chuaigh siad go Meiriceá le linn an Ghorta Mhóir.</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <ul>
-          <li>Care with the Famine: An Gorta Mór ran from 1845 to 1852. His trip notes mention Doolough in 1849, and a Mayo tourism page describes Mayo's population as reduced by half. Learn the plain words first and say them in your own time. With a native speaker this is personal; he can share it or not.</li>
-          <li>The Clew Bay Heritage Centre (Westport) runs a genealogical service for Westport and the Clew Bay area (preliminary enquiry form; listed fees €30 basic, €90 full); his trip map already plans a visit; the research is in English and can supply names for the Irish.</li>
-          <li>The Granuaile and Famine Centre in Louisburgh is volunteer-run; hours differ between sources, so phone ahead.</li>
-        </ul>
       </details>
 
       <details class="fold" id="faith">
@@ -544,37 +441,36 @@
         <ul>
           <li>Each check is a 10 to 15 minute self-assessment chat with Cormac against a can-do list (yes, partly, not yet); no score.</li>
           <li>Compare each recording with the last for ease and sound, not perfection. Mistakes are normal.</li>
-          <li>Cormac cannot judge pronunciation reliably; if possible have a teacher or Irish speaker hear a recording once or twice before the trip.</li>
+          <li>Cormac cannot judge pronunciation reliably; if possible have a teacher or Irish speaker hear a recording once or twice before July 2027.</li>
         </ul>
       </details>
 
       <details class="fold" id="phrases">
-        <summary><h2>Trip phrase priorities</h2></summary>
+        <summary><h2>Phrase priorities</h2></summary>
         <ol>
           <li>Hello and thank you: Dia duit; Go raibh maith agat.</li>
           <li>Asking for help: Arís, le do thoil; Ní thuigim; Níos moille, le do thoil.</li>
           <li>Where he stands: Tá mé ag foghlaim Gaeilge; Níl ach beagán Gaeilge agam.</li>
           <li>The opener: An bhfuil cead agam beagán Gaeilge a labhairt leat? (draft, to check)</li>
           <li>His name and where he is from.</li>
-          <li>Where his people are from, if the moment suits.</li>
           <li>Food and drink: Pionta, le do thoil.</li>
-          <li>Rooms, directions and prices: Cá bhfuil...? Numbers and times.</li>
+          <li>Directions and prices: Cá bhfuil...? Numbers and times.</li>
           <li>Mass and prayers.</li>
           <li>Goodbye and thanks.</li>
         </ol>
       </details>
 
       <details class="fold" id="after">
-        <summary><h2>After the trip</h2></summary>
+        <summary><h2>After July 2027</h2></summary>
         <p>Keep going at a lighter pace. Real speakers and community matter more than any app or bot: the best next step is a class or conversation circle with people (a Na Gaeil Chicago term or an online class). Cormac can keep practising with Mr. Joyce but is a tool, not a substitute for speakers. If a Gaeltacht week appealed, plan one for 2028.</p>
       </details>
 
       <details class="fold" id="open">
         <summary><h2>To confirm or decide</h2></summary>
         <ul>
-          <li>Mr. Joyce: exact trip dates; whether to join a class (Conradh na Gaeilge or Na Gaeil) and the Carna week.</li>
+          <li>Mr. Joyce: whether to join a class (Conradh na Gaeilge or Na Gaeil) or a beginner intensive.</li>
           <li>Not confirmed: spring 2027 class days, times and prices for Na Gaeil, Conradh na Gaeilge and Gael Linn.</li>
-          <li>Not confirmed: Gaeltacht proximity (approximate coordinates tested against Tailte Éireann data; check the official map); an Irish-language Mass at Knock or Westport.</li>
+          <li>The Gaeltacht areas on the map are simplified. The official map decides any boundary question.</li>
           <li>Not confirmed: the current state of Duolingo's audio; the sub-dialect of the Abair voice.</li>
           <li>The Fuaimeanna na Gaeilge site failed to load, so it is not listed. Only one podcast (Gaeilge Weekly) was verified.</li>
           <li>Ticks on this page last only in the viewer's browser, and only if the viewer allows saving. To record progress on the page itself, tell Cormac.</li>
@@ -604,9 +500,6 @@
           <li><a href="https://www.mayo.ie/en-ie/your-council/services/heritage-conservation/cultural-heritage/mayo-gaeltacht">Mayo Gaeltacht</a><span>mayo.ie</span></li>
           <li><a href="https://www.mayo.ie/en-ie/your-council/services/oifig-na-gaeilge/irish-language-organisations">Irish language organisations in Mayo</a><span>mayo.ie</span></li>
           <li><a href="https://data-osi.opendata.arcgis.com/datasets/8894ae74ccad4cc2a3ad2be169ab733c_1">Gaeltacht Areas, Ungeneralised 2024</a><span>Tailte Éireann</span></li>
-          <li><a href="https://www.galwaycathedral.ie/liturgy/mass">Galway Cathedral Mass times</a><span>galwaycathedral.ie</span></li>
-          <li><a href="https://westportheritage.com/family-search-service.html">Family Search Service, Clew Bay Heritage Centre</a><span>westportheritage.com</span></li>
-          <li><a href="https://mayo-ireland.ie/en/about-mayo/archaeology/clew-bay-archeological-trail/stage-3-louisburgh.html">Clew Bay Archaeological Trail, Louisburgh</a><span>mayo-ireland.ie</span></li>
           <li><a href="https://gaeilgechonamara.com/why-not-duolingo-and-what-to-use-instead/">Why not Duolingo for Irish</a><span>Gaeilge Chonamara</span></li>
         </ul>
       </details>

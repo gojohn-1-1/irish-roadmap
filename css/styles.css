@@ -372,6 +372,20 @@ select {
   border-radius: 2px;
 }
 
+.swatch.connacht {
+  background: rgba(74, 122, 153, 0.45);
+  border: 1px solid var(--atlantic);
+  border-radius: 2px;
+}
+
+#phase-list .stop-panel + .stop-panel {
+  margin-top: 0.75rem;
+}
+
+#phase-list .stop-panel {
+  scroll-margin-top: 0.75rem;
+}
+
 .swatch.route {
   width: 1.4rem;
   height: 0;
