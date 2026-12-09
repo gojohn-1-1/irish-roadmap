@@ -209,6 +209,24 @@
     return new Date(now.getFullYear(), now.getMonth(), now.getDate());
   }
 
+  function calendarDays(from, to) {
+    var start = new Date(from.getFullYear(), from.getMonth(), from.getDate());
+    var end = new Date(to.getFullYear(), to.getMonth(), to.getDate());
+    var sign = 1;
+    if (end < start) {
+      var swap = start;
+      start = end;
+      end = swap;
+      sign = -1;
+    }
+    var days = 0;
+    while (start.getFullYear() !== end.getFullYear() || start.getMonth() !== end.getMonth() || start.getDate() !== end.getDate()) {
+      start.setDate(start.getDate() + 1);
+      days += 1;
+    }
+    return days * sign;
+  }
+
   function currentPhase(today) {
     var found = null;
     R.phases.forEach(function (phase) {
@@ -271,10 +289,11 @@
     });
     var pin = $("today-pin");
     if (pin) {
-      var start = new Date(2026, 11, 8).getTime();
-      var end = new Date(2027, 6, 31).getTime();
-      var t = today.getTime();
-      var frac = t <= start ? 0 : t >= end ? 1 : (t - start) / (end - start);
+      var start = new Date(2026, 11, 8);
+      var end = new Date(2027, 6, 31);
+      var span = calendarDays(start, end);
+      var soFar = calendarDays(start, today);
+      var frac = span ? Math.max(0, Math.min(1, soFar / span)) : 0;
       pin.style.left = (frac * 100) + "%";
       pin.hidden = false;
     }
@@ -324,7 +343,7 @@
       if (!upcoming) {
         checkEl.textContent = "No further progress check is scheduled.";
       } else {
-        var days = Math.round((upcoming.when.getTime() - today.getTime()) / 86400000);
+        var days = calendarDays(today, upcoming.when);
         var remain = days === 0 ? "Today." : days === 1 ? "1 day remaining." : days + " days remaining.";
         checkEl.textContent = "Next progress check: " + upcoming.label + ". " + remain;
       }
