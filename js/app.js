@@ -125,13 +125,13 @@
     if (doneEl) doneEl.textContent = String(c.done);
     if (leftEl) leftEl.textContent = String(c.left);
     if (totalEl) totalEl.textContent = "of " + c.total + " milestones";
+    var planLine = $("plan-progress");
+    if (planLine) planLine.textContent = line;
     document.querySelectorAll("[data-phase-count]").forEach(function (el) {
       var phase = R.phases[Number(el.getAttribute("data-phase-count"))];
-      var n = 0;
-      phase.items.forEach(function (item) {
-        if (isDone(item.id)) n += 1;
-      });
-      el.textContent = phase.name + ": " + n + " of " + phase.items.length + " done.";
+      var study = phase.items.filter(function (item) { return !isGaa(item); });
+      var n = study.filter(function (item) { return isDone(item.id); }).length;
+      el.textContent = phase.name + ": " + n + " of " + study.length + " done.";
     });
   }
 
@@ -230,10 +230,18 @@
     $("map-status").textContent = "";
   }
 
+  function isGaa(item) {
+    return item.id.indexOf("gaa") === 0;
+  }
+
   function renderPhases() {
     var root = $("phase-list");
+    var gaaBox = $("gaa-list");
     root.textContent = "";
+    if (gaaBox) gaaBox.textContent = "";
     R.phases.forEach(function (phase) {
+      var study = phase.items.filter(function (item) { return !isGaa(item); });
+      var gaa = phase.items.filter(isGaa);
       var art = document.createElement("article");
       art.className = "stop-panel";
       art.id = "phase-" + phase.id;
@@ -251,28 +259,7 @@
       });
       var list = document.createElement("ul");
       list.className = "ticks";
-      phase.items.forEach(function (item) {
-        var li = document.createElement("li");
-        var label = document.createElement("label");
-        label.className = "tick";
-        var input = document.createElement("input");
-        input.type = "checkbox";
-        input.setAttribute("data-id", item.id);
-        input.checked = isDone(item.id);
-        input.addEventListener("change", function () {
-          if (input.checked) state.done[item.id] = true;
-          else delete state.done[item.id];
-          persist();
-          renderProgress();
-          setMessage("");
-        });
-        var span = document.createElement("span");
-        span.textContent = item.text;
-        label.appendChild(input);
-        label.appendChild(span);
-        li.appendChild(label);
-        list.appendChild(li);
-      });
+      study.forEach(function (item) { list.appendChild(tickItem(item)); });
       var count = document.createElement("p");
       count.className = "fine";
       count.setAttribute("data-phase-count", String(phase.id));
@@ -282,8 +269,43 @@
       art.appendChild(list);
       art.appendChild(count);
       root.appendChild(art);
+      if (gaaBox && gaa.length) {
+        var block = document.createElement("div");
+        block.className = "gaa-phase";
+        var h = document.createElement("h3");
+        h.textContent = phase.name;
+        var ul = document.createElement("ul");
+        ul.className = "ticks";
+        gaa.forEach(function (item) { ul.appendChild(tickItem(item)); });
+        block.appendChild(h);
+        block.appendChild(ul);
+        gaaBox.appendChild(block);
+      }
     });
     renderProgress();
+  }
+
+  function tickItem(item) {
+    var li = document.createElement("li");
+    var label = document.createElement("label");
+    label.className = "tick";
+    var input = document.createElement("input");
+    input.type = "checkbox";
+    input.setAttribute("data-id", item.id);
+    input.checked = isDone(item.id);
+    input.addEventListener("change", function () {
+      if (input.checked) state.done[item.id] = true;
+      else delete state.done[item.id];
+      persist();
+      renderProgress();
+      setMessage("");
+    });
+    var span = document.createElement("span");
+    span.textContent = item.text;
+    label.appendChild(input);
+    label.appendChild(span);
+    li.appendChild(label);
+    return li;
   }
 
   function exportTicks() {
@@ -358,12 +380,248 @@
     setMessage("All ticks cleared in this browser.");
   }
 
-  function openHash() {
-    if (!location.hash) return;
-    var target = document.getElementById(location.hash.slice(1));
-    if (!target) return;
-    var details = target.closest("details");
-    if (details) details.open = true;
+  var TABS = ["overview", "plan", "dialect", "resources", "games", "reading"];
+  var TAB_KEY = "joyce-irish-roadmap-tab";
+  var SECTIONS = {
+    aim: "overview",
+    estimate: "overview",
+    week: "overview",
+    open: "overview",
+    roadmap: "plan",
+    "phase-plans": "plan",
+    milestones: "plan",
+    checks: "plan",
+    grammar: "plan",
+    journey: "dialect",
+    dialect: "dialect",
+    phrases: "dialect",
+    faith: "dialect",
+    resources: "resources",
+    people: "resources",
+    after: "resources",
+    links: "resources",
+    gaa: "games",
+    "gaa-tracked": "games",
+    "gaa-list": "games",
+    bible: "reading"
+  };
+  var menuOpen = false;
+  var lockY = 0;
+  var scrollMode = "top";
+
+  function readTabMemory() {
+    try {
+      var value = localStorage.getItem(TAB_KEY);
+      if (TABS.indexOf(value) >= 0) return value;
+    } catch (e) { /* keep the default */ }
+    return "overview";
+  }
+
+  function rememberTab(id) {
+    try { localStorage.setItem(TAB_KEY, id); } catch (e) { /* private mode */ }
+  }
+
+  function resolveHash(hash) {
+    var id = (hash || "").replace(/^#/, "");
+    if (!id || id === "top" || id === "panel-overview") return null;
+    if (TABS.indexOf(id) >= 0) return { tab: id, anchor: "" };
+    if (/^phase-[0-4]$/.test(id)) return { tab: "plan", anchor: id };
+    if (SECTIONS[id]) return { tab: SECTIONS[id], anchor: id };
+    return null;
+  }
+
+  function applyScroll() {
+    if (scrollMode && scrollMode !== "top") {
+      var target = document.getElementById(scrollMode);
+      if (target) {
+        var details = target.closest("details");
+        if (details) details.open = true;
+        target.scrollIntoView({ block: "start" });
+        return;
+      }
+    }
+    window.scrollTo(0, 0);
+  }
+
+  function showTab(id, anchor, deferScroll) {
+    if (TABS.indexOf(id) < 0) id = "overview";
+    TABS.forEach(function (name) {
+      var panel = $("panel-" + name);
+      var tab = $("tab-" + name);
+      var jumps = document.querySelector('[data-jumps="' + name + '"]');
+      var on = name === id;
+      if (panel) {
+        if (on) {
+          panel.removeAttribute("hidden");
+          Array.prototype.forEach.call(panel.querySelectorAll("details"), function (details) {
+            details.open = true;
+          });
+        } else {
+          panel.setAttribute("hidden", "");
+        }
+      }
+      if (tab) {
+        tab.setAttribute("aria-selected", on ? "true" : "false");
+        tab.tabIndex = on ? 0 : -1;
+      }
+      if (jumps) {
+        if (on) jumps.removeAttribute("hidden");
+        else jumps.setAttribute("hidden", "");
+      }
+    });
+    var label = $("tab-" + id);
+    var current = $("current-tab");
+    if (current && label) current.textContent = label.textContent.replace(/\s+/g, " ").trim();
+    rememberTab(id);
+    scrollMode = anchor || "top";
+    if (!deferScroll && !menuOpen) applyScroll();
+  }
+
+  function backgroundNodes() {
+    return [document.querySelector(".site-header"), document.querySelector(".banner-rule"), document.querySelector(".wrap"), document.querySelector(".to-top")];
+  }
+
+  function lockScroll() {
+    lockY = window.scrollY || window.pageYOffset || 0;
+    document.body.style.top = "-" + lockY + "px";
+    document.body.classList.add("menu-open");
+  }
+
+  function unlockScroll() {
+    document.body.classList.remove("menu-open");
+    document.body.style.top = "";
+  }
+
+  function openMenu() {
+    var drawer = $("site-menu");
+    var btn = $("menu-btn");
+    if (!drawer || menuOpen) return;
+    menuOpen = true;
+    lockScroll();
+    drawer.inert = false;
+    drawer.classList.add("is-open");
+    drawer.setAttribute("aria-hidden", "false");
+    btn.setAttribute("aria-expanded", "true");
+    backgroundNodes().forEach(function (node) { if (node) node.inert = true; });
+    var selected = document.querySelector('[role="tab"][aria-selected="true"]');
+    if (selected) selected.focus();
+  }
+
+  function closeMenu(returnFocus, skipScroll) {
+    var drawer = $("site-menu");
+    var btn = $("menu-btn");
+    if (!drawer || !menuOpen) return;
+    menuOpen = false;
+    drawer.classList.remove("is-open");
+    drawer.setAttribute("aria-hidden", "true");
+    drawer.inert = true;
+    btn.setAttribute("aria-expanded", "false");
+    backgroundNodes().forEach(function (node) { if (node) node.inert = false; });
+    unlockScroll();
+    if (!skipScroll) applyScroll();
+    if (returnFocus) btn.focus();
+  }
+
+  function focusableInDrawer() {
+    var root = document.querySelector(".drawer-panel");
+    if (!root) return [];
+    return Array.prototype.filter.call(root.querySelectorAll("a[href], button:not([disabled])"), function (el) {
+      return !el.closest("[hidden]");
+    });
+  }
+
+  function moveTab(step) {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+    var current = document.querySelector('[role="tab"][aria-selected="true"]');
+    var index = tabs.indexOf(current);
+    if (index < 0) index = 0;
+    var next = tabs[(index + step + tabs.length) % tabs.length];
+    var id = next.getAttribute("data-tab");
+    if (location.hash !== "#" + id) history.replaceState(null, "", "#" + id);
+    showTab(id, "", true);
+    next.focus();
+  }
+
+  function onRoute() {
+    var found = resolveHash(location.hash);
+    if (!found) {
+      var remembered = readTabMemory();
+      history.replaceState(null, "", "#" + remembered);
+      showTab(remembered, "", false);
+      return;
+    }
+    if (menuOpen) closeMenu(true, true);
+    showTab(found.tab, found.anchor, false);
+  }
+
+  function bindMenu() {
+    var drawer = $("site-menu");
+    var btn = $("menu-btn");
+    if (!drawer || !btn) return;
+    drawer.inert = true;
+    btn.addEventListener("click", function () {
+      if (menuOpen) closeMenu(true);
+      else openMenu();
+    });
+    $("menu-close").addEventListener("click", function () { closeMenu(true); });
+    $("menu-overlay").addEventListener("click", function () { closeMenu(true); });
+    document.querySelectorAll('[role="tab"]').forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        var id = tab.getAttribute("data-tab");
+        if (location.hash === "#" + id) {
+          showTab(id, "", true);
+          closeMenu(true);
+        } else {
+          location.hash = id;
+        }
+      });
+    });
+    document.addEventListener("keydown", function (event) {
+      if (!menuOpen) return;
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeMenu(true);
+        return;
+      }
+      if (event.key === "ArrowDown" || event.key === "ArrowRight") {
+        if (event.target && event.target.getAttribute("role") === "tab") {
+          event.preventDefault();
+          moveTab(1);
+        }
+        return;
+      }
+      if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
+        if (event.target && event.target.getAttribute("role") === "tab") {
+          event.preventDefault();
+          moveTab(-1);
+        }
+        return;
+      }
+      if (event.key === "Home" || event.key === "End") {
+        if (event.target && event.target.getAttribute("role") === "tab") {
+          event.preventDefault();
+          var tabs = document.querySelectorAll('[role="tab"]');
+          var current = document.querySelector('[role="tab"][aria-selected="true"]');
+          var index = Array.prototype.indexOf.call(tabs, current);
+          var dest = event.key === "Home" ? 0 : tabs.length - 1;
+          moveTab(dest - index);
+        }
+        return;
+      }
+      if (event.key !== "Tab") return;
+      var items = focusableInDrawer();
+      if (!items.length) return;
+      var first = items[0];
+      var last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+    window.addEventListener("hashchange", onRoute);
   }
 
   function bind() {
@@ -393,7 +651,7 @@
       if (file) importTicks(file);
     });
     $("clear-ticks").addEventListener("click", clearTicks);
-    window.addEventListener("hashchange", openHash);
+    bindMenu();
     window.addEventListener("storage", function (event) {
       if (event.key !== R.storageKey) return;
       state.done = readStore();
@@ -434,7 +692,7 @@
     applyViewBox();
     renderSaveNote();
     renderPhases();
-    openHash();
+    onRoute();
     try {
       var url = new URL("assets/map-geometry.json", document.baseURI);
       var res = await fetch(url);

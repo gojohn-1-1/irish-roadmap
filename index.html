@@ -8,10 +8,18 @@
   <title>Irish Roadmap</title>
   <link rel="icon" href="assets/marks/crest-section.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/styles.css">
+  <noscript><style>.tab-panel[hidden] { display: block; }</style></noscript>
 </head>
 <body>
-  <a class="skip" href="#aim">Skip to content</a>
-  <header class="site-header" id="top">
+  <a class="skip" href="#content">Skip to content</a>
+    <div class="menu-bar">
+    <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="site-menu">
+      <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="visually-hidden">Sections</span>
+    </button>
+    <p class="current-tab" id="current-tab">Overview</p>
+  </div>
+<header class="site-header" id="top">
     <div class="wrap brand">
       <img src="assets/marks/logo-header.svg" width="7163" height="2108" alt="The Joyce Family logo">
       <div>
@@ -24,30 +32,74 @@
   </header>
   <div class="banner-rule" role="presentation"></div>
 
-  <div class="wrap">
-    <nav class="toc" aria-label="On this page">
-      <a href="#aim">Learning Aim</a>
-      <a href="#journey">Dialect Map</a>
-      <a href="#estimate">Level Estimate</a>
-      <a href="#roadmap">Phase Outline</a>
-      <a href="#phase-plans">Phase Aims</a>
-      <a href="#week">Typical Week</a>
-      <a href="#resources">Resources</a>
-      <a href="#dialect">Connacht Dialect</a>
-      <a href="#gaa">Gaelic Games</a>
-      <a href="#people">Classes</a>
-      <a href="#grammar">Grammar Sequence</a>
-      <a href="#faith">Prayer Texts</a>
-      <a href="#checks">Progress Checks</a>
-      <a href="#phrases">Core Phrases</a>
-      <a href="#after">Later Practice</a>
-      <a href="#bible">Long-Term Reading</a>
-      <a href="#open">Open Items</a>
-      <a href="#links">Source List</a>
-    </nav>
+    <div class="drawer" id="site-menu" aria-hidden="true">
+    <div class="drawer-overlay" id="menu-overlay"></div>
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="menu-title">
+      <div class="drawer-top">
+        <img src="assets/marks/crest-on-green.svg" width="1993" height="3193" alt="">
+        <p id="menu-title" class="drawer-title">Sections</p>
+        <button type="button" class="menu-close" id="menu-close">Close</button>
+      </div>
+      <img class="drawer-knot" src="assets/marks/knot-on-green.svg" alt="">
+      <div role="tablist" aria-orientation="vertical" id="tablist">
+        <div class="tab-block" data-block="overview">
+          <button type="button" role="tab" id="tab-overview" data-tab="overview" aria-controls="panel-overview" aria-selected="true" tabindex="0">Overview</button>
+          <nav class="jumps" data-jumps="overview" aria-label="Overview">
+            <a href="#aim">Learning Aim</a>
+            <a href="#estimate">Level Estimate</a>
+            <a href="#week">Typical Week</a>
+            <a href="#open">Open Items</a>
+          </nav>
+        </div>
+        <div class="tab-block" data-block="plan">
+          <button type="button" role="tab" id="tab-plan" data-tab="plan" aria-controls="panel-plan" aria-selected="false" tabindex="-1">Plan</button>
+          <nav class="jumps" data-jumps="plan" aria-label="Plan" hidden>
+            <a href="#roadmap">Phase Outline</a>
+            <a href="#phase-plans">Phase Aims</a>
+            <a href="#milestones">Milestones</a>
+            <a href="#checks">Progress Checks</a>
+            <a href="#grammar">Grammar Sequence</a>
+          </nav>
+        </div>
+        <div class="tab-block" data-block="dialect">
+          <button type="button" role="tab" id="tab-dialect" data-tab="dialect" aria-controls="panel-dialect" aria-selected="false" tabindex="-1">Dialect &amp; Phrases</button>
+          <nav class="jumps" data-jumps="dialect" aria-label="Dialect and phrases" hidden>
+            <a href="#journey">Dialect Map</a>
+            <a href="#dialect">Connacht Dialect</a>
+            <a href="#phrases">Core Phrases</a>
+            <a href="#faith">Prayer Texts</a>
+          </nav>
+        </div>
+        <div class="tab-block" data-block="resources">
+          <button type="button" role="tab" id="tab-resources" data-tab="resources" aria-controls="panel-resources" aria-selected="false" tabindex="-1">Resources</button>
+          <nav class="jumps" data-jumps="resources" aria-label="Resources" hidden>
+            <a href="#resources">Resources</a>
+            <a href="#people">Classes</a>
+            <a href="#after">Later Practice</a>
+            <a href="#links">Source List</a>
+          </nav>
+        </div>
+        <div class="tab-block" data-block="games">
+          <button type="button" role="tab" id="tab-games" data-tab="games" aria-controls="panel-games" aria-selected="false" tabindex="-1">Gaelic Games</button>
+          <nav class="jumps" data-jumps="games" aria-label="Gaelic games" hidden>
+            <a href="#gaa">Gaelic Games</a>
+            <a href="#gaa-tracked">Tracked items</a>
+          </nav>
+        </div>
+        <div class="tab-block" data-block="reading">
+          <button type="button" role="tab" id="tab-reading" data-tab="reading" aria-controls="panel-reading" aria-selected="false" tabindex="-1">Long-Term Reading</button>
+          <nav class="jumps" data-jumps="reading" aria-label="Long-term reading" hidden>
+            <a href="#bible">Long-Term Reading</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </div>
 
-    <main>
-      <div class="kpis" aria-label="Progress">
+  <div class="wrap">
+    <main id="content">
+      <div class="tab-panel" role="tabpanel" id="panel-overview" aria-labelledby="tab-overview">
+<div class="kpis" aria-label="Progress">
         <article class="kpi">
           <p class="kpi-value" id="kpi-done">0</p>
           <p class="kpi-label">Done</p>
@@ -58,15 +110,13 @@
           <p class="kpi-label">Remaining</p>
         </article>
       </div>
-      <p id="progress" class="visually-hidden" aria-live="polite">0 of 30 milestones done, 30 remaining.</p>
-
-      <article class="panel" style="margin-top:1.25rem">
+<p id="progress" class="visually-hidden" aria-live="polite">0 of 30 milestones done, 30 remaining.</p>
+<article class="panel" style="margin-top:1.25rem">
         <p class="panel-label">Status</p>
         <p class="panel-value">Draft</p>
         <p class="panel-note">December 8, 2026. Every Irish phrase is a draft to check with Cormac. Items that are not confirmed are marked.</p>
       </article>
-
-      <section id="aim">
+<section id="aim">
         <div class="sec-head">
           <img class="sec-crest" src="assets/marks/crest-section.svg" alt="" width="1993" height="3193">
           <span class="sec-bar" aria-hidden="true"></span>
@@ -105,64 +155,7 @@
           <p>At about 4.5 hours a week, the likely result by July 2027 is A2. More hours can support a stronger A2 or early B1. The figure is an estimate, not a promised level.</p>
         </aside>
       </section>
-
-      <section id="journey">
-        <div class="section-head">
-          <img class="sec-crest" src="assets/marks/crest-section.svg" alt="" width="1993" height="3193">
-          <span class="sec-bar" aria-hidden="true"></span>
-          <h2>Dialect Map</h2>
-        </div>
-        <div class="section-head" style="margin-top:0.8rem; justify-content:flex-end">
-          <div class="view-switch" role="group" aria-label="Map view">
-            <button type="button" data-view="all" aria-pressed="true">All Ireland</button>
-            <button type="button" data-view="connacht" aria-pressed="false">Connacht</button>
-          </div>
-        </div>
-        <p>Ireland, with official Gaeltacht areas and Connacht shaded as the dialect region. The shade is simplified and is not an official boundary. Dates on the milestones are study dates.</p>
-        <div class="journey-layout">
-          <div class="map-column">
-            <label class="toggle">
-              <input id="gael-toggle" type="checkbox" checked>
-              Show Gaeltacht areas
-            </label>
-            <figure>
-              <div class="map-frame" id="map-frame">
-                <svg id="map" role="img" aria-label="Map of Ireland with Connacht shaded and official Gaeltacht areas marked"></svg>
-              </div>
-              <p id="map-status" class="map-status" role="status">Loading map.</p>
-              <div class="legend-wrap">
-                <img class="legend-knot" src="assets/marks/knot.svg" alt="">
-                <ul class="legend">
-                  <li><span class="swatch connacht" aria-hidden="true"></span>Connacht, the dialect region (simplified)</li>
-                  <li><span class="swatch gael" aria-hidden="true"></span>Official Gaeltacht (Tailte Éireann, simplified)</li>
-                </ul>
-              </div>
-            </figure>
-            <p class="fine">Map: Natural Earth coastline, public domain. Gaeltacht boundaries © Tailte Éireann, CC BY 4.0, simplified. The official map decides any boundary question. The knot is original artwork for this page.</p>
-          </div>
-          <div class="panel-column">
-            <p id="save-note" class="fine"></p>
-            <div class="phase-switch" role="group" aria-label="Phase">
-              <button type="button" data-phase="0">0 Sounds</button>
-              <button type="button" data-phase="1">1 Foundations</button>
-              <button type="button" data-phase="2">2 Past and Present</button>
-              <button type="button" data-phase="3">3 Scenarios</button>
-              <button type="button" data-phase="4">4 Review</button>
-            </div>
-            <div id="phase-list"></div>
-            <div class="tick-tools">
-              <button type="button" id="export-ticks">Export ticks</button>
-              <label class="btn">Import ticks
-                <input id="import-file" type="file" accept="application/json,.json">
-              </label>
-              <button type="button" id="clear-ticks">Clear all ticks</button>
-            </div>
-            <p id="tick-message" role="status" hidden></p>
-          </div>
-        </div>
-      </section>
-
-      <details class="fold" id="estimate">
+<details class="fold" id="estimate">
         <summary>
           <span class="sec-head">
             <img class="sec-crest" src="assets/marks/crest-section.svg" alt="" width="1993" height="3193">
@@ -196,8 +189,56 @@
         </div>
         <p>From a start at the beginning, about 30 weeks at this pace most likely reaches the low end of A2. That is not fluency. Speech in a Gaeltacht is often too fast, and many speakers answer in English. That is ordinary. No reliable source gives hours per level for Irish, so 140 hours is a rough guide. Additional hours can move the result toward a stronger A2 or early B1. That possibility is not a forecast.</p>
       </details>
+<details class="fold" id="week">
+        <summary>
+          <span class="sec-head">
+            <img class="sec-crest" src="assets/marks/crest-section.svg" alt="" width="1993" height="3193">
+            <span class="sec-bar" aria-hidden="true"></span>
+            <h2>Typical Week</h2>
+          </span>
+        </summary>
+        <p>About 4 hours 40 minutes.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Day</th><th>Min</th><th>Work</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Mon</td><td>35</td><td>Duolingo 10, Cormac unit 25</td></tr>
+              <tr><td>Tue</td><td>30</td><td>Duolingo 10, Abair listen and repeat 20</td></tr>
+              <tr><td>Wed</td><td>35</td><td>Duolingo 10, Cormac dialogue or grammar 25</td></tr>
+              <tr><td>Thu</td><td>30</td><td>Shadowing 15, native media 15</td></tr>
+              <tr><td>Fri</td><td>30</td><td>Duolingo 10, Cormac review 20</td></tr>
+              <tr><td>Sat</td><td>75</td><td>Textbook 30, Cormac role-play 45 (or a class)</td></tr>
+              <tr><td>Sun</td><td>45</td><td>Media 20, prayers 10, review or recording 15</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>A class adds 90 minutes. In a class week, drop the Saturday block. A missed day does not reset the plan. There are no streaks and no points.</p>
+        <p>The four 10-minute Duolingo sessions follow the Irish-from-English course in order. Names of units under the phases come from an unofficial public list dated July 8, 2025. They are approximate. Duolingo’s path changes over time. Duolingo is a standard or mixed variety, not Connacht. Connacht forms from the other resources take precedence.</p>
+      </details>
+<details class="fold" id="open">
+        <summary>
+          <span class="sec-head">
+            <img class="sec-crest" src="assets/marks/crest-section.svg" alt="" width="1993" height="3193">
+            <span class="sec-bar" aria-hidden="true"></span>
+            <h2>Open Items</h2>
+          </span>
+        </summary>
+        <ul class="tuft">
+          <li>Mr. Joyce: whether to join a class (Conradh na Gaeilge or Na Gaeil) or a beginner intensive.</li>
+          <li>Not confirmed: spring 2027 class days, times, and prices for Na Gaeil, Conradh na Gaeilge, and Gael Linn.</li>
+          <li>The Gaeltacht areas and the Connacht shade on the map are simplified. The official map decides any boundary question.</li>
+          <li>Not confirmed: the current state of Duolingo’s audio, and the sub-dialect of the Abair voice.</li>
+          <li>Duolingo unit names are from a public list of July 8, 2025. A later public count of sections differs. Treat every unit citation as approximate. Duolingo’s path changes over time.</li>
+          <li>The Fuaimeanna na Gaeilge site failed to load, so it is not listed. Only one podcast, Gaeilge Weekly, was verified for general listening. An Spota Dubh is verified separately as a sports programme.</li>
+          <li>Ticks on this page last only in the viewer’s browser, and only if the viewer allows saving. To record progress on the page itself, tell Cormac.</li>
+        </ul>
+      </details>
+      </div>
 
-      <details class="fold" id="roadmap">
+      <div class="tab-panel" role="tabpanel" id="panel-plan" aria-labelledby="tab-plan" hidden>
+<details class="fold" id="roadmap">
         <summary>
           <span class="sec-head">
             <img class="sec-crest" src="assets/marks/crest-section.svg" alt="" width="1993" height="3193">
@@ -221,8 +262,7 @@
         </div>
         <p class="fine">Phase 4 runs from June 16, 2027 into July 2027. No end day is set. Jul-27 is the month form used where a table cell has no day.</p>
       </details>
-
-      <details class="fold" id="phase-plans">
+<details class="fold" id="phase-plans">
         <summary>
           <span class="sec-head">
             <img class="sec-crest" src="assets/marks/crest-section.svg" alt="" width="1993" height="3193">
@@ -282,37 +322,191 @@
           <li>Gaelic games: listen to one An Spota Dubh episode that discusses Gaelic games.</li>
         </ul>
       </details>
-
-      <details class="fold" id="week">
+<div class="panel-column" id="milestones">
+            <p id="save-note" class="fine"></p>
+            <div class="phase-switch" role="group" aria-label="Phase">
+              <button type="button" data-phase="0">0 Sounds</button>
+              <button type="button" data-phase="1">1 Foundations</button>
+              <button type="button" data-phase="2">2 Past and Present</button>
+              <button type="button" data-phase="3">3 Scenarios</button>
+              <button type="button" data-phase="4">4 Review</button>
+            </div>
+            <div id="phase-list"></div>
+            <div class="tick-tools">
+              <button type="button" id="export-ticks">Export ticks</button>
+              <label class="btn">Import ticks
+                <input id="import-file" type="file" accept="application/json,.json">
+              </label>
+              <button type="button" id="clear-ticks">Clear all ticks</button>
+            </div>
+            <p id="tick-message" role="status" hidden></p>
+          </div>
+<details class="fold" id="checks">
         <summary>
           <span class="sec-head">
             <img class="sec-crest" src="assets/marks/crest-section.svg" alt="" width="1993" height="3193">
             <span class="sec-bar" aria-hidden="true"></span>
-            <h2>Typical Week</h2>
+            <h2>Progress Checks</h2>
           </span>
         </summary>
-        <p>About 4 hours 40 minutes.</p>
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>Day</th><th>Min</th><th>Work</th></tr>
+              <tr><th>Date</th><th>Check</th></tr>
             </thead>
             <tbody>
-              <tr><td>Mon</td><td>35</td><td>Duolingo 10, Cormac unit 25</td></tr>
-              <tr><td>Tue</td><td>30</td><td>Duolingo 10, Abair listen and repeat 20</td></tr>
-              <tr><td>Wed</td><td>35</td><td>Duolingo 10, Cormac dialogue or grammar 25</td></tr>
-              <tr><td>Thu</td><td>30</td><td>Shadowing 15, native media 15</td></tr>
-              <tr><td>Fri</td><td>30</td><td>Duolingo 10, Cormac review 20</td></tr>
-              <tr><td>Sat</td><td>75</td><td>Textbook 30, Cormac role-play 45 (or a class)</td></tr>
-              <tr><td>Sun</td><td>45</td><td>Media 20, prayers 10, review or recording 15</td></tr>
+              <tr><td>12/27/26</td><td>Baseline recording and first self-assessment</td></tr>
+              <tr><td>01/31/27</td><td>Two-minute recording</td></tr>
+              <tr><td>02/28/27</td><td>Phase 1 check and recording</td></tr>
+              <tr><td>03/28/27</td><td>Two-minute recording</td></tr>
+              <tr><td>04/25/27</td><td>Phase 2 check and recording</td></tr>
+              <tr><td>05/30/27</td><td>Two-minute recording</td></tr>
+              <tr><td>06/15/27</td><td>Phase 3 check</td></tr>
+              <tr><td>06/27/27</td><td>Final check and recording, four skills</td></tr>
             </tbody>
           </table>
         </div>
-        <p>A class adds 90 minutes. In a class week, drop the Saturday block. A missed day does not reset the plan. There are no streaks and no points.</p>
-        <p>The four 10-minute Duolingo sessions follow the Irish-from-English course in order. Names of units under the phases come from an unofficial public list dated July 8, 2025. They are approximate. Duolingo’s path changes over time. Duolingo is a standard or mixed variety, not Connacht. Connacht forms from the other resources take precedence.</p>
+        <ul class="tuft">
+          <li>Each check is a 10 to 15 minute self-assessment with Cormac against a can-do list: yes, partly, or not yet. There is no score.</li>
+          <li>Compare each recording with the last for ease and sound, not for perfection. Mistakes are ordinary.</li>
+          <li>Cormac cannot judge pronunciation reliably. If possible, have a teacher or an Irish speaker hear a recording once or twice before July 2027.</li>
+        </ul>
       </details>
+<details class="fold" id="grammar">
+        <summary>
+          <span class="sec-head">
+            <img class="sec-crest" src="assets/marks/crest-section.svg" alt="" width="1993" height="3193">
+            <span class="sec-bar" aria-hidden="true"></span>
+            <h2>Grammar Sequence</h2>
+          </span>
+        </summary>
+        <ol class="seq">
+          <li>Pronunciation and spelling: broad and slender (Phase 0).</li>
+          <li>The copula is against tá (Phase 1).</li>
+          <li>Séimhiú, then urú (Phases 1 and 2).</li>
+          <li>Present, past, then future tense (Phases 2 and 3).</li>
+          <li>Prepositional pronouns (Phases 2 and 3).</li>
+          <li>Numbers, 1 to 20, then with nouns (Phases 1 and 3).</li>
+          <li>The genitive, basics only, through place names (Phases 3 and 4).</li>
+        </ol>
+      </details>
+        <p class="plan-progress" id="plan-progress"></p>
+      </div>
 
-      <details class="fold" id="resources">
+      <div class="tab-panel" role="tabpanel" id="panel-dialect" aria-labelledby="tab-dialect" hidden>
+<section id="journey">
+        <div class="section-head">
+          <img class="sec-crest" src="assets/marks/crest-section.svg" alt="" width="1993" height="3193">
+          <span class="sec-bar" aria-hidden="true"></span>
+          <h2>Dialect Map</h2>
+        </div>
+        <div class="section-head" style="margin-top:0.8rem; justify-content:flex-end">
+          <div class="view-switch" role="group" aria-label="Map view">
+            <button type="button" data-view="all" aria-pressed="true">All Ireland</button>
+            <button type="button" data-view="connacht" aria-pressed="false">Connacht</button>
+          </div>
+        </div>
+        <p>Ireland, with official Gaeltacht areas and Connacht shaded as the dialect region. The shade is simplified and is not an official boundary. Dates on the milestones are study dates.</p>
+        <div class="journey-layout">
+          <div class="map-column">
+            <label class="toggle">
+              <input id="gael-toggle" type="checkbox" checked>
+              Show Gaeltacht areas
+            </label>
+            <figure>
+              <div class="map-frame" id="map-frame">
+                <svg id="map" role="img" aria-label="Map of Ireland with Connacht shaded and official Gaeltacht areas marked"></svg>
+              </div>
+              <p id="map-status" class="map-status" role="status">Loading map.</p>
+              <div class="legend-wrap">
+                <img class="legend-knot" src="assets/marks/knot.svg" alt="">
+                <ul class="legend">
+                  <li><span class="swatch connacht" aria-hidden="true"></span>Connacht, the dialect region (simplified)</li>
+                  <li><span class="swatch gael" aria-hidden="true"></span>Official Gaeltacht (Tailte Éireann, simplified)</li>
+                </ul>
+              </div>
+            </figure>
+            <p class="fine">Map: Natural Earth coastline, public domain. Gaeltacht boundaries © Tailte Éireann, CC BY 4.0, simplified. The official map decides any boundary question. The knot is original artwork for this page.</p>
+          </div>
+          
+        </div>
+      </section>
+<details class="fold" id="dialect">
+        <summary>
+          <span class="sec-head">
+            <img class="sec-crest" src="assets/marks/crest-section.svg" alt="" width="1993" height="3193">
+            <span class="sec-bar" aria-hidden="true"></span>
+            <h2>Connacht Dialect</h2>
+          </span>
+        </summary>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Source</th><th>Dialect</th><th>Use</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Duolingo</td><td>An Caighdeán, a written standard, in a mixed course</td><td>Vocabulary only. Do not copy its sounds. Connacht forms take precedence</td></tr>
+              <tr><td>Cormac</td><td>Connacht</td><td>Flags standard versus Connacht forms</td></tr>
+              <tr><td>Abair voice</td><td>Connacht (sub-dialect not confirmed)</td><td>Sound model, then check Teanglann</td></tr>
+              <tr><td>Ó Siadhail</td><td>Connemara (Cois Fharraige)</td><td>Grammar spine</td></tr>
+              <tr><td>RnaG and TG4</td><td>Mixed Gaeltacht Irish</td><td>Hearing Ulster or Munster is ordinary</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="tuft">
+          <li>Duolingo’s course notes say it teaches the written standard. A 2024 post on a Connemara-Irish learner blog says its native audio was replaced by AI voices that do not make broad and slender distinctions. Older reports say a Connacht speaker recorded it. The current state is not confirmed from Duolingo itself. Use it for words, not for sounds.</li>
+          <li>Duolingo uses a standard or mixed variety rather than Connacht. Where a form differs, the Connacht form from Cormac, Abair, or Ó Siadhail takes precedence.</li>
+          <li>The Mayo Gaeltacht has its own local Irish. How it differs from Connemara is not described here. Nothing is invented. Ask local speakers.</li>
+          <li>Cormac will say which dialect a form belongs to, or that it is unsure.</li>
+        </ul>
+      </details>
+<details class="fold" id="phrases">
+        <summary>
+          <span class="sec-head">
+            <img class="sec-crest" src="assets/marks/crest-section.svg" alt="" width="1993" height="3193">
+            <span class="sec-bar" aria-hidden="true"></span>
+            <h2>Core Phrases</h2>
+          </span>
+        </summary>
+        <ol class="seq">
+          <li>Hello and thank you: Dia duit; Go raibh maith agat.</li>
+          <li>Asking for help: Arís, le do thoil; Ní thuigim; Níos moille, le do thoil.</li>
+          <li>Where he stands: Tá mé ag foghlaim Gaeilge; Níl ach beagán Gaeilge agam.</li>
+          <li>The request: An bhfuil cead agam beagán Gaeilge a labhairt leat? (draft, to check).</li>
+          <li>His name and where he is from.</li>
+          <li>Food and drink: Pionta, le do thoil.</li>
+          <li>Directions and prices: Cá bhfuil...? Numbers and times.</li>
+          <li>Mass and prayers.</li>
+          <li>Goodbye and thanks.</li>
+        </ol>
+      </details>
+<details class="fold" id="faith">
+        <summary>
+          <span class="sec-head">
+            <img class="sec-crest" src="assets/marks/crest-section.svg" alt="" width="1993" height="3193">
+            <span class="sec-bar" aria-hidden="true"></span>
+            <h2>Prayer Texts</h2>
+          </span>
+        </summary>
+        <p>Prayers run alongside the lessons as prayer, not as drills. Check each text against a printed Irish prayer book. Ask Cormac for the Connacht sound.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Prayer</th><th>Opening (draft)</th><th>Phase</th></tr>
+            </thead>
+            <tbody>
+              <tr><td lang="ga">Ár nAthair</td><td lang="ga">Ár nAthair atá ar neamh, go naofar d'ainm</td><td>0</td></tr>
+              <tr><td>Hail Mary</td><td lang="ga">Sé do bheatha, a Mhuire, atá lán de ghrásta, tá an Tiarna leat</td><td>1</td></tr>
+              <tr><td>Glory Be</td><td lang="ga">Glóir don Athair, agus don Mhac, agus don Spiorad Naomh</td><td>2</td></tr>
+              <tr><td>Mass responses</td><td>Wording to be checked against an Irish missal</td><td>3</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+      </div>
+
+      <div class="tab-panel" role="tabpanel" id="panel-resources" aria-labelledby="tab-resources" hidden>
+<details class="fold" id="resources">
         <summary>
           <span class="sec-head">
             <img class="sec-crest" src="assets/marks/crest-section.svg" alt="" width="1993" height="3193">
@@ -365,85 +559,7 @@
           </article>
         </div>
       </details>
-
-      <details class="fold" id="dialect">
-        <summary>
-          <span class="sec-head">
-            <img class="sec-crest" src="assets/marks/crest-section.svg" alt="" width="1993" height="3193">
-            <span class="sec-bar" aria-hidden="true"></span>
-            <h2>Connacht Dialect</h2>
-          </span>
-        </summary>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>Source</th><th>Dialect</th><th>Use</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Duolingo</td><td>An Caighdeán, a written standard, in a mixed course</td><td>Vocabulary only. Do not copy its sounds. Connacht forms take precedence</td></tr>
-              <tr><td>Cormac</td><td>Connacht</td><td>Flags standard versus Connacht forms</td></tr>
-              <tr><td>Abair voice</td><td>Connacht (sub-dialect not confirmed)</td><td>Sound model, then check Teanglann</td></tr>
-              <tr><td>Ó Siadhail</td><td>Connemara (Cois Fharraige)</td><td>Grammar spine</td></tr>
-              <tr><td>RnaG and TG4</td><td>Mixed Gaeltacht Irish</td><td>Hearing Ulster or Munster is ordinary</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <ul class="tuft">
-          <li>Duolingo’s course notes say it teaches the written standard. A 2024 post on a Connemara-Irish learner blog says its native audio was replaced by AI voices that do not make broad and slender distinctions. Older reports say a Connacht speaker recorded it. The current state is not confirmed from Duolingo itself. Use it for words, not for sounds.</li>
-          <li>Duolingo uses a standard or mixed variety rather than Connacht. Where a form differs, the Connacht form from Cormac, Abair, or Ó Siadhail takes precedence.</li>
-          <li>The Mayo Gaeltacht has its own local Irish. How it differs from Connemara is not described here. Nothing is invented. Ask local speakers.</li>
-          <li>Cormac will say which dialect a form belongs to, or that it is unsure.</li>
-        </ul>
-      </details>
-
-      <details class="fold" id="gaa">
-        <summary>
-          <span class="sec-head">
-            <img class="sec-crest" src="assets/marks/crest-section.svg" alt="" width="1993" height="3193">
-            <span class="sec-bar" aria-hidden="true"></span>
-            <h2>Gaelic Games</h2>
-          </span>
-        </summary>
-        <p>Mr. Joyce is a beginner at hurling and at Gaelic football, and a beginner at Irish. The strand runs through the five phases. Five tracked items are added after the original 25. The original identifiers are unchanged.</p>
-        <h3>The two games</h3>
-        <p>Both games are played on a grass pitch with an H-shaped goal at each end: two posts, a crossbar, and a net below the bar. The standard side is 15 players. A ball that passes between the posts and under the crossbar into the net is a goal and counts as 3 points. A ball that passes between the posts and over the crossbar is a point and counts as 1. A score is written as goals and points, for example 1-12, which is one goal and twelve points, 15 points in all.</p>
-        <p>Hurling is played with a stick and a small ball. Gaelic football is played with a larger round ball, using the hands and the feet. The ball is not thrown. A referee controls the match.</p>
-        <p>County teams contest provincial championships in Connacht, Leinster, Munster, and Ulster, and the All-Ireland championships. The senior football and hurling finals are summer fixtures. In 2026 the hurling final was on July 19, as stated by RTÉ on July 16, 2026. A final in July 2027 would fall in the last phase of this plan. Dates for 2027 are not fixed here. Maigh Eo is the Irish name of Mayo. The county’s senior inter-county team plays Gaelic football in the Connacht championship and the All-Ireland series.</p>
-        <h3>Irish terms</h3>
-        <p>Spellings and senses are from Foclóir Gaeilge–Béarla (Ó Dónaill) on teanglann.ie, except Maigh Eo, which is the Irish name of the county. Connacht sound: Abair.ie, voice ga_CO_pmc_piper. This page does not print a phonetic spelling.</p>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>Irish</th><th>Sense in Ó Dónaill</th></tr>
-            </thead>
-            <tbody>
-              <tr><td lang="ga">iománaíocht</td><td>Hurling (the act or the game). Feminine.</td></tr>
-              <tr><td lang="ga">camán</td><td>Hurling-stick, hurley. Masculine.</td></tr>
-              <tr><td lang="ga">sliotar</td><td>Hurley ball. Masculine.</td></tr>
-              <tr><td lang="ga">an pheil ghaelach</td><td>Gaelic football. Peil is feminine. Ó Dónaill prints the adjective in lower case.</td></tr>
-              <tr><td lang="ga">cúl</td><td>In sport: a goal, and also a back. Cúl a chur isteach: to score a goal.</td></tr>
-              <tr><td lang="ga">cúl báire</td><td>Goalkeeper. Not the goal.</td></tr>
-              <tr><td lang="ga">pointe</td><td>Point. Pointe a chur: to score a point.</td></tr>
-              <tr><td lang="ga">imreoir</td><td>Player. Imreoir peile: football player.</td></tr>
-              <tr><td lang="ga">foireann</td><td>Team. Foireann iomána: hurling team.</td></tr>
-              <tr><td lang="ga">réiteoir</td><td>In sport: referee.</td></tr>
-              <tr><td lang="ga">cluiche</td><td>Game. Cluiche iomána, cluiche peile. Cluiche ceannais na hÉireann: All-Ireland final.</td></tr>
-              <tr><td lang="ga">Maigh Eo</td><td>Mayo. The Irish name of the county.</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <h3>Listening</h3>
-        <ul class="tuft">
-          <li>First, read a written score and convert it.</li>
-          <li>Then follow score words in speech: cúl and pointe.</li>
-          <li>TG4 GAA Beo is live coverage of GAA matches. The player page at tg4.ie describes it in those words and, at the time of writing, listed Series 25.</li>
-          <li>RTÉ Raidió na Gaeltachta carried live Irish commentary of the 2026 All-Ireland senior football and hurling finals. The RTÉ statement of July 16, 2026 names the hurling final at 2:55 p.m. on July 19, 2026, on RTÉ Raidió na Gaeltachta, with commentary by Cárthach Bán Breathnach and analysis by Cathal Moore. That statement is about 2026, not a standing programme title.</li>
-          <li>Duolingo sports units, from the same July 8, 2025 list: Section 1, Unit 9, “Discuss sports,” and Section 3, Unit 16, “Talk about sports.” Approximate; Duolingo’s path changes over time. Those units are general sports, not a GAA course.</li>
-          <li>An Spota Dubh is an Irish-language sports programme from Raidió na Life 106.4FM, presented by Cárthach Bán Breathnach and Cian Ó Griallais. It is a discussion of the week’s sport, with interviews, not a match commentary. Apple Podcasts lists it as active from 2018 through 2026, with episodes in July 2026 on the All-Ireland football and hurling finals, including one on Maigh Eo. The station site also lists it on Saturday and refers listeners to iTunes and Soundcloud. The Apple category label is Rugby; the episodes are not limited to rugby.</li>
-        </ul>
-      </details>
-
-      <details class="fold" id="people">
+<details class="fold" id="people">
         <summary>
           <span class="sec-head">
             <img class="sec-crest" src="assets/marks/crest-section.svg" alt="" width="1993" height="3193">
@@ -511,104 +627,7 @@
           </article>
         </div>
       </details>
-
-      <details class="fold" id="grammar">
-        <summary>
-          <span class="sec-head">
-            <img class="sec-crest" src="assets/marks/crest-section.svg" alt="" width="1993" height="3193">
-            <span class="sec-bar" aria-hidden="true"></span>
-            <h2>Grammar Sequence</h2>
-          </span>
-        </summary>
-        <ol class="seq">
-          <li>Pronunciation and spelling: broad and slender (Phase 0).</li>
-          <li>The copula is against tá (Phase 1).</li>
-          <li>Séimhiú, then urú (Phases 1 and 2).</li>
-          <li>Present, past, then future tense (Phases 2 and 3).</li>
-          <li>Prepositional pronouns (Phases 2 and 3).</li>
-          <li>Numbers, 1 to 20, then with nouns (Phases 1 and 3).</li>
-          <li>The genitive, basics only, through place names (Phases 3 and 4).</li>
-        </ol>
-      </details>
-
-      <details class="fold" id="faith">
-        <summary>
-          <span class="sec-head">
-            <img class="sec-crest" src="assets/marks/crest-section.svg" alt="" width="1993" height="3193">
-            <span class="sec-bar" aria-hidden="true"></span>
-            <h2>Prayer Texts</h2>
-          </span>
-        </summary>
-        <p>Prayers run alongside the lessons as prayer, not as drills. Check each text against a printed Irish prayer book. Ask Cormac for the Connacht sound.</p>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>Prayer</th><th>Opening (draft)</th><th>Phase</th></tr>
-            </thead>
-            <tbody>
-              <tr><td lang="ga">Ár nAthair</td><td lang="ga">Ár nAthair atá ar neamh, go naofar d'ainm</td><td>0</td></tr>
-              <tr><td>Hail Mary</td><td lang="ga">Sé do bheatha, a Mhuire, atá lán de ghrásta, tá an Tiarna leat</td><td>1</td></tr>
-              <tr><td>Glory Be</td><td lang="ga">Glóir don Athair, agus don Mhac, agus don Spiorad Naomh</td><td>2</td></tr>
-              <tr><td>Mass responses</td><td>Wording to be checked against an Irish missal</td><td>3</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </details>
-
-      <details class="fold" id="checks">
-        <summary>
-          <span class="sec-head">
-            <img class="sec-crest" src="assets/marks/crest-section.svg" alt="" width="1993" height="3193">
-            <span class="sec-bar" aria-hidden="true"></span>
-            <h2>Progress Checks</h2>
-          </span>
-        </summary>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>Date</th><th>Check</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>12/27/26</td><td>Baseline recording and first self-assessment</td></tr>
-              <tr><td>01/31/27</td><td>Two-minute recording</td></tr>
-              <tr><td>02/28/27</td><td>Phase 1 check and recording</td></tr>
-              <tr><td>03/28/27</td><td>Two-minute recording</td></tr>
-              <tr><td>04/25/27</td><td>Phase 2 check and recording</td></tr>
-              <tr><td>05/30/27</td><td>Two-minute recording</td></tr>
-              <tr><td>06/15/27</td><td>Phase 3 check</td></tr>
-              <tr><td>06/27/27</td><td>Final check and recording, four skills</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <ul class="tuft">
-          <li>Each check is a 10 to 15 minute self-assessment with Cormac against a can-do list: yes, partly, or not yet. There is no score.</li>
-          <li>Compare each recording with the last for ease and sound, not for perfection. Mistakes are ordinary.</li>
-          <li>Cormac cannot judge pronunciation reliably. If possible, have a teacher or an Irish speaker hear a recording once or twice before July 2027.</li>
-        </ul>
-      </details>
-
-      <details class="fold" id="phrases">
-        <summary>
-          <span class="sec-head">
-            <img class="sec-crest" src="assets/marks/crest-section.svg" alt="" width="1993" height="3193">
-            <span class="sec-bar" aria-hidden="true"></span>
-            <h2>Core Phrases</h2>
-          </span>
-        </summary>
-        <ol class="seq">
-          <li>Hello and thank you: Dia duit; Go raibh maith agat.</li>
-          <li>Asking for help: Arís, le do thoil; Ní thuigim; Níos moille, le do thoil.</li>
-          <li>Where he stands: Tá mé ag foghlaim Gaeilge; Níl ach beagán Gaeilge agam.</li>
-          <li>The request: An bhfuil cead agam beagán Gaeilge a labhairt leat? (draft, to check).</li>
-          <li>His name and where he is from.</li>
-          <li>Food and drink: Pionta, le do thoil.</li>
-          <li>Directions and prices: Cá bhfuil...? Numbers and times.</li>
-          <li>Mass and prayers.</li>
-          <li>Goodbye and thanks.</li>
-        </ol>
-      </details>
-
-      <details class="fold" id="after">
+<details class="fold" id="after">
         <summary>
           <span class="sec-head">
             <img class="sec-crest" src="assets/marks/crest-section.svg" alt="" width="1993" height="3193">
@@ -618,54 +637,7 @@
         </summary>
         <p>After July 2027, continue at a lower weekly time. A class or a conversation circle is the next step, for example a Na Gaeil Chicago term or an online class. Cormac can continue as a practice tool. Cormac is not a substitute for speakers. A Gaeltacht week can be planned for 2028 if one is wanted.</p>
       </details>
-
-      <details class="fold" id="bible">
-        <summary>
-          <span class="sec-head">
-            <img class="sec-crest" src="assets/marks/crest-section.svg" alt="" width="1993" height="3193">
-            <span class="sec-bar" aria-hidden="true"></span>
-            <h2>Long-Term Reading</h2>
-          </span>
-        </summary>
-        <p>The aim after the July 2027 plan is to read the complete Bible in Irish. That requires roughly a B2 reading level and is a multi-year aim. It is not one of the tracked milestones, and it is not expected by July 2027.</p>
-        <p>The reference text is An Bíobla Naofa, the Maynooth Bible, completed in 1981. Copyright is An Sagart, 1981. YouVersion describes it as a translation from the Hebrew, Aramaic, and Greek. The Global Bible Irish information page names it “An Bíobla Naofa (Maynooth Bible) 1981” and lists An Sagart among the licensors. The same 1981 text is in the YouVersion Bible App. It is not the Bedell Bible.</p>
-        <p>An Bíobla Naomhtha 1817 (Bedell) is a separate, older text: the Bedell Old Testament and the O’Donnell New Testament, first printed together in 1690 and issued in this edition by the British and Foreign Bible Society. YouVersion carries it as its own version. Its Irish is an older literary standard. It is not the reference text for this aim.</p>
-        <p>YouVersion states that An Bíobla Naofa may be quoted, without written permission, up to 500 verses, provided the verses are not more than 25 percent of the work in which they appear and a complete book is not quoted. Longer quotation needs written permission from An Sagart.</p>
-        <h3>Stages</h3>
-        <ol class="seq">
-          <li>Familiar liturgical texts in Irish: the Our Father, the Hail Mary, and Mass readings. These overlap the prayer texts already in the July plan.</li>
-          <li>A short Gospel, for example Mark, read with a dictionary.</li>
-          <li>The four Gospels and Acts.</li>
-          <li>The remaining New Testament.</li>
-          <li>The Old Testament.</li>
-        </ol>
-        <p>Supports: <a href="https://www.focloir.ie/en">focloir.ie</a> for Irish–English senses, <a href="https://www.teanglann.ie/en/">teanglann.ie</a> for dictionary entries and pronunciation, and an English Bible read in parallel. Do not treat a dictionary gloss as a Connacht form. Check disputed forms with Cormac.</p>
-        <aside class="takeaway">
-          <p class="takeaway-label">The takeaway</p>
-          <p>Reading An Bíobla Naofa through is a multi-year aim at roughly B2. It sits after July 2027 and outside the tracked milestones.</p>
-        </aside>
-      </details>
-
-      <details class="fold" id="open">
-        <summary>
-          <span class="sec-head">
-            <img class="sec-crest" src="assets/marks/crest-section.svg" alt="" width="1993" height="3193">
-            <span class="sec-bar" aria-hidden="true"></span>
-            <h2>Open Items</h2>
-          </span>
-        </summary>
-        <ul class="tuft">
-          <li>Mr. Joyce: whether to join a class (Conradh na Gaeilge or Na Gaeil) or a beginner intensive.</li>
-          <li>Not confirmed: spring 2027 class days, times, and prices for Na Gaeil, Conradh na Gaeilge, and Gael Linn.</li>
-          <li>The Gaeltacht areas and the Connacht shade on the map are simplified. The official map decides any boundary question.</li>
-          <li>Not confirmed: the current state of Duolingo’s audio, and the sub-dialect of the Abair voice.</li>
-          <li>Duolingo unit names are from a public list of July 8, 2025. A later public count of sections differs. Treat every unit citation as approximate. Duolingo’s path changes over time.</li>
-          <li>The Fuaimeanna na Gaeilge site failed to load, so it is not listed. Only one podcast, Gaeilge Weekly, was verified for general listening. An Spota Dubh is verified separately as a sports programme.</li>
-          <li>Ticks on this page last only in the viewer’s browser, and only if the viewer allows saving. To record progress on the page itself, tell Cormac.</li>
-        </ul>
-      </details>
-
-      <details class="fold" id="links">
+<details class="fold" id="links">
         <summary>
           <span class="sec-head">
             <img class="sec-crest" src="assets/marks/crest-section.svg" alt="" width="1993" height="3193">
@@ -707,13 +679,95 @@
           <li><a href="https://gaeilgechonamara.com/why-not-duolingo-and-what-to-use-instead/">Why not Duolingo for Irish</a><span>Gaeilge Chonamara</span></li>
         </ul>
       </details>
+      </div>
 
-      <img class="end-knot" src="assets/marks/knot.svg" alt="">
-      <p class="source-note">Found by Grok Bot on December 8, 2026. Map: Natural Earth coastline, public domain. Gaeltacht boundaries © Tailte Éireann, CC BY 4.0, simplified. Crest and logo: the Joyce family marks, recolored to the Irish palette by a fill swap. Fonts: Playfair Display Lining, Montserrat, and Uncial Antiqua Lining under the SIL Open Font License; Joyce Symbols under its DejaVu license. The knot is original.</p>
-      <footer class="site-footer">
+      <div class="tab-panel" role="tabpanel" id="panel-games" aria-labelledby="tab-games" hidden>
+<details class="fold" id="gaa">
+        <summary>
+          <span class="sec-head">
+            <img class="sec-crest" src="assets/marks/crest-section.svg" alt="" width="1993" height="3193">
+            <span class="sec-bar" aria-hidden="true"></span>
+            <h2>Gaelic Games</h2>
+          </span>
+        </summary>
+        <p>Mr. Joyce is a beginner at hurling and at Gaelic football, and a beginner at Irish. The strand runs through the five phases. Five tracked items are added after the original 25. The original identifiers are unchanged.</p>
+        <h3>The two games</h3>
+        <p>Both games are played on a grass pitch with an H-shaped goal at each end: two posts, a crossbar, and a net below the bar. The standard side is 15 players. A ball that passes between the posts and under the crossbar into the net is a goal and counts as 3 points. A ball that passes between the posts and over the crossbar is a point and counts as 1. A score is written as goals and points, for example 1-12, which is one goal and twelve points, 15 points in all.</p>
+        <p>Hurling is played with a stick and a small ball. Gaelic football is played with a larger round ball, using the hands and the feet. The ball is not thrown. A referee controls the match.</p>
+        <p>County teams contest provincial championships in Connacht, Leinster, Munster, and Ulster, and the All-Ireland championships. The senior football and hurling finals are summer fixtures. In 2026 the hurling final was on July 19, as stated by RTÉ on July 16, 2026. A final in July 2027 would fall in the last phase of this plan. Dates for 2027 are not fixed here. Maigh Eo is the Irish name of Mayo. The county’s senior inter-county team plays Gaelic football in the Connacht championship and the All-Ireland series.</p>
+        <h3>Irish terms</h3>
+        <p>Spellings and senses are from Foclóir Gaeilge–Béarla (Ó Dónaill) on teanglann.ie, except Maigh Eo, which is the Irish name of the county. Connacht sound: Abair.ie, voice ga_CO_pmc_piper. This page does not print a phonetic spelling.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Irish</th><th>Sense in Ó Dónaill</th></tr>
+            </thead>
+            <tbody>
+              <tr><td lang="ga">iománaíocht</td><td>Hurling (the act or the game). Feminine.</td></tr>
+              <tr><td lang="ga">camán</td><td>Hurling-stick, hurley. Masculine.</td></tr>
+              <tr><td lang="ga">sliotar</td><td>Hurley ball. Masculine.</td></tr>
+              <tr><td lang="ga">an pheil ghaelach</td><td>Gaelic football. Peil is feminine. Ó Dónaill prints the adjective in lower case.</td></tr>
+              <tr><td lang="ga">cúl</td><td>In sport: a goal, and also a back. Cúl a chur isteach: to score a goal.</td></tr>
+              <tr><td lang="ga">cúl báire</td><td>Goalkeeper. Not the goal.</td></tr>
+              <tr><td lang="ga">pointe</td><td>Point. Pointe a chur: to score a point.</td></tr>
+              <tr><td lang="ga">imreoir</td><td>Player. Imreoir peile: football player.</td></tr>
+              <tr><td lang="ga">foireann</td><td>Team. Foireann iomána: hurling team.</td></tr>
+              <tr><td lang="ga">réiteoir</td><td>In sport: referee.</td></tr>
+              <tr><td lang="ga">cluiche</td><td>Game. Cluiche iomána, cluiche peile. Cluiche ceannais na hÉireann: All-Ireland final.</td></tr>
+              <tr><td lang="ga">Maigh Eo</td><td>Mayo. The Irish name of the county.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Listening</h3>
+        <ul class="tuft">
+          <li>First, read a written score and convert it.</li>
+          <li>Then follow score words in speech: cúl and pointe.</li>
+          <li>TG4 GAA Beo is live coverage of GAA matches. The player page at tg4.ie describes it in those words and, at the time of writing, listed Series 25.</li>
+          <li>RTÉ Raidió na Gaeltachta carried live Irish commentary of the 2026 All-Ireland senior football and hurling finals. The RTÉ statement of July 16, 2026 names the hurling final at 2:55 p.m. on July 19, 2026, on RTÉ Raidió na Gaeltachta, with commentary by Cárthach Bán Breathnach and analysis by Cathal Moore. That statement is about 2026, not a standing programme title.</li>
+          <li>Duolingo sports units, from the same July 8, 2025 list: Section 1, Unit 9, “Discuss sports,” and Section 3, Unit 16, “Talk about sports.” Approximate; Duolingo’s path changes over time. Those units are general sports, not a GAA course.</li>
+          <li>An Spota Dubh is an Irish-language sports programme from Raidió na Life 106.4FM, presented by Cárthach Bán Breathnach and Cian Ó Griallais. It is a discussion of the week’s sport, with interviews, not a match commentary. Apple Podcasts lists it as active from 2018 through 2026, with episodes in July 2026 on the All-Ireland football and hurling finals, including one on Maigh Eo. The station site also lists it on Saturday and refers listeners to iTunes and Soundcloud. The Apple category label is Rugby; the episodes are not limited to rugby.</li>
+        </ul>
+      
+        <h3 id="gaa-tracked">Tracked items</h3>
+        <div id="gaa-list"></div>
+      </details>
+      </div>
+
+      <div class="tab-panel" role="tabpanel" id="panel-reading" aria-labelledby="tab-reading" hidden>
+<details class="fold" id="bible">
+        <summary>
+          <span class="sec-head">
+            <img class="sec-crest" src="assets/marks/crest-section.svg" alt="" width="1993" height="3193">
+            <span class="sec-bar" aria-hidden="true"></span>
+            <h2>Long-Term Reading</h2>
+          </span>
+        </summary>
+        <p>The aim after the July 2027 plan is to read the complete Bible in Irish. That requires roughly a B2 reading level and is a multi-year aim. It is not one of the tracked milestones, and it is not expected by July 2027.</p>
+        <p>The reference text is An Bíobla Naofa, the Maynooth Bible, completed in 1981. Copyright is An Sagart, 1981. YouVersion describes it as a translation from the Hebrew, Aramaic, and Greek. The Global Bible Irish information page names it “An Bíobla Naofa (Maynooth Bible) 1981” and lists An Sagart among the licensors. The same 1981 text is in the YouVersion Bible App. It is not the Bedell Bible.</p>
+        <p>An Bíobla Naomhtha 1817 (Bedell) is a separate, older text: the Bedell Old Testament and the O’Donnell New Testament, first printed together in 1690 and issued in this edition by the British and Foreign Bible Society. YouVersion carries it as its own version. Its Irish is an older literary standard. It is not the reference text for this aim.</p>
+        <p>YouVersion states that An Bíobla Naofa may be quoted, without written permission, up to 500 verses, provided the verses are not more than 25 percent of the work in which they appear and a complete book is not quoted. Longer quotation needs written permission from An Sagart.</p>
+        <h3>Stages</h3>
+        <ol class="seq">
+          <li>Familiar liturgical texts in Irish: the Our Father, the Hail Mary, and Mass readings. These overlap the prayer texts already in the July plan.</li>
+          <li>A short Gospel, for example Mark, read with a dictionary.</li>
+          <li>The four Gospels and Acts.</li>
+          <li>The remaining New Testament.</li>
+          <li>The Old Testament.</li>
+        </ol>
+        <p>Supports: <a href="https://www.focloir.ie/en">focloir.ie</a> for Irish–English senses, <a href="https://www.teanglann.ie/en/">teanglann.ie</a> for dictionary entries and pronunciation, and an English Bible read in parallel. Do not treat a dictionary gloss as a Connacht form. Check disputed forms with Cormac.</p>
+        <aside class="takeaway">
+          <p class="takeaway-label">The takeaway</p>
+          <p>Reading An Bíobla Naofa through is a multi-year aim at roughly B2. It sits after July 2027 and outside the tracked milestones.</p>
+        </aside>
+      </details>
+      </div>
+<img class="end-knot" src="assets/marks/knot.svg" alt="">
+<p class="source-note">Found by Grok Bot on December 8, 2026. Map: Natural Earth coastline, public domain. Gaeltacht boundaries © Tailte Éireann, CC BY 4.0, simplified. Crest and logo: the Joyce family marks, recolored to the Irish palette by a fill swap. Fonts: Playfair Display Lining, Montserrat, and Uncial Antiqua Lining under the SIL Open Font License; Joyce Symbols under its DejaVu license. The knot is original.</p>
+<footer class="site-footer">
         <p>The Joyce Family</p>
       </footer>
     </main>
+
   </div>
   <noscript>
     <p class="wrap">The map and the tick boxes need JavaScript. The rest of this page can be read without it.</p>
