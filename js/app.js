@@ -401,10 +401,35 @@
     });
   }
 
+  function stackTables() {
+    Array.prototype.forEach.call(document.querySelectorAll("table"), function (table) {
+      var heads = Array.prototype.map.call(table.querySelectorAll("thead th"), function (th) {
+        return th.textContent.replace(/\s+/g, " ").trim();
+      });
+      Array.prototype.forEach.call(table.querySelectorAll("tbody tr"), function (tr) {
+        Array.prototype.forEach.call(tr.children, function (cell, i) {
+          if (heads[i]) cell.setAttribute("data-label", heads[i]);
+        });
+      });
+    });
+  }
+
+  function bindToTop() {
+    var btn = document.querySelector(".to-top");
+    if (!btn) return;
+    var onScroll = function () {
+      btn.hidden = window.scrollY < 500;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
   async function init() {
     document.documentElement.classList.add("js");
     state.saving = probeStorage();
     state.done = readStore();
+    stackTables();
+    bindToTop();
     bind();
     applyViewBox();
     renderSaveNote();
