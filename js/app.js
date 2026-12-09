@@ -124,15 +124,211 @@
     var totalEl = $("kpi-total");
     if (doneEl) doneEl.textContent = String(c.done);
     if (leftEl) leftEl.textContent = String(c.left);
-    if (totalEl) totalEl.textContent = "of " + c.total + " milestones";
+    if (totalEl) totalEl.textContent = String(c.total);
     var planLine = $("plan-progress");
     if (planLine) planLine.textContent = line;
+    renderDashboard(c);
     document.querySelectorAll("[data-phase-count]").forEach(function (el) {
       var phase = R.phases[Number(el.getAttribute("data-phase-count"))];
       var study = phase.items.filter(function (item) { return !isGaa(item); });
       var n = study.filter(function (item) { return isDone(item.id); }).length;
       el.textContent = phase.name + ": " + n + " of " + study.length + " done.";
     });
+  }
+
+  var CHECKS = [
+    [2026, 11, 27, "December 27, 2026"],
+    [2027, 0, 31, "January 31, 2027"],
+    [2027, 1, 28, "February 28, 2027"],
+    [2027, 2, 28, "March 28, 2027"],
+    [2027, 3, 25, "April 25, 2027"],
+    [2027, 4, 30, "May 30, 2027"],
+    [2027, 5, 15, "June 15, 2027"],
+    [2027, 5, 27, "June 27, 2027"]
+  ];
+  var PHASE_SHORT = ["Sounds", "Foundations", "Past & Present", "Scenarios", "Review"];
+  var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+  function setDone(id, on) {
+    if (on) state.done[id] = true;
+    else delete state.done[id];
+    persist();
+    document.querySelectorAll("#phase-list input, #gaa-list input").forEach(function (input) {
+      if (input.getAttribute("data-id") === id) input.checked = !!on;
+    });
+    renderProgress();
+  }
+
+  function parsePoint(token, isEnd) {
+    var text = String(token || "").trim();
+    var numeric = text.match(/^(\d{2})\/(\d{2})\/(\d{2})$/);
+    if (numeric) return new Date(2000 + Number(numeric[3]), Number(numeric[1]) - 1, Number(numeric[2]));
+    var month = text.match(/^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)-(\d{2})$/);
+    if (month) {
+      var index = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 }[month[1]];
+      var year = 2000 + Number(month[2]);
+      return isEnd ? new Date(year, index + 1, 0) : new Date(year, index, 1);
+    }
+    return null;
+  }
+
+  function phaseRange(phase) {
+    var parts = phase.dates.split(/\s+[–-]\s+/);
+    return { start: parsePoint(parts[0], false), end: parsePoint(parts[1] || parts[0], true) };
+  }
+
+  function sameDay(a, b) {
+    return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+  }
+
+  function formatRange(phase) {
+    var bounds = phaseRange(phase);
+    var start = bounds.start;
+    var end = bounds.end;
+    if (!start || !end) return phase.dates;
+    if (/[A-Za-z]{3}-\d{2}/.test(phase.dates)) {
+      return MONTHS[start.getMonth()] + " " + start.getDate() + ", " + start.getFullYear() + " – " + MONTHS[end.getMonth()] + " " + end.getFullYear();
+    }
+    if (start.getFullYear() === end.getFullYear() && start.getMonth() === end.getMonth()) {
+      return MONTHS[start.getMonth()] + " " + start.getDate() + "–" + end.getDate() + ", " + start.getFullYear();
+    }
+    if (start.getFullYear() === end.getFullYear()) {
+      return MONTHS[start.getMonth()] + " " + start.getDate() + " – " + MONTHS[end.getMonth()] + " " + end.getDate() + ", " + start.getFullYear();
+    }
+    return MONTHS[start.getMonth()] + " " + start.getDate() + ", " + start.getFullYear() + " – " + MONTHS[end.getMonth()] + " " + end.getDate() + ", " + end.getFullYear();
+  }
+
+  function phaseTitle(phase) {
+    var match = phase.name.match(/^(\d+)\s+(.*)$/);
+    if (!match) return phase.name;
+    return "Phase " + match[1] + " · " + match[2];
+  }
+
+  function todayDate() {
+    var now = new Date();
+    return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  }
+
+  function currentPhase(today) {
+    var found = null;
+    R.phases.forEach(function (phase) {
+      var bounds = phaseRange(phase);
+      if (bounds.start && bounds.end && today >= bounds.start && today <= bounds.end) found = phase;
+    });
+    if (found) return found;
+    var first = phaseRange(R.phases[0]);
+    var last = phaseRange(R.phases[R.phases.length - 1]);
+    if (first.start && today < first.start) return R.phases[0];
+    if (last.end && today > last.end) return null;
+    var latest = R.phases[0];
+    R.phases.forEach(function (phase) {
+      var bounds = phaseRange(phase);
+      if (bounds.start && today >= bounds.start) latest = phase;
+    });
+    return latest;
+  }
+
+  function setRing(id, done, total, label) {
+    var ring = $(id);
+    if (!ring) return;
+    var arc = ring.querySelector(".ring-arc");
+    var circ = 2 * Math.PI * 15;
+    var frac = total ? Math.max(0, Math.min(1, done / total)) : 0;
+    if (arc) {
+      arc.setAttribute("stroke-dasharray", circ.toFixed(2));
+      arc.setAttribute("stroke-dashoffset", (circ * (1 - frac)).toFixed(2));
+    }
+    ring.setAttribute("aria-label", label);
+  }
+
+  function renderDashboard(c) {
+    var today = todayDate();
+    var phase = currentPhase(today);
+    var nameEl = $("now-name");
+    var dateEl = $("now-dates");
+    if (phase) {
+      if (nameEl) nameEl.textContent = phaseTitle(phase);
+      if (dateEl) dateEl.textContent = formatRange(phase);
+      var phaseDone = phase.items.filter(function (item) { return isDone(item.id); }).length;
+      var phaseTotal = phase.items.length;
+      var phaseNum = $("phase-done");
+      var phaseDen = $("phase-total");
+      if (phaseNum) phaseNum.textContent = String(phaseDone);
+      if (phaseDen) phaseDen.textContent = String(phaseTotal);
+      setRing("phase-ring", phaseDone, phaseTotal, phaseDone + " of " + phaseTotal + " milestones in " + phaseTitle(phase));
+    } else {
+      if (nameEl) nameEl.textContent = "After the plan";
+      if (dateEl) dateEl.textContent = "The July 2027 plan has ended.";
+      setRing("phase-ring", 0, 1, "The July 2027 plan has ended.");
+    }
+    setRing("all-ring", c.done, c.total, c.done + " of " + c.total + " milestones");
+
+    document.querySelectorAll("[data-phase-link]").forEach(function (link) {
+      var on = phase && String(phase.id) === link.getAttribute("data-phase-link");
+      link.classList.toggle("is-now", !!on);
+      if (on) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    });
+    var pin = $("today-pin");
+    if (pin) {
+      var start = new Date(2026, 11, 8).getTime();
+      var end = new Date(2027, 6, 31).getTime();
+      var t = today.getTime();
+      var frac = t <= start ? 0 : t >= end ? 1 : (t - start) / (end - start);
+      pin.style.left = (frac * 100) + "%";
+      pin.hidden = false;
+    }
+
+    var slot = $("next-slot");
+    if (slot) {
+      var keepFocus = document.activeElement && document.activeElement.id === "next-tick";
+      var next = null;
+      R.allItems.some(function (item) {
+        if (!isDone(item.id)) { next = item; return true; }
+        return false;
+      });
+      slot.textContent = "";
+      if (!next) {
+        var doneNote = document.createElement("p");
+        doneNote.textContent = "All " + c.total + " milestones are ticked.";
+        slot.appendChild(doneNote);
+      } else {
+        var label = document.createElement("label");
+        label.className = "tick next-tick";
+        var input = document.createElement("input");
+        input.type = "checkbox";
+        input.id = "next-tick";
+        input.setAttribute("data-id", next.id);
+        input.setAttribute("aria-describedby", "next-text");
+        input.addEventListener("change", function () {
+          setDone(next.id, input.checked);
+          setMessage("");
+        });
+        var span = document.createElement("span");
+        span.id = "next-text";
+        span.textContent = next.text;
+        label.appendChild(input);
+        label.appendChild(span);
+        slot.appendChild(label);
+        if (keepFocus) input.focus();
+      }
+    }
+    var checkEl = $("next-check");
+    if (checkEl) {
+      var upcoming = null;
+      CHECKS.some(function (row) {
+        var when = new Date(row[0], row[1], row[2]);
+        if (when >= today) { upcoming = { when: when, label: row[3] }; return true; }
+        return false;
+      });
+      if (!upcoming) {
+        checkEl.textContent = "No further progress check is scheduled.";
+      } else {
+        var days = Math.round((upcoming.when.getTime() - today.getTime()) / 86400000);
+        var remain = days === 0 ? "Today." : days === 1 ? "1 day remaining." : days + " days remaining.";
+        checkEl.textContent = "Next progress check: " + upcoming.label + ". " + remain;
+      }
+    }
   }
 
   function renderSaveNote() {
@@ -294,10 +490,7 @@
     input.setAttribute("data-id", item.id);
     input.checked = isDone(item.id);
     input.addEventListener("change", function () {
-      if (input.checked) state.done[item.id] = true;
-      else delete state.done[item.id];
-      persist();
-      renderProgress();
+      setDone(item.id, input.checked);
       setMessage("");
     });
     var span = document.createElement("span");
@@ -464,9 +657,11 @@
       if (panel) {
         if (on) {
           panel.removeAttribute("hidden");
-          Array.prototype.forEach.call(panel.querySelectorAll("details"), function (details) {
-            details.open = true;
-          });
+          if (name !== "overview") {
+            Array.prototype.forEach.call(panel.querySelectorAll("details"), function (details) {
+              details.open = true;
+            });
+          }
         } else {
           panel.setAttribute("hidden", "");
         }
