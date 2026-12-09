@@ -1,14 +1,8 @@
-# Joyce Family / Muintir Seoighe — Irish Roadmap to Ireland, July 2027
+# Irish Roadmap
 
-DRAFT for Mr. Joyce's edits. A static page for a Connacht Irish learning plan from December 2026 to July 2027.
+A static study page for Connacht Irish from December 2026 through July 2027, on the Joyce Family brand with an Irish palette. Ticks are stored in the browser. The original 25 milestone identifiers are unchanged. Five Gaelic-games items are appended (`gaa1` to `gaa5`).
 
-The page is plain HTML, CSS and JavaScript. Ticks for the 25 milestones stay in the browser (`localStorage`) and can be exported, imported or cleared. Progress is only "N of 25 milestones done, M remaining".
-
-The Joyce Family name and crest are branding only. The page does not include family history or a travel itinerary.
-
-## View locally
-
-From this folder:
+## Local view
 
 ```bash
 python3 -m http.server 4173
@@ -16,21 +10,50 @@ python3 -m http.server 4173
 
 Open `http://127.0.0.1:4173/`.
 
-## GitHub Pages
+## Pages
 
-The site is published at [https://gojohn-1-1.github.io/irish-roadmap/](https://gojohn-1-1.github.io/irish-roadmap/).
+Published at [https://gojohn-1-1.github.io/irish-roadmap/](https://gojohn-1-1.github.io/irish-roadmap/). `.github/workflows/pages.yml` deploys on pushes to `main`. The Pages source is GitHub Actions.
 
-`.github/workflows/pages.yml` deploys the page with GitHub Actions when `main` changes. Pages has to be set to **GitHub Actions** as the source.
+## Brand
 
-## Map and crest
+Headlines and figures use Playfair Display Lining. Body, labels, and the footer use Montserrat. Uncial Antiqua Lining is used only for the words “The takeaway.” Joyce Symbols supplies the list tuft, the open tuft, and the KPI cross. The header uses the white primary logo. Section heads use the crest, recolored from maroon `#5E1A2B` to `#0E4D3B` by a fill swap, with a vertical bar. The monogram is not used. Licenses are in `assets/fonts/`.
 
-- Coastline: Natural Earth, public domain, simplified in `assets/map-geometry.json`.
-- Gaeltacht areas: © Tailte Éireann, CC BY 4.0, simplified. The official map decides any boundary question.
-- Connacht is a simplified dialect-region shade, not an official boundary.
-- Crest: the Joyce family mark (`assets/crest_white.png`), used as branding.
+The Irish palette keeps the Joyce roles: deep green for maroon, darker green for oxblood, saffron for wheat, and a light Atlantic blue for the restricted highlight. Parchment, cream, rule, and ink stay close to the Joyce values. Muted is darkened slightly so small text meets WCAG AA. Atlantic is lightened to `#74C0D4` so the takeaway label meets AA on the green panel. The highlight stays on the takeaway spine and label and on one KPI mark.
 
-No OpenStreetMap tiles are used.
+The knot in `assets/marks/knot.svg` is original artwork for this page.
 
-## Note
+## Duolingo units
 
-Every Irish phrase is a draft to check. Anything not confirmed is marked on the page.
+Unit names are taken from the unofficial public list [Irish from English, 66 units](https://duolingodata.com/dat/gafen66v2.html), dated July 8, 2025 and edited July 9, 2025. That page gives Section 1 (9 units), Section 2 (30 units), and Section 3 (27 units), with a name for each unit. The Duome guidebook for the same course was not publicly readable. A November 2026 summary of unit counts lists a different section structure and does not give unit names. Every citation on the page is therefore marked approximate. Duolingo’s path changes over time.
+
+Duolingo is a standard or mixed variety, not Connacht. Connacht forms from Cormac, Abair, and Ó Siadhail take precedence.
+
+Sports units cited from that July 2025 list: Section 1, Unit 9, “Discuss sports,” and Section 3, Unit 16, “Talk about sports.” They are general sports units, not a GAA course.
+
+## Gaelic games terms
+
+Senses are from Foclóir Gaeilge–Béarla (Ó Dónaill) on teanglann.ie, checked December 2026:
+
+- iománaíocht: hurling
+- camán: hurley
+- sliotar: hurley ball
+- an pheil ghaelach: Gaelic football
+- cúl: a goal in sport (also “back”); cúl a chur isteach, to score a goal
+- cúl báire: goalkeeper, not the goal
+- pointe: a point; pointe a chur, to score a point
+- imreoir: player
+- foireann: team; foireann iomána, hurling team
+- réiteoir: referee
+- cluiche: game; cluiche ceannais na hÉireann, All-Ireland final
+
+Maigh Eo is the Irish name of Mayo. Connacht audio is Abair.ie, voice ga_CO_pmc_piper. No phonetic spelling is printed.
+
+Listening: [TG4 GAA Beo](https://www.tg4.ie/en/player/gaa-beo/) (live GAA coverage). RTÉ Raidió na Gaeltachta carried live Irish commentary of the 2026 All-Ireland finals ([RTÉ, July 16, 2026](https://about.rte.ie/ie/2026/07/16/rte-ag-craoladh-beo-i-ngaeilge-on-taobhline-o-na-cluichi-ceannais-peile-agus-iomanaiochta/)). [An Spota Dubh](https://podcasts.apple.com/ie/podcast/an-spota-dubh/id1349901359) is a Raidió na Life sports discussion podcast, presented by Cárthach Bán Breathnach and Cian Ó Griallais, with episodes through 2026. It is not match commentary.
+
+## Bible
+
+The long-term reading text is An Bíobla Naofa, the Maynooth Bible, completed in 1981, copyright An Sagart, 1981. YouVersion and the Global Bible Irish information page describe it as a translation from the Hebrew, Aramaic, and Greek, and list it apart from An Bíobla Naomhtha 1817 (Bedell). The 1981 text is in the YouVersion app. Bedell is not the reference text. The aim is roughly B2 reading and is outside the tracked milestones.
+
+## Map
+
+Natural Earth coastline, public domain. Gaeltacht boundaries © Tailte Éireann, CC BY 4.0, simplified.
