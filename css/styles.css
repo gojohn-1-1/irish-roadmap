@@ -84,7 +84,10 @@
 *::before,
 *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  background: var(--primary);
+}
 
 body {
   margin: 0;
@@ -754,11 +757,11 @@ ol.seq li + li { margin-top: 0.4rem; }
 
 @media (max-width: 720px) {
   .header-main {
-    padding: 0.15rem 0 0.35rem;
-    padding-top: calc(0.15rem + env(safe-area-inset-top));
+    padding: 1.25rem 0;
+    padding-top: calc(1.25rem + env(safe-area-inset-top));
   }
   .brand { gap: 0.55rem; }
-  .brand img { width: 5.6rem; }
+  .brand img { width: 7.75rem; }
   h1 { font-size: 1.2rem; }
   .lead { margin-top: 0.7rem; font-size: 1rem; }
   .toc {
