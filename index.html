@@ -99,171 +99,186 @@
   <div class="wrap page">
     <main id="content">
       <div class="tab-panel" role="tabpanel" id="panel-overview" aria-labelledby="tab-overview">
-        <p class="lead">Connacht Irish, in four skills, from December 2026 through July 2027. A later aim is to read the Bible in Irish.</p>
-<div class="kpis" aria-label="Progress">
-        <article class="kpi">
-          <p class="kpi-value" id="kpi-done">0</p>
-          <p class="kpi-label">Done</p>
-          <p class="kpi-note"><span class="cross" aria-hidden="true">✠</span> <span id="kpi-total">of 30 milestones</span></p>
+      <div class="dash">
+        <article class="dash-card now-card" id="now">
+          <div>
+            <p class="dash-label">Current phase</p>
+            <h2 class="now-name" id="now-name">Phase 0 · Sounds</h2>
+            <p class="now-dates" id="now-dates">December 8–31, 2026</p>
+          </div>
+          <div class="now-rings">
+            <div class="ring" id="phase-ring" role="img" aria-label="0 of 5 milestones in this phase">
+              <svg viewBox="0 0 36 36" aria-hidden="true">
+                <circle class="ring-track" cx="18" cy="18" r="15"></circle>
+                <circle class="ring-arc" cx="18" cy="18" r="15" stroke-dasharray="94.25" stroke-dashoffset="94.25" transform="rotate(-90 18 18)"></circle>
+              </svg>
+              <p><span class="ring-num" id="phase-done">0</span> <span class="ring-of">of <span id="phase-total">5</span></span></p>
+            </div>
+            <div class="ring ring-all" id="all-ring" role="img" aria-label="0 of 30 milestones">
+              <svg viewBox="0 0 36 36" aria-hidden="true">
+                <circle class="ring-track" cx="18" cy="18" r="15"></circle>
+                <circle class="ring-arc" cx="18" cy="18" r="15" stroke-dasharray="94.25" stroke-dashoffset="94.25" transform="rotate(-90 18 18)"></circle>
+              </svg>
+              <p><span class="ring-num" id="kpi-done">0</span> <span class="ring-of">of <span id="kpi-total">30</span></span></p>
+            </div>
+          </div>
+          <p id="progress" class="visually-hidden" aria-live="polite">0 of 30 milestones done, 30 remaining.</p>
+          <span id="kpi-left" class="visually-hidden">30</span>
         </article>
-        <article class="kpi">
-          <p class="kpi-value" id="kpi-left">30</p>
-          <p class="kpi-label">Remaining</p>
-        </article>
-      </div>
-<p id="progress" class="visually-hidden" aria-live="polite">0 of 30 milestones done, 30 remaining.</p>
-<article class="panel" style="margin-top:1.25rem">
-        <p class="panel-label">Status</p>
-        <p class="panel-value">Draft</p>
-        <p class="panel-note">December 8, 2026. Every Irish phrase is a draft to check with Cormac. Items that are not confirmed are marked.</p>
-      </article>
-<section id="aim">
-        <div class="sec-head">
-          <h2>Learning Aim</h2>
-        </div>
-        <p>The objective is the highest level of Irish that can reasonably be reached by July 2027, across comprehension, speaking, reading, and writing. It is not a single conversation.</p>
-        <div class="panels">
-          <article class="panel">
-            <p class="panel-label">Pace</p>
-            <p class="panel-value">4.5 hr</p>
-            <p class="panel-note">About 30 weeks. Roughly 140 hours.</p>
-          </article>
-          <article class="panel">
-            <p class="panel-label">Likely</p>
-            <p class="panel-value">A2</p>
-            <p class="panel-note">At that pace, by July 2027. An estimate, not a promise.</p>
-          </article>
-          <article class="panel">
-            <p class="panel-label">If more time</p>
-            <p class="panel-value">B1</p>
-            <p class="panel-note">A stronger A2, or early B1, is possible with more hours. It is not assumed.</p>
-          </article>
-        </div>
-        <h3>Specific</h3>
-        <p>By July 2027, handle familiar material in all four skills: follow slow speech, take part in a short exchange, read a short prepared text, and write a short paragraph. Topics include greetings, personal introduction, food and drink, directions, the past, and simple plans.</p>
-        <h3>Measurable</h3>
-        <p>Phase checks and monthly recordings are compared with earlier recordings for ease and accuracy. There is no score. The final check on June 27, 2027 covers the four skills against a can-do list marked yes, partly, or not yet.</p>
-        <h3>Achievable</h3>
-        <p>About 4.5 hours a week for about 30 weeks is roughly 140 hours. There is no reliable published figure for hours per level in Irish, so 140 hours is a rough guide. The plan assumes a start from the beginning. Earlier Duolingo Irish may return, but it is not counted.</p>
-        <h3>Relevant</h3>
-        <p>The plan is for Connacht Irish, with prayer texts read and said alongside the lessons. Gaelic games supply a separate listening and vocabulary strand. A complete reading of the Bible in Irish is a later aim and is not part of this count.</p>
-        <h3>Time-bound</h3>
-        <p>Phase checks on December 27, 2026, February 28, 2027, April 25, 2027, and June 15, 2027. A recording on the last Sunday of each month. Final check on June 27, 2027.</p>
+
+        <section aria-labelledby="phases-label">
+          <h2 class="dash-label" id="phases-label">Phases</h2>
+          <div class="track-scroll">
+            <div class="track" id="phase-track">
+              <a href="#phase-0" data-phase-link="0">Sounds</a>
+              <a href="#phase-1" data-phase-link="1">Foundations</a>
+              <a href="#phase-2" data-phase-link="2">Past &amp; Present</a>
+              <a href="#phase-3" data-phase-link="3">Scenarios</a>
+              <a href="#phase-4" data-phase-link="4">Review</a>
+              <span class="today-pin" id="today-pin" role="img" aria-label="Today" hidden></span>
+            </div>
+          </div>
+        </section>
+
+        <section class="dash-card" id="up-next" aria-labelledby="up-next-title">
+          <h2 id="up-next-title">Up Next</h2>
+          <div id="next-slot"></div>
+          <p class="next-check" id="next-check"></p>
+        </section>
+
+        <section aria-labelledby="level-scale-title">
+          <h2 id="level-scale-title">Level Scale</h2>
+          <ol class="scale" aria-label="Expected level by July 2027">
+            <li>A1</li>
+            <li class="is-expected">A2</li>
+            <li class="is-possible">B1</li>
+            <li class="is-faded">B2</li>
+            <li class="is-faded">C1</li>
+            <li class="is-faded">C2</li>
+          </ol>
+          <p class="scale-note">An estimate: low to stronger A2 by July 2027, or early B1 with more hours.</p>
+        </section>
+
+        <section id="week" aria-labelledby="week-title">
+          <div class="week-head">
+            <h2 id="week-title">Typical Week</h2>
+            <p class="week-total">4.5 hr</p>
+          </div>
+          <div class="week-bar" role="img" aria-label="Sample week of 4 hours 40 minutes. Cormac 115 minutes, Duolingo 40, media 35, textbook 30, Abair 20, shadowing 15, review 15, prayers 10.">
+            <span class="w-cormac" style="flex:115"></span>
+            <span class="w-duo" style="flex:40"></span>
+            <span class="w-media" style="flex:35"></span>
+            <span class="w-text" style="flex:30"></span>
+            <span class="w-abair" style="flex:20"></span>
+            <span class="w-shadow" style="flex:15"></span>
+            <span class="w-review" style="flex:15"></span>
+            <span class="w-pray" style="flex:10"></span>
+          </div>
+          <ul class="week-tiles">
+            <li class="week-tile"><span class="week-min">115</span><span class="dash-label"><span class="swatch-dot w-cormac" aria-hidden="true"></span>Cormac</span></li>
+            <li class="week-tile"><span class="week-min">40</span><span class="dash-label"><span class="swatch-dot w-duo" aria-hidden="true"></span>Duolingo</span></li>
+            <li class="week-tile"><span class="week-min">35</span><span class="dash-label"><span class="swatch-dot w-media" aria-hidden="true"></span>Media</span></li>
+            <li class="week-tile"><span class="week-min">30</span><span class="dash-label"><span class="swatch-dot w-text" aria-hidden="true"></span>Textbook</span></li>
+            <li class="week-tile"><span class="week-min">20</span><span class="dash-label"><span class="swatch-dot w-abair" aria-hidden="true"></span>Abair</span></li>
+            <li class="week-tile"><span class="week-min">15</span><span class="dash-label"><span class="swatch-dot w-shadow" aria-hidden="true"></span>Shadowing</span></li>
+            <li class="week-tile"><span class="week-min">15</span><span class="dash-label"><span class="swatch-dot w-review" aria-hidden="true"></span>Review</span></li>
+            <li class="week-tile"><span class="week-min">10</span><span class="dash-label"><span class="swatch-dot w-pray" aria-hidden="true"></span>Prayers</span></li>
+          </ul>
+          <details class="fold">
+            <summary><span class="sec-head"><h3>Day by Day</h3></span></summary>
+            <p>About 4 hours 40 minutes.</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Day</th><th>Min</th><th>Work</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Mon</td><td>35</td><td>Duolingo 10, Cormac unit 25</td></tr>
+                  <tr><td>Tue</td><td>30</td><td>Duolingo 10, Abair listen and repeat 20</td></tr>
+                  <tr><td>Wed</td><td>35</td><td>Duolingo 10, Cormac dialogue or grammar 25</td></tr>
+                  <tr><td>Thu</td><td>30</td><td>Shadowing 15, native media 15</td></tr>
+                  <tr><td>Fri</td><td>30</td><td>Duolingo 10, Cormac review 20</td></tr>
+                  <tr><td>Sat</td><td>75</td><td>Textbook 30, Cormac role-play 45 (or a class)</td></tr>
+                  <tr><td>Sun</td><td>45</td><td>Media 20, prayers 10, review or recording 15</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>A class adds 90 minutes. In a class week, drop the Saturday block. A missed day does not reset the plan. There are no streaks and no points.</p>
+            <p>The four 10-minute Duolingo sessions follow the Irish-from-English course in order. Names of units under the phases come from an unofficial public list dated July 8, 2025. They are approximate. Duolingo’s path changes over time. Duolingo is a standard or mixed variety, not Connacht. Connacht forms from the other resources take precedence.</p>
+          </details>
+        </section>
+
         <aside class="takeaway">
           <p class="takeaway-label">The takeaway</p>
-          <p>At about 4.5 hours a week, the likely result by July 2027 is A2. More hours can support a stronger A2 or early B1. The figure is an estimate, not a promised level.</p>
+          <p>At about 4.5 hours a week, the likely result by July 2027 is A2.</p>
         </aside>
-      </section>
-<details class="fold" id="estimate">
-        <summary>
-          <span class="sec-head">
-            <h2>Level Estimate</h2>
-          </span>
-        </summary>
-        <h3 id="cefr">CEFR levels</h3>
-        <p>A1 to C2 are the six levels of the Common European Framework of Reference (CEFR, Council of Europe). Each line is a paraphrase of the global scale in <a href="https://www.coe.int/en/web/common-european-framework-reference-languages/table-1-cefr-3.3-common-reference-levels-global-scale">Table 1 (CEFR 3.3)</a>, not a quotation and not a rating of this plan.</p>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>Level</th><th>In plain English</th></tr>
-            </thead>
-            <tbody>
-              <tr id="cefr-a1">
-                <td>A1</td>
-                <td>A few everyday phrases and very simple personal details, if the other person speaks slowly and is willing to help.</td>
-              </tr>
-              <tr id="cefr-a2">
-                <td>A2</td>
-                <td>Short routine exchanges, and a simple account of familiar matters such as family, shopping, and the immediate surroundings.</td>
-              </tr>
-              <tr id="cefr-b1">
-                <td>B1</td>
-                <td>The main points on familiar subjects, most situations while traveling, and a simple connected account of experiences and plans.</td>
-              </tr>
-              <tr id="cefr-b2">
-                <td>B2</td>
-                <td>The main ideas of complex text, including abstract topics; conversation with a native speaker without strain for either person; and a clear argument that sets out the reasons on each side.</td>
-              </tr>
-              <tr id="cefr-c1">
-                <td>C1</td>
-                <td>Long, demanding texts, including what is only implied, and fluent, well-organized language for social, academic, or professional use.</td>
-              </tr>
-              <tr id="cefr-c2">
-                <td>C2</td>
-                <td>Nearly everything heard or read, a summary drawn from several sources, and fine shades of meaning expressed fluently and precisely.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <h3>Meaning here</h3>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>Level</th><th>Meaning here</th><th>When</th></tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>A1</td>
-                <td>Introduce himself, ask and answer very simple questions, follow slow speech, read and write short set lines</td>
-                <td>By about Mar-27</td>
-              </tr>
-              <tr>
-                <td>A2</td>
-                <td>Short practised exchanges and short texts on food, directions, and everyday topics, in all four skills</td>
-                <td>By late Jun-27 if the stated pace holds</td>
-              </tr>
-              <tr>
-                <td>Early B1</td>
-                <td>More independent speech and reading on familiar subjects</td>
-                <td>Possible only with more than 4.5 hours a week. Not the expected result of the base plan</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p>From a start at the beginning, about 30 weeks at this pace most likely reaches the low end of A2. That is not fluency. Speech in a Gaeltacht is often too fast, and many speakers answer in English. That is ordinary. No reliable source gives hours per level for Irish, so 140 hours is a rough guide. Additional hours can move the result toward a stronger A2 or early B1. That possibility is not a forecast.</p>
-      </details>
-<details class="fold" id="week">
-        <summary>
-          <span class="sec-head">
-            <h2>Typical Week</h2>
-          </span>
-        </summary>
-        <p>About 4 hours 40 minutes.</p>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>Day</th><th>Min</th><th>Work</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Mon</td><td>35</td><td>Duolingo 10, Cormac unit 25</td></tr>
-              <tr><td>Tue</td><td>30</td><td>Duolingo 10, Abair listen and repeat 20</td></tr>
-              <tr><td>Wed</td><td>35</td><td>Duolingo 10, Cormac dialogue or grammar 25</td></tr>
-              <tr><td>Thu</td><td>30</td><td>Shadowing 15, native media 15</td></tr>
-              <tr><td>Fri</td><td>30</td><td>Duolingo 10, Cormac review 20</td></tr>
-              <tr><td>Sat</td><td>75</td><td>Textbook 30, Cormac role-play 45 (or a class)</td></tr>
-              <tr><td>Sun</td><td>45</td><td>Media 20, prayers 10, review or recording 15</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p>A class adds 90 minutes. In a class week, drop the Saturday block. A missed day does not reset the plan. There are no streaks and no points.</p>
-        <p>The four 10-minute Duolingo sessions follow the Irish-from-English course in order. Names of units under the phases come from an unofficial public list dated July 8, 2025. They are approximate. Duolingo’s path changes over time. Duolingo is a standard or mixed variety, not Connacht. Connacht forms from the other resources take precedence.</p>
-      </details>
-<details class="fold" id="open">
-        <summary>
-          <span class="sec-head">
-            <h2>Open Items</h2>
-          </span>
-        </summary>
-        <ul class="tuft">
-          <li>Mr. Joyce: whether to join a class (Conradh na Gaeilge or Na Gaeil) or a beginner intensive.</li>
-          <li>Not confirmed: spring 2027 class days, times, and prices for Na Gaeil, Conradh na Gaeilge, and Gael Linn.</li>
-          <li>The Gaeltacht areas and the Connacht shade on the map are simplified. The official map decides any boundary question.</li>
-          <li>Not confirmed: the current state of Duolingo’s audio, and the sub-dialect of the Abair voice.</li>
-          <li>Duolingo unit names are from a public list of July 8, 2025. A later public count of sections differs. Treat every unit citation as approximate. Duolingo’s path changes over time.</li>
-          <li>The Fuaimeanna na Gaeilge site failed to load, so it is not listed. Only one podcast, Gaeilge Weekly, was verified for general listening. An Spota Dubh is verified separately as a sports programme.</li>
-          <li>Ticks on this page last only in the viewer’s browser, and only if the viewer allows saving. To record progress on the page itself, tell Cormac.</li>
-        </ul>
-      </details>
+
+        <details class="fold" id="aim">
+          <summary><span class="sec-head"><h2>Learning Aim</h2></span></summary>
+          <p>December 8, 2026. Every Irish phrase is a draft to check with Cormac.</p>
+          <p>The objective is the highest level of Irish that can reasonably be reached by July 2027, across comprehension, speaking, reading, and writing. It is not a single conversation.</p>
+          <h3>Specific</h3>
+          <p>By July 2027, handle familiar material in all four skills: follow slow speech, take part in a short exchange, read a short prepared text, and write a short paragraph. Topics include greetings, personal introduction, food and drink, directions, the past, and simple plans.</p>
+          <h3>Measurable</h3>
+          <p>Phase checks and monthly recordings are compared with earlier recordings for ease and accuracy. There is no score. The final check on June 27, 2027 covers the four skills against a can-do list marked yes, partly, or not yet.</p>
+          <h3>Achievable</h3>
+          <p>About 4.5 hours a week for about 30 weeks is roughly 140 hours. There is no reliable published figure for hours per level in Irish, so 140 hours is a rough guide. The plan assumes a start from the beginning. Earlier Duolingo Irish may return, but it is not counted.</p>
+          <h3>Relevant</h3>
+          <p>The plan is for Connacht Irish, with prayer texts read and said alongside the lessons. Gaelic games supply a separate listening and vocabulary strand. A complete reading of the Bible in Irish is a later aim and is not part of this count.</p>
+          <h3>Time-bound</h3>
+          <p>Phase checks on December 27, 2026, February 28, 2027, April 25, 2027, and June 15, 2027. A recording on the last Sunday of each month. Final check on June 27, 2027.</p>
+        </details>
+
+        <details class="fold" id="cefr">
+          <summary><span class="sec-head"><h2>CEFR Levels</h2></span></summary>
+          <p>A1 to C2 are the six levels of the Common European Framework of Reference (CEFR, Council of Europe). Each line is a paraphrase of the global scale in <a href="https://www.coe.int/en/web/common-european-framework-reference-languages/table-1-cefr-3.3-common-reference-levels-global-scale">Table 1 (CEFR 3.3)</a>, not a quotation and not a rating of this plan.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Level</th><th>In plain English</th></tr>
+              </thead>
+              <tbody>
+                <tr id="cefr-a1"><td>A1</td><td>A few everyday phrases and very simple personal details, if the other person speaks slowly and is willing to help.</td></tr>
+                <tr id="cefr-a2"><td>A2</td><td>Short routine exchanges, and a simple account of familiar matters such as family, shopping, and the immediate surroundings.</td></tr>
+                <tr id="cefr-b1"><td>B1</td><td>The main points on familiar subjects, most situations while traveling, and a simple connected account of experiences and plans.</td></tr>
+                <tr id="cefr-b2"><td>B2</td><td>The main ideas of complex text, including abstract topics; conversation with a native speaker without strain for either person; and a clear argument that sets out the reasons on each side.</td></tr>
+                <tr id="cefr-c1"><td>C1</td><td>Long, demanding texts, including what is only implied, and fluent, well-organized language for social, academic, or professional use.</td></tr>
+                <tr id="cefr-c2"><td>C2</td><td>Nearly everything heard or read, a summary drawn from several sources, and fine shades of meaning expressed fluently and precisely.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <details class="fold" id="estimate">
+          <summary><span class="sec-head"><h2>Level Estimate</h2></span></summary>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Level</th><th>Meaning here</th><th>When</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>A1</td><td>Introduce himself, ask and answer very simple questions, follow slow speech, read and write short set lines</td><td>By about Mar-27</td></tr>
+                <tr><td>A2</td><td>Short practised exchanges and short texts on food, directions, and everyday topics, in all four skills</td><td>By late Jun-27 if the stated pace holds</td></tr>
+                <tr><td>Early B1</td><td>More independent speech and reading on familiar subjects</td><td>Possible only with more than 4.5 hours a week. Not the expected result of the base plan</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>From a start at the beginning, about 30 weeks at this pace most likely reaches the low end of A2. That is not fluency. Speech in a Gaeltacht is often too fast, and many speakers answer in English. That is ordinary. No reliable source gives hours per level for Irish, so 140 hours is a rough guide. Additional hours can move the result toward a stronger A2 or early B1. That possibility is not a forecast.</p>
+        </details>
+
+        <details class="fold" id="open">
+          <summary><span class="sec-head"><h2>Open Items</h2></span></summary>
+          <ul class="tuft">
+            <li>Mr. Joyce: whether to join a class (Conradh na Gaeilge or Na Gaeil) or a beginner intensive.</li>
+            <li>Not confirmed: spring 2027 class days, times, and prices for Na Gaeil, Conradh na Gaeilge, and Gael Linn.</li>
+            <li>The Gaeltacht areas and the Connacht shade on the map are simplified. The official map decides any boundary question.</li>
+            <li>Not confirmed: the current state of Duolingo’s audio, and the sub-dialect of the Abair voice.</li>
+            <li>Duolingo unit names are from a public list of July 8, 2025. A later public count of sections differs. Treat every unit citation as approximate. Duolingo’s path changes over time.</li>
+            <li>The Fuaimeanna na Gaeilge site failed to load, so it is not listed. Only one podcast, Gaeilge Weekly, was verified for general listening. An Spota Dubh is verified separately as a sports programme.</li>
+            <li>Ticks on this page last only in the viewer’s browser, and only if the viewer allows saving. To record progress on the page itself, tell Cormac.</li>
+          </ul>
+        </details>
+      </div>
       </div>
 
       <div class="tab-panel" role="tabpanel" id="panel-plan" aria-labelledby="tab-plan" hidden>
