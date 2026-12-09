@@ -1,12 +1,12 @@
 (function () {
   var R = window.ROADMAP;
   var PAL = {
-    deep: "#0B3D2E",
-    emerald: "#1F8A5B",
-    connemara: "#4A7A99",
-    sea: "#CFE0EA",
-    land: "#EDE6D2",
-    stone: "#8A8D84",
+    deep: "#0E4D3B",
+    emerald: "#0E4D3B",
+    connemara: "#0E4D3B",
+    sea: "#E4EEEF",
+    land: "#F7F1E6",
+    stone: "#8A7B72",
   };
 
   var svgNS = "http://www.w3.org/2000/svg";
@@ -119,8 +119,12 @@
     var c = counts();
     var line = c.done + " of " + c.total + " milestones done, " + c.left + " remaining.";
     $("progress").textContent = line;
-    var header = $("header-progress");
-    if (header) header.textContent = line;
+    var doneEl = $("kpi-done");
+    var leftEl = $("kpi-left");
+    var totalEl = $("kpi-total");
+    if (doneEl) doneEl.textContent = String(c.done);
+    if (leftEl) leftEl.textContent = String(c.left);
+    if (totalEl) totalEl.textContent = "of " + c.total + " milestones";
     document.querySelectorAll("[data-phase-count]").forEach(function (el) {
       var phase = R.phases[Number(el.getAttribute("data-phase-count"))];
       var n = 0;
@@ -134,9 +138,9 @@
   function renderSaveNote() {
     var el = $("save-note");
     if (state.saving === "saved") {
-      el.textContent = "Ticks are saved in this browser, on this device only. Recorded status on the page itself changes only when Cormac edits the page. To record progress on the page itself, tell Cormac. Export keeps a copy you can import in another browser.";
+      el.textContent = "Ticks are saved in this browser, on this device only. The record on the page itself changes only when Cormac edits the page. Export keeps a file that can be imported in another browser.";
     } else if (state.saving === "session") {
-      el.textContent = "This browser does not allow saving, so ticks last only until the page reloads. Tell Cormac what is done and it can be recorded on the page itself. Export can still download a copy of the ticks on this screen.";
+      el.textContent = "This browser does not allow saving, so ticks last only until the page reloads. Tell Cormac what is done if it should be recorded on the page. Export can still download a file of the ticks on this screen.";
     } else {
       el.textContent = "";
     }
@@ -207,7 +211,7 @@
         id: "connacht",
         d: ringPath(R.connacht),
         fill: PAL.connemara,
-        "fill-opacity": 0.38,
+        "fill-opacity": 0.2,
         "clip-path": "url(#land-clip)",
         "pointer-events": "none",
       })
@@ -239,7 +243,7 @@
       var title = document.createElement("h3");
       title.textContent = phase.name;
       var notes = document.createElement("ul");
-      notes.className = "phase-notes";
+      notes.className = "phase-notes tuft";
       phase.bullets.forEach(function (text) {
         var li = document.createElement("li");
         li.textContent = text;
