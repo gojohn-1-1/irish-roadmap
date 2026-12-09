@@ -462,17 +462,6 @@ button[aria-pressed="true"] {
 .swatch.gael { background: rgba(14, 77, 59, 0.55); }
 .swatch.connacht { background: rgba(14, 77, 59, 0.22); }
 
-.legend-knot {
-  position: absolute;
-  right: 0;
-  top: -0.4rem;
-  width: 4.5rem;
-  height: 4.5rem;
-  opacity: 0.28;
-  pointer-events: none;
-  z-index: 0;
-}
-
 .fine { font-size: 0.92rem; color: var(--ink); }
 
 .phase-switch { margin: 0.4rem 0 0.8rem; }
@@ -700,13 +689,6 @@ ol.seq li + li { margin-top: 0.4rem; }
 
 .fold summary .sec-head { flex: 1; }
 
-.end-knot {
-  display: block;
-  width: 4.75rem;
-  height: 4.75rem;
-  margin: 2rem 0 0.5rem;
-}
-
 .source-note {
   font-size: 0.88rem;
   color: var(--muted);
@@ -792,8 +774,6 @@ ol.seq li + li { margin-top: 0.4rem; }
   .kpi { padding: 0.5rem 0.6rem 0.45rem; }
   .kpi-value { font-size: 1.85rem; }
   .panels { grid-template-columns: 1fr; }
-  .legend-knot { display: none; }
-  .end-knot { width: 3.25rem; height: 3.25rem; margin-top: 1.4rem; }
   .row { grid-template-columns: 1fr; gap: 0.1rem; }
   .wrap { width: min(var(--wrap), calc(100% - 1.25rem)); }
   .tick-tools .btn, .tick-tools button { flex: 1 1 calc(50% - 0.5rem); }
@@ -999,13 +979,6 @@ body::before {
   font-size: 0.72rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-}
-
-.drawer-knot {
-  width: 2.15rem;
-  height: 2.15rem;
-  display: block;
-  margin: 0.45rem 0 0.2rem;
 }
 
 .tab-block { border-top: 1px solid rgba(220, 176, 86, 0.35); }
