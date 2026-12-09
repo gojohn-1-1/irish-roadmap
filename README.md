@@ -20,8 +20,6 @@ Headlines and figures use Playfair Display Lining. Body, labels, and the footer 
 
 The Irish palette keeps the Joyce roles: deep green for maroon, darker green for oxblood, saffron for wheat, and a light Atlantic blue for the restricted highlight. Parchment, cream, rule, and ink stay close to the Joyce values. Muted is darkened slightly so small text meets WCAG AA. Atlantic is lightened to `#74C0D4` so the takeaway label meets AA on the green panel. The highlight stays on the takeaway spine and label and on the today marker in the phase strip.
 
-The knot in `assets/marks/knot.svg` is original artwork for this page.
-
 ## CEFR
 
 A1 to C2 name the Common European Framework of Reference (Council of Europe). The one-line descriptions on the Level Estimate section paraphrase Table 1, the global scale, at [coe.int](https://www.coe.int/en/web/common-european-framework-reference-languages/table-1-cefr-3.3-common-reference-levels-global-scale). They were checked against that page in December 2026. They are not the official sentences, and they are not a rating of this plan. The “Meaning here” table is unchanged and is this plan’s own use of A1, A2, and early B1.
