@@ -127,81 +127,12 @@
     if (totalEl) totalEl.textContent = "of " + c.total + " milestones";
     var planLine = $("plan-progress");
     if (planLine) planLine.textContent = line;
-    renderHeaderStatus(c);
     document.querySelectorAll("[data-phase-count]").forEach(function (el) {
       var phase = R.phases[Number(el.getAttribute("data-phase-count"))];
       var study = phase.items.filter(function (item) { return !isGaa(item); });
       var n = study.filter(function (item) { return isDone(item.id); }).length;
       el.textContent = phase.name + ": " + n + " of " + study.length + " done.";
     });
-  }
-
-  function parsePhasePoint(token, isEnd) {
-    var text = token.trim();
-    var numeric = text.match(/^(\d{2})\/(\d{2})\/(\d{2})$/);
-    if (numeric) return new Date(2000 + Number(numeric[3]), Number(numeric[1]) - 1, Number(numeric[2]));
-    var month = text.match(/^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)-(\d{2})$/);
-    if (month) {
-      var months = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 };
-      var index = months[month[1]];
-      var year = 2000 + Number(month[2]);
-      return isEnd ? new Date(year, index + 1, 0) : new Date(year, index, 1);
-    }
-    return null;
-  }
-
-  function phaseBounds(phase) {
-    var parts = phase.dates.split(/\s+[–-]\s+/);
-    return {
-      start: parsePhasePoint(parts[0], false),
-      end: parsePhasePoint(parts[1] || parts[0], true)
-    };
-  }
-
-  function phaseLabel(phase) {
-    var match = phase.name.match(/^(\d+)\s+(.*)$/);
-    if (!match) return phase.name;
-    return "Phase " + match[1] + " · " + match[2];
-  }
-
-  function renderHeaderStatus(c) {
-    var el = $("header-status");
-    if (!el) return;
-    var today = new Date();
-    today = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-    var phase = null;
-    var after = false;
-    R.phases.forEach(function (item) {
-      var bounds = phaseBounds(item);
-      if (bounds.start && bounds.end && today >= bounds.start && today <= bounds.end) phase = item;
-    });
-    if (!phase) {
-      var first = phaseBounds(R.phases[0]);
-      var last = phaseBounds(R.phases[R.phases.length - 1]);
-      if (first.start && today < first.start) phase = R.phases[0];
-      else if (last.end && today > last.end) after = true;
-      else {
-        R.phases.forEach(function (item) {
-          var bounds = phaseBounds(item);
-          if (bounds.start && today >= bounds.start) phase = item;
-        });
-      }
-    }
-    var progress = c.done + " of " + c.total + " complete";
-    var phaseEl = $("header-phase");
-    var whenEl = $("header-when");
-    if (!phaseEl || !whenEl) {
-      if (after) el.textContent = "After July 2027 · " + progress;
-      else if (phase) el.textContent = phaseLabel(phase) + " · " + phase.dates + " · " + progress;
-      return;
-    }
-    if (after) {
-      phaseEl.textContent = "After July 2027";
-      whenEl.textContent = progress;
-    } else if (phase) {
-      phaseEl.textContent = phaseLabel(phase);
-      whenEl.textContent = phase.dates + " · " + progress;
-    }
   }
 
   function renderSaveNote() {
