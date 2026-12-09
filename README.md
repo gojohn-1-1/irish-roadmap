@@ -22,6 +22,10 @@ The Irish palette keeps the Joyce roles: deep green for maroon, darker green for
 
 The knot in `assets/marks/knot.svg` is original artwork for this page.
 
+## CEFR
+
+A1 to C2 name the Common European Framework of Reference (Council of Europe). The one-line descriptions on the Level Estimate section paraphrase Table 1, the global scale, at [coe.int](https://www.coe.int/en/web/common-european-framework-reference-languages/table-1-cefr-3.3-common-reference-levels-global-scale). They were checked against that page in December 2026. They are not the official sentences, and they are not a rating of this plan. The “Meaning here” table is unchanged and is this plan’s own use of A1, A2, and early B1.
+
 ## Duolingo units
 
 Unit names are taken from the unofficial public list [Irish from English, 66 units](https://duolingodata.com/dat/gafen66v2.html), dated July 8, 2025 and edited July 9, 2025. That page gives Section 1 (9 units), Section 2 (30 units), and Section 3 (27 units), with a name for each unit. The Duome guidebook for the same course was not publicly readable. A November 2026 summary of unit counts lists a different section structure and does not give unit names. Every citation on the page is therefore marked approximate. Duolingo’s path changes over time.
