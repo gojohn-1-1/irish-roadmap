@@ -128,10 +128,12 @@ a:hover { color: var(--depth); }
   margin-inline: auto;
 }
 
-.site-header {
+.site-header { display: contents; }
+
+.header-main {
   background: var(--primary);
   color: var(--cream);
-  padding: 1.15rem 0 1.15rem;
+  padding: 0.15rem 0 0.55rem;
 }
 
 .banner-rule {
@@ -149,7 +151,7 @@ a:hover { color: var(--depth); }
 }
 
 .brand img {
-  width: min(220px, 46vw);
+  width: 9.5rem;
   height: auto;
   display: block;
 }
@@ -172,10 +174,25 @@ h1, h2, h3, .kpi-value, .panel-value {
 }
 
 h1 {
-  margin: 0.2rem 0 0;
-  font-size: clamp(1.7rem, 3vw, 2.35rem);
-  line-height: 1.15;
+  margin: 0;
+  font-size: clamp(1.45rem, 2.4vw, 2rem);
+  line-height: 1.1;
   color: var(--cream);
+}
+
+.header-status {
+  margin: 0.2rem 0 0;
+  color: var(--saffron);
+  font-size: 0.95rem;
+  line-height: 1.3;
+}
+
+.header-status span { display: inline; }
+.header-status span + span::before { content: " · "; }
+
+.lead {
+  margin: 0.85rem 0 0;
+  max-width: 40rem;
 }
 
 .deck {
@@ -479,7 +496,7 @@ button[aria-pressed="true"] {
 .phase-switch { margin: 0.4rem 0 0.8rem; }
 
 #phase-list .stop-panel + .stop-panel { margin-top: 0.8rem; }
-#phase-list .stop-panel { scroll-margin-top: 0.75rem; }
+#phase-list .stop-panel { scroll-margin-top: 3.25rem; }
 
 .stop-panel {
   background: var(--cream);
@@ -743,7 +760,7 @@ ol.seq li + li { margin-top: 0.4rem; }
 
 @media (min-width: 800px) {
   .link-list { grid-template-columns: 1fr 1fr; gap: 0.7rem 1.5rem; }
-  .brand img { width: 240px; }
+  .brand img { width: 11rem; }
 }
 
 @media (min-width: 980px) {
@@ -757,12 +774,14 @@ ol.seq li + li { margin-top: 0.4rem; }
 }
 
 @media (max-width: 720px) {
-  .site-header { padding: 0.7rem 0 0.65rem; }
-  .brand { grid-template-columns: 1fr; gap: 0.35rem; }
-  .brand img { width: min(156px, 44vw); }
-  h1 { font-size: 1.5rem; margin-top: 0.1rem; }
-  .deck { margin-top: 0.2rem; font-size: 1rem; line-height: 1.4; }
-  .header-meta { margin-top: 0.3rem; font-size: 1rem; }
+  .header-main { padding: 0.05rem 0 0.4rem; }
+  .brand { gap: 0.45rem 0.65rem; align-items: center; }
+  .brand img { width: 5.6rem; }
+  h1 { font-size: 1.35rem; }
+  .header-status { font-size: 0.92rem; margin-top: 0.12rem; }
+  .header-status span { display: block; }
+  .header-status span + span::before { content: none; }
+  .lead { margin-top: 0.7rem; font-size: 1rem; }
   .toc {
     position: sticky;
     top: 0;
@@ -845,9 +864,8 @@ ol.seq li + li { margin-top: 0.4rem; }
   display: flex;
   align-items: center;
   gap: 0.65rem;
-  min-height: 3rem;
-  padding: 0.2rem 0.85rem 0.2rem 0.45rem;
-  padding-top: max(0.2rem, env(safe-area-inset-top));
+  min-height: 44px;
+  padding: env(safe-area-inset-top) 0.85rem 0 0.35rem;
   background: var(--primary);
   color: var(--cream);
 }
@@ -1038,8 +1056,10 @@ body.menu-open {
 section,
 .fold,
 .panel-column,
-.stop-panel {
-  scroll-margin-top: 4.25rem;
+.stop-panel,
+h2,
+h3 {
+  scroll-margin-top: 3.5rem;
 }
 
 .skip { z-index: 60; }
