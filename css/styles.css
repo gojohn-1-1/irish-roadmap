@@ -1099,6 +1099,15 @@ body::before {
 .ring svg { width: 4.1rem; height: 4.1rem; display: block; }
 .ring-all svg { width: 2.7rem; height: 2.7rem; }
 .ring-all .ring-num { font-size: 1.05rem; }
+.ring-cap {
+  margin: 0;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
 .ring circle { fill: none; stroke-width: 3; }
 .ring-track { stroke: var(--rule); }
 .ring-arc { stroke: var(--primary); }
@@ -1148,6 +1157,7 @@ body::before {
   height: 9px;
   border-radius: 50%;
   background: var(--atlantic);
+  box-shadow: 0 0 0 1px var(--depth);
   transform: translateX(-50%);
   pointer-events: none;
 }
@@ -1180,7 +1190,7 @@ body::before {
 .scale .is-possible {
   background: linear-gradient(90deg, rgba(14, 77, 59, 0.22) 42%, var(--cream) 42%);
 }
-.scale .is-faded { color: var(--muted); opacity: 0.45; }
+.scale .is-faded { color: var(--muted); }
 .scale-note { margin: 0.55rem 0 0; color: var(--muted); font-size: 0.95rem; }
 
 .week-head {
@@ -1193,8 +1203,9 @@ body::before {
   margin: 0;
   font-family: var(--serif);
   font-weight: 700;
-  font-size: 1.7rem;
-  line-height: 1;
+  font-size: 1.35rem;
+  line-height: 1.1;
+  text-align: right;
   color: var(--primary);
   font-variant-numeric: lining-nums;
 }
