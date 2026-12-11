@@ -132,7 +132,7 @@
       var phase = R.phases[Number(el.getAttribute("data-phase-count"))];
       var study = phase.items.filter(function (item) { return !isGaa(item); });
       var n = study.filter(function (item) { return isDone(item.id); }).length;
-      el.textContent = phase.name + ": " + n + " of " + study.length + " done.";
+      el.textContent = phase.name + ": " + n + " of " + study.length + " study items done. Gaelic games items for this phase are on the Gaelic Games tab.";
     });
   }
 

@@ -21,10 +21,9 @@
     </div>
     <div class="banner-rule" role="presentation"></div>
     <div class="menu-bar">
-      <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="site-menu">
-        <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
-        <span class="visually-hidden">Sections</span>
-      </button>
+<button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="site-menu" aria-label="Section menu">
+      <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
       <img class="menu-crest" src="assets/marks/crest-on-green.svg" alt="">
       <span class="menu-rule" aria-hidden="true"></span>
       <p class="current-tab" id="current-tab">Overview</p>
@@ -45,7 +44,7 @@
           <nav class="jumps" data-jumps="overview" aria-label="Overview">
             <a href="#aim">Learning Aim</a>
             <a href="#estimate">Level Estimate</a>
-            <a href="#cefr">CEFR levels</a>
+            <a href="#cefr">Level definitions</a>
             <a href="#week">Typical Week</a>
             <a href="#open">Open Items</a>
           </nav>
@@ -112,6 +111,7 @@
                 <circle class="ring-arc" cx="18" cy="18" r="15" stroke-dasharray="94.25" stroke-dashoffset="94.25" transform="rotate(-90 18 18)"></circle>
               </svg>
               <p><span class="ring-num" id="phase-done">0</span> <span class="ring-of">of <span id="phase-total">5</span></span></p>
+              <p class="ring-cap">This phase</p>
             </div>
             <div class="ring ring-all" id="all-ring" role="img" aria-label="0 of 30 milestones">
               <svg viewBox="0 0 36 36" aria-hidden="true">
@@ -119,6 +119,7 @@
                 <circle class="ring-arc" cx="18" cy="18" r="15" stroke-dasharray="94.25" stroke-dashoffset="94.25" transform="rotate(-90 18 18)"></circle>
               </svg>
               <p><span class="ring-num" id="kpi-done">0</span> <span class="ring-of">of <span id="kpi-total">30</span></span></p>
+              <p class="ring-cap">All milestones</p>
             </div>
           </div>
           <p id="progress" class="visually-hidden" aria-live="polite">0 of 30 milestones done, 30 remaining.</p>
@@ -137,6 +138,7 @@
               <span class="today-pin" id="today-pin" role="img" aria-label="Today" hidden></span>
             </div>
           </div>
+          <p class="scale-note">The dot marks today. Choose a phase to open it in the plan.</p>
         </section>
 
         <section class="dash-card" id="up-next" aria-labelledby="up-next-title">
@@ -155,13 +157,13 @@
             <li class="is-faded">C1</li>
             <li class="is-faded">C2</li>
           </ol>
-          <p class="scale-note">An estimate: low to stronger A2 by July 2027, or early B1 with more hours.</p>
+          <p class="scale-note">CEFR levels (Common European Framework). An estimate: low to stronger A2 by July 2027, or early B1 with more hours.</p>
         </section>
 
         <section id="week" aria-labelledby="week-title">
           <div class="week-head">
             <h2 id="week-title">Typical Week</h2>
-            <p class="week-total">4.5 hr</p>
+            <p class="week-total">4 hr 40 min</p>
           </div>
           <div class="week-bar" role="img" aria-label="Sample week of 4 hours 40 minutes. Cormac 115 minutes, Duolingo 40, media 35, textbook 30, Abair 20, shadowing 15, review 15, prayers 10.">
             <span class="w-cormac" style="flex:115"></span>
@@ -174,14 +176,14 @@
             <span class="w-pray" style="flex:10"></span>
           </div>
           <ul class="week-tiles">
-            <li class="week-tile"><span class="week-min">115</span><span class="dash-label"><span class="swatch-dot w-cormac" aria-hidden="true"></span>Cormac</span></li>
-            <li class="week-tile"><span class="week-min">40</span><span class="dash-label"><span class="swatch-dot w-duo" aria-hidden="true"></span>Duolingo</span></li>
-            <li class="week-tile"><span class="week-min">35</span><span class="dash-label"><span class="swatch-dot w-media" aria-hidden="true"></span>Media</span></li>
-            <li class="week-tile"><span class="week-min">30</span><span class="dash-label"><span class="swatch-dot w-text" aria-hidden="true"></span>Textbook</span></li>
-            <li class="week-tile"><span class="week-min">20</span><span class="dash-label"><span class="swatch-dot w-abair" aria-hidden="true"></span>Abair</span></li>
-            <li class="week-tile"><span class="week-min">15</span><span class="dash-label"><span class="swatch-dot w-shadow" aria-hidden="true"></span>Shadowing</span></li>
-            <li class="week-tile"><span class="week-min">15</span><span class="dash-label"><span class="swatch-dot w-review" aria-hidden="true"></span>Review</span></li>
-            <li class="week-tile"><span class="week-min">10</span><span class="dash-label"><span class="swatch-dot w-pray" aria-hidden="true"></span>Prayers</span></li>
+            <li class="week-tile"><span class="week-min">115</span><span class="dash-label">min</span><span class="dash-label"><span class="swatch-dot w-cormac" aria-hidden="true"></span>Cormac</span></li>
+            <li class="week-tile"><span class="week-min">40</span><span class="dash-label">min</span><span class="dash-label"><span class="swatch-dot w-duo" aria-hidden="true"></span>Duolingo</span></li>
+            <li class="week-tile"><span class="week-min">35</span><span class="dash-label">min</span><span class="dash-label"><span class="swatch-dot w-media" aria-hidden="true"></span>Media</span></li>
+            <li class="week-tile"><span class="week-min">30</span><span class="dash-label">min</span><span class="dash-label"><span class="swatch-dot w-text" aria-hidden="true"></span>Textbook</span></li>
+            <li class="week-tile"><span class="week-min">20</span><span class="dash-label">min</span><span class="dash-label"><span class="swatch-dot w-abair" aria-hidden="true"></span>Abair</span></li>
+            <li class="week-tile"><span class="week-min">15</span><span class="dash-label">min</span><span class="dash-label"><span class="swatch-dot w-shadow" aria-hidden="true"></span>Shadowing</span></li>
+            <li class="week-tile"><span class="week-min">15</span><span class="dash-label">min</span><span class="dash-label"><span class="swatch-dot w-review" aria-hidden="true"></span>Review</span></li>
+            <li class="week-tile"><span class="week-min">10</span><span class="dash-label">min</span><span class="dash-label"><span class="swatch-dot w-pray" aria-hidden="true"></span>Prayers</span></li>
           </ul>
           <details class="fold">
             <summary><span class="sec-head"><h3>Day by Day</h3></span></summary>
@@ -202,26 +204,27 @@
                 </tbody>
               </table>
             </div>
-            <p>A class adds 90 minutes. In a class week, drop the Saturday block. A missed day does not reset the plan. There are no streaks and no points.</p>
+            <p>The tiles add the minutes in the table: 280 minutes, which is 4 hours 40 minutes. Cormac is the person who checks the work. Abair.ie supplies the Connacht audio. A class adds 90 minutes. In a class week, drop the Saturday block. A missed day does not reset the plan. There are no streaks and no points.</p>
             <p>The four 10-minute Duolingo sessions follow the Irish-from-English course in order. Names of units under the phases come from an unofficial public list dated July 8, 2025. They are approximate. Duolingo’s path changes over time. Duolingo is a standard or mixed variety, not Connacht. Connacht forms from the other resources take precedence.</p>
           </details>
         </section>
 
         <aside class="takeaway">
           <p class="takeaway-label">The takeaway</p>
-          <p>At about 4.5 hours a week, the likely result by July 2027 is A2.</p>
+          <p>At 4 hours 40 minutes a week, the likely result by July 2027 is A2.</p>
         </aside>
 
         <details class="fold" id="aim">
           <summary><span class="sec-head"><h2>Learning Aim</h2></span></summary>
           <p>December 8, 2026. Every Irish phrase is a draft to check with Cormac.</p>
           <p>The objective is the highest level of Irish that can reasonably be reached by July 2027, across comprehension, speaking, reading, and writing. It is not a single conversation.</p>
+          <p>The aim is set out in five parts: what he can do, how it is checked, whether the hours are enough, why these topics, and the dates.</p>
           <h3>Specific</h3>
           <p>By July 2027, handle familiar material in all four skills: follow slow speech, take part in a short exchange, read a short prepared text, and write a short paragraph. Topics include greetings, personal introduction, food and drink, directions, the past, and simple plans.</p>
           <h3>Measurable</h3>
           <p>Phase checks and monthly recordings are compared with earlier recordings for ease and accuracy. There is no score. The final check on June 27, 2027 covers the four skills against a can-do list marked yes, partly, or not yet.</p>
           <h3>Achievable</h3>
-          <p>About 4.5 hours a week for about 30 weeks is roughly 140 hours. There is no reliable published figure for hours per level in Irish, so 140 hours is a rough guide. The plan assumes a start from the beginning. Earlier Duolingo Irish may return, but it is not counted.</p>
+          <p>4 hours 40 minutes a week for 30 weeks is 140 hours. There is no reliable published figure for hours per level in Irish, so 140 hours is a rough guide. The plan assumes a start from the beginning. Earlier Duolingo Irish may return, but it is not counted.</p>
           <h3>Relevant</h3>
           <p>The plan is for Connacht Irish, with prayer texts read and said alongside the lessons. Gaelic games supply a separate listening and vocabulary strand. A complete reading of the Bible in Irish is a later aim and is not part of this count.</p>
           <h3>Time-bound</h3>
@@ -258,7 +261,7 @@
               <tbody>
                 <tr><td>A1</td><td>Introduce himself, ask and answer very simple questions, follow slow speech, read and write short set lines</td><td>By about Mar-27</td></tr>
                 <tr><td>A2</td><td>Short practised exchanges and short texts on food, directions, and everyday topics, in all four skills</td><td>By late Jun-27 if the stated pace holds</td></tr>
-                <tr><td>Early B1</td><td>More independent speech and reading on familiar subjects</td><td>Possible only with more than 4.5 hours a week. Not the expected result of the base plan</td></tr>
+                <tr><td>Early B1</td><td>More independent speech and reading on familiar subjects</td><td>Possible only with more hours than the sample week. Not the expected result of the base plan</td></tr>
               </tbody>
             </table>
           </div>
@@ -301,7 +304,7 @@
             </tbody>
           </table>
         </div>
-        <p class="fine">Phase 4 runs from June 16, 2027 into July 2027. No end day is set. Jul-27 is the month form used where a table cell has no day.</p>
+        <p class="fine">Phase 4 runs from June 16, 2027 into July 2027. No end day is set. The table writes that as Jul-27.</p>
       </details>
 <details class="fold" id="phase-plans">
         <summary>
@@ -362,8 +365,10 @@
         </ul>
       </details>
 <div class="panel-column" id="milestones">
+            <h2>Milestones</h2>
             <p id="save-note" class="fine"></p>
-            <div class="phase-switch" role="group" aria-label="Phase">
+            <p class="dash-label">Jump to a phase</p>
+            <div class="phase-switch" role="group" aria-label="Jump to a phase">
               <button type="button" data-phase="0">0 Sounds</button>
               <button type="button" data-phase="1">1 Foundations</button>
               <button type="button" data-phase="2">2 Past and Present</button>
@@ -417,8 +422,8 @@
         </summary>
         <ol class="seq">
           <li>Pronunciation and spelling: broad and slender (Phase 0).</li>
-          <li>The copula is against tá (Phase 1).</li>
-          <li>Séimhiú, then urú (Phases 1 and 2).</li>
+          <li>The copula (is) against tá (Phase 1).</li>
+          <li>Séimhiú (lenition), then urú (eclipsis) (Phases 1 and 2).</li>
           <li>Present, past, then future tense (Phases 2 and 3).</li>
           <li>Prepositional pronouns (Phases 2 and 3).</li>
           <li>Numbers, 1 to 20, then with nouns (Phases 1 and 3).</li>
@@ -439,7 +444,7 @@
             <button type="button" data-view="connacht" aria-pressed="false">Connacht</button>
           </div>
         </div>
-        <p>Ireland, with official Gaeltacht areas and Connacht shaded as the dialect region. The shade is simplified and is not an official boundary. Dates on the milestones are study dates.</p>
+        <p>Ireland, with official Gaeltacht areas (where Irish is the community language) and Connacht shaded as the dialect region. The shade is simplified and is not an official boundary.</p>
         <div class="journey-layout">
           <div class="map-column">
             <label class="toggle">
@@ -477,9 +482,9 @@
             <tbody>
               <tr><td>Duolingo</td><td>An Caighdeán, a written standard, in a mixed course</td><td>Vocabulary only. Do not copy its sounds. Connacht forms take precedence</td></tr>
               <tr><td>Cormac</td><td>Connacht</td><td>Flags standard versus Connacht forms</td></tr>
-              <tr><td>Abair voice</td><td>Connacht (sub-dialect not confirmed)</td><td>Sound model, then check Teanglann</td></tr>
+              <tr><td>Abair voice</td><td>Connacht (sub-dialect not confirmed)</td><td>Sound model, then check Teanglann, the dictionary at teanglann.ie</td></tr>
               <tr><td>Ó Siadhail</td><td>Connemara (Cois Fharraige)</td><td>Grammar spine</td></tr>
-              <tr><td>RnaG and TG4</td><td>Mixed Gaeltacht Irish</td><td>Hearing Ulster or Munster is ordinary</td></tr>
+              <tr><td>Raidió na Gaeltachta and TG4</td><td>Mixed Gaeltacht Irish</td><td>Hearing Ulster or Munster is ordinary</td></tr>
             </tbody>
           </table>
         </div>
@@ -501,7 +506,7 @@
           <li>Asking for help: Arís, le do thoil; Ní thuigim; Níos moille, le do thoil.</li>
           <li>Where he stands: Tá mé ag foghlaim Gaeilge; Níl ach beagán Gaeilge agam.</li>
           <li>The request: An bhfuil cead agam beagán Gaeilge a labhairt leat? (draft, to check).</li>
-          <li>His name and where he is from.</li>
+          <li>His name and where he is from. The Irish wording is not set on this page.</li>
           <li>Food and drink: Pionta, le do thoil.</li>
           <li>Directions and prices: Cá bhfuil...? Numbers and times.</li>
           <li>Mass and prayers.</li>
@@ -543,7 +548,7 @@
             <div class="lead">40 min</div>
             <div>
               <h3>Duolingo Irish</h3>
-              <p>Vocabulary and habit only. A fixed 10 minutes on four days. No streaks and no XP. Standard or mixed Irish, not Connacht. Use it for words, not for sounds. Unit names cited on this page are from duolingodata.com, Irish from English, 66 units, listed July 8, 2025, and edited July 9, 2025. A November 2026 count of sections does not match that list, so every unit citation is marked approximate.</p>
+              <p>Vocabulary and habit only. A fixed 10 minutes on four days. No streaks and no points. Standard or mixed Irish, not Connacht. Use it for words, not for sounds. Unit names cited on this page are from duolingodata.com, Irish from English, 66 units, listed July 8, 2025, and edited July 9, 2025. A November 2026 count of sections does not match that list, so every unit citation is marked approximate.</p>
             </div>
           </article>
           <article class="row">
@@ -738,9 +743,9 @@
         <ul class="tuft">
           <li>First, read a written score and convert it.</li>
           <li>Then follow score words in speech: cúl and pointe.</li>
-          <li>TG4 GAA Beo is live coverage of GAA matches. The player page at tg4.ie describes it in those words and, at the time of writing, listed Series 25.</li>
+          <li>TG4 GAA Beo is live coverage of Gaelic games. GAA is the Gaelic Athletic Association. The player page at tg4.ie describes the programme as live coverage of GAA matches and, at the time of writing, listed Series 25.</li>
           <li>RTÉ Raidió na Gaeltachta carried live Irish commentary of the 2026 All-Ireland senior football and hurling finals. The RTÉ statement of July 16, 2026 names the hurling final at 2:55 p.m. on July 19, 2026, on RTÉ Raidió na Gaeltachta, with commentary by Cárthach Bán Breathnach and analysis by Cathal Moore. That statement is about 2026, not a standing programme title.</li>
-          <li>Duolingo sports units, from the same July 8, 2025 list: Section 1, Unit 9, “Discuss sports,” and Section 3, Unit 16, “Talk about sports.” Approximate; Duolingo’s path changes over time. Those units are general sports, not a GAA course.</li>
+          <li>Duolingo sports units, from the same July 8, 2025 list: Section 1, Unit 9, “Discuss sports,” and Section 3, Unit 16, “Talk about sports.” Approximate; Duolingo’s path changes over time. Those units are general sports, not a course in Gaelic games.</li>
           <li>An Spota Dubh is an Irish-language sports programme from Raidió na Life 106.4FM, presented by Cárthach Bán Breathnach and Cian Ó Griallais. It is a discussion of the week’s sport, with interviews, not a match commentary. Apple Podcasts lists it as active from 2018 through 2026, with episodes in July 2026 on the All-Ireland football and hurling finals, including one on Maigh Eo. The station site also lists it on Saturday and refers listeners to iTunes and Soundcloud. The Apple category label is Rugby; the episodes are not limited to rugby.</li>
         </ul>
       
