@@ -875,7 +875,9 @@
     journey: "dialect",
     connacht: "dialect",
     phrases: "dialect",
+    introductions: "dialect",
     faith: "dialect",
+    "mass-responses": "dialect",
     sound: "dialect",
     resources: "resources",
     people: "resources",
@@ -993,8 +995,19 @@
     drawer.setAttribute("aria-hidden", "false");
     btn.setAttribute("aria-expanded", "true");
     backgroundNodes().forEach(function (node) { if (node) node.inert = true; });
-    var selected = document.querySelector('[role="tab"][aria-selected="true"]');
-    if (selected) selected.focus();
+    focusDrawer();
+    window.requestAnimationFrame(focusDrawer);
+  }
+
+  function focusDrawer() {
+    if (!menuOpen) return;
+    var panel = document.querySelector(".drawer-panel");
+    var selected = document.querySelector('#site-menu [role="tab"][aria-selected="true"]');
+    var target = selected || $("menu-close");
+    if (target) target.focus();
+    if (panel && !panel.contains(document.activeElement)) {
+      panel.focus();
+    }
   }
 
   function closeMenu(returnFocus, skipScroll) {
@@ -1359,6 +1372,19 @@
       });
     });
     applyPhraseRate(phraseRate, false);
+    bindEnglishToggle();
+  }
+
+  function bindEnglishToggle() {
+    var btn = $("hide-english");
+    var root = $("phrases");
+    if (!btn || !root) return;
+    btn.addEventListener("click", function () {
+      var hidden = !root.classList.contains("english-hidden");
+      root.classList.toggle("english-hidden", hidden);
+      btn.setAttribute("aria-pressed", hidden ? "true" : "false");
+      btn.textContent = hidden ? "Show English" : "Hide English";
+    });
   }
 
   function bindToTop() {
