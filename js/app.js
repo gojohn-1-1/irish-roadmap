@@ -1249,6 +1249,8 @@
   function clearPhraseUi() {
     Array.prototype.forEach.call(document.querySelectorAll(".play-btn[aria-pressed='true']"), function (btn) {
       btn.setAttribute("aria-pressed", "false");
+      var playLabel = btn.getAttribute("data-play-label");
+      if (playLabel) btn.setAttribute("aria-label", playLabel);
     });
     Array.prototype.forEach.call(document.querySelectorAll(".is-playing"), function (row) {
       row.classList.remove("is-playing");
@@ -1280,9 +1282,13 @@
     var token = ++phraseToken;
     clearPhraseUi();
     btn.setAttribute("aria-pressed", "true");
+    var phrase = line.getAttribute("data-phrase") || "";
+    if (phrase) btn.setAttribute("aria-label", "Stop Connacht audio for " + phrase);
     var row = line.closest("tr");
+    var card = line.closest(".prayer-card");
     if (row) row.classList.add("is-playing");
-    else line.classList.add("is-playing");
+    if (card) card.classList.add("is-playing");
+    if (!row && !card) line.classList.add("is-playing");
     if (audio.getAttribute("data-src") !== src) {
       audio.setAttribute("data-src", src);
       audio.src = new URL(src, document.baseURI).href;
@@ -1316,10 +1322,12 @@
   function mountPlayButton(line) {
     if (line.querySelector(".play-btn")) return;
     var phrase = line.getAttribute("data-phrase") || "";
+    var playLabel = "Play Connacht audio for " + phrase;
     var btn = document.createElement("button");
     btn.type = "button";
     btn.className = "play-btn";
-    btn.setAttribute("aria-label", "Play Connacht audio for " + phrase);
+    btn.setAttribute("data-play-label", playLabel);
+    btn.setAttribute("aria-label", playLabel);
     btn.setAttribute("aria-pressed", "false");
     btn.appendChild(svgIcon("icon-play", "path", { fill: "currentColor", d: "M9.2 6.2v11.6l8.2-5.8z" }));
     btn.appendChild(svgIcon("icon-stop", "rect", { fill: "currentColor", x: "7.2", y: "7.2", width: "9.6", height: "9.6" }));
