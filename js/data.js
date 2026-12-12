@@ -1,4 +1,4 @@
-/* Joyce Family Irish roadmap.
+/* Connacht Irish roadmap.
    Milestones, phases and caveats. No itinerary and no family history.
    Irish phrases are drafts to check with Cormac. */
 (function () {
@@ -42,6 +42,42 @@
       [53.35, -10.75],
       [54.25, -10.95],
       [54.72, -10.95],
+    ],
+    /* Simplified Munster and Ulster extents for the dialect map.
+       Drawn wide on the ocean side and clipped to the coastline.
+       Not official boundaries, and not a description of local speech. */
+    munster: [
+      [52.78, -10.15],
+      [52.84, -9.2],
+      [52.8, -8.35],
+      [52.7, -7.7],
+      [52.55, -7.15],
+      [52.25, -6.95],
+      [51.9, -7.05],
+      [51.5, -6.95],
+      [51.4, -7.7],
+      [51.42, -8.7],
+      [51.5, -9.85],
+      [51.7, -10.35],
+      [52.1, -10.5],
+      [52.5, -10.3],
+      [52.78, -10.15],
+    ],
+    ulster: [
+      [55.42, -8.7],
+      [55.4, -7.2],
+      [55.25, -6.05],
+      [55.12, -5.5],
+      [54.7, -5.45],
+      [54.4, -5.55],
+      [54.02, -6.05],
+      [53.98, -6.9],
+      [54.08, -7.55],
+      [54.35, -7.95],
+      [54.55, -8.25],
+      [54.75, -8.7],
+      [55.15, -8.85],
+      [55.42, -8.7],
     ],
     phases: [
       {

@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0E4D3B">
-  <meta name="description" content="The Joyce Family. A Connacht Irish study plan through July 2027, with a later aim of reading the Bible in Irish.">
+  <meta name="theme-color" content="#0e4d3b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="A Connacht Irish study plan through July 2027, with a later aim of reading the Bible in Irish.">
   <title>Irish Roadmap</title>
   <link rel="icon" href="assets/marks/crest-section.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/styles.css">
@@ -15,7 +17,7 @@
   <header class="site-header" id="top">
     <div class="header-main">
       <div class="wrap brand">
-        <img src="assets/marks/logo-header.svg" width="7163" height="2108" alt="The Joyce Family logo">
+        <img src="assets/marks/logo-header.svg" width="7163" height="2108" alt="Joyce crest and wordmark">
         <h1>Irish Roadmap</h1>
       </div>
     </div>
@@ -317,11 +319,11 @@
             <div id="phase-list"></div>
             <div class="tick-foot">
               <div class="tick-tools">
-                <button type="button" id="export-ticks">Export ticks</button>
-                <label class="btn">Import ticks
+                <button type="button" id="export-ticks">Export</button>
+                <label class="btn">Import
                   <input id="import-file" type="file" accept="application/json,.json">
                 </label>
-                <button type="button" id="clear-ticks">Clear all ticks</button>
+                <button type="button" id="clear-ticks">Clear ticks and notes</button>
               </div>
               <p id="save-note" class="fine"></p>
             </div>
@@ -384,15 +386,66 @@
             <h2>Grammar Sequence</h2>
           </span>
         </summary>
-        <ol class="seq">
-          <li>Pronunciation and spelling: broad and slender (Phase 0).</li>
-          <li>The copula (is) against tá (Phase 1).</li>
-          <li>Séimhiú (lenition), then urú (eclipsis) (Phases 1 and 2).</li>
-          <li>Present, past, then future tense (Phases 2 and 3).</li>
-          <li>Prepositional pronouns (Phases 2 and 3).</li>
-          <li>Numbers, 1 to 20, then with nouns (Phases 1 and 3).</li>
-          <li>The genitive, basics only, through place names (Phases 3 and 4).</li>
+        <ol class="seq grammar-seq">
+          <li>
+            <span class="seq-topic">Pronunciation and spelling: broad and slender (Phase 0).</span>
+            <span class="seq-links">
+              <a href="https://www.teanglann.ie/en/fuaim/">Teanglann pronunciation</a>
+              <a href="https://www.teanglann.ie/en/fuaim/beag">beag, Connacht audio</a>
+              <a href="https://www.focloir.ie/en">Foclóir.ie</a>
+            </span>
+          </li>
+          <li>
+            <span class="seq-topic">The copula (is) against tá (Phase 1).</span>
+            <span class="seq-links">
+              <a href="https://www.teanglann.ie/en/fgb/is">is in Ó Dónaill</a>
+              <a href="https://www.teanglann.ie/en/gram/b%C3%AD">bí paradigm</a>
+              <a href="https://www.teanglann.ie/en/fuaim/t%C3%A1">tá, Connacht audio</a>
+              <a href="https://www.focloir.ie/en/dictionary/ei/be">be on Foclóir.ie</a>
+            </span>
+          </li>
+          <li>
+            <span class="seq-topic">Séimhiú (lenition), then urú (eclipsis) (Phases 1 and 2).</span>
+            <span class="seq-links">
+              <a href="https://www.teanglann.ie/en/fgb/s%C3%A9imhi%C3%BA">séimhiú</a>
+              <a href="https://www.teanglann.ie/en/fgb/ur%C3%BA">urú</a>
+              <a href="https://www.focloir.ie/en/dictionary/ei/lenition">lenition</a>
+              <a href="https://www.focloir.ie/en/dictionary/ei/eclipsis">eclipsis</a>
+            </span>
+          </li>
+          <li>
+            <span class="seq-topic">Present, past, then future tense (Phases 2 and 3).</span>
+            <span class="seq-links">
+              <a href="https://www.teanglann.ie/en/gram/d%C3%A9an">déan paradigm</a>
+              <a href="https://www.teanglann.ie/en/gram/b%C3%AD">bí paradigm</a>
+              <a href="https://www.teanglann.ie/en/fuaim/d%C3%A9an">déan, Connacht audio</a>
+            </span>
+          </li>
+          <li>
+            <span class="seq-topic">Prepositional pronouns (Phases 2 and 3).</span>
+            <span class="seq-links">
+              <a href="https://www.teanglann.ie/en/gram/ag">ag paradigm</a>
+              <a href="https://www.teanglann.ie/en/fgb/ag">ag in Ó Dónaill</a>
+            </span>
+          </li>
+          <li>
+            <span class="seq-topic">Numbers, 1 to 20, then with nouns (Phases 1 and 3).</span>
+            <span class="seq-links">
+              <a href="https://www.teanglann.ie/en/fgb/aon">aon in Ó Dónaill</a>
+              <a href="https://www.teanglann.ie/en/gram/aon">aon paradigm</a>
+              <a href="https://www.focloir.ie/en/dictionary/ei/one">one on Foclóir.ie</a>
+            </span>
+          </li>
+          <li>
+            <span class="seq-topic">The genitive, basics only, through place names (Phases 3 and 4).</span>
+            <span class="seq-links">
+              <a href="https://www.teanglann.ie/en/gram/bean">bean paradigm</a>
+              <a href="https://www.teanglann.ie/en/fgb/ginideach">ginideach</a>
+              <a href="https://www.focloir.ie/en/dictionary/ei/genitive">genitive on Foclóir.ie</a>
+            </span>
+          </li>
         </ol>
+        <p class="seq-note">Each link opens a Teanglann or Foclóir.ie page for lookup. Where Teanglann shows a pronunciation, use the recording labeled Connacht. Foclóir.ie audio is not labeled by dialect on this page. The list does not add grammar rules.</p>
       </details>
       </div>
 
@@ -507,7 +560,7 @@
             <button type="button" data-view="connacht" aria-pressed="false">Connacht</button>
           </div>
         </div>
-        <p>Ireland, with official Gaeltacht areas (where Irish is the community language) and Connacht shaded as the dialect region. The shade is simplified and is not an official boundary.</p>
+        <p>Ireland, with official Gaeltacht areas (where Irish is the community language). Connacht, Munster, and Ulster can be selected on the map. Each shade is a simplified dialect region, not an official boundary. Connacht is the primary focus of this roadmap.</p>
         <div class="journey-layout">
           <div class="map-column">
             <label class="toggle">
@@ -516,19 +569,52 @@
             </label>
             <figure>
               <div class="map-frame" id="map-frame">
-                <svg id="map" role="img" aria-label="Map of Ireland with Connacht shaded and official Gaeltacht areas marked"></svg>
+                <svg id="map" role="group" aria-label="Map of Ireland. Connacht, Munster, and Ulster are buttons. Official Gaeltacht areas are marked."></svg>
               </div>
               <p id="map-status" class="map-status" role="status">Loading map.</p>
               <div class="legend-wrap">
                 <ul class="legend">
-                  <li><span class="swatch connacht" aria-hidden="true"></span>Connacht, the dialect region (simplified)</li>
+                  <li><span class="swatch connacht" aria-hidden="true"></span>Connacht, simplified (primary focus)</li>
+                  <li><span class="swatch munster" aria-hidden="true"></span>Munster, simplified</li>
+                  <li><span class="swatch ulster" aria-hidden="true"></span>Ulster, simplified</li>
                   <li><span class="swatch gael" aria-hidden="true"></span>Official Gaeltacht (Tailte Éireann, simplified)</li>
                 </ul>
               </div>
             </figure>
-            <p class="fine">Map: Natural Earth coastline, public domain. Gaeltacht boundaries © Tailte Éireann, CC BY 4.0, simplified. The official map decides any boundary question.</p>
+            <p class="fine">Map: Natural Earth coastline, public domain. Gaeltacht boundaries © Tailte Éireann, CC BY 4.0, simplified. The official map decides any boundary question. Choose a dialect region on the map.</p>
           </div>
-          
+          <div class="dialect-panel" id="dialect-panel">
+            <article data-dialect-panel="connacht">
+              <h3>Connacht</h3>
+              <p class="dialect-flag">Primary focus of this roadmap.</p>
+              <ul class="tuft">
+                <li>The shade is a simplified dialect region, not an official boundary.</li>
+                <li>Cormac flags standard forms against Connacht forms.</li>
+                <li>The Abair.ie voice ga_CO_pmc_piper is Connacht. Its sub-dialect is not confirmed. Check sounds on Teanglann.</li>
+                <li>Ó Siadhail, Learning Irish, is Connemara (Cois Fharraige), and is the grammar spine.</li>
+                <li>The Mayo Gaeltacht has its own local Irish. How it differs from Connemara is not described on this page.</li>
+                <li>Where a form differs, the Connacht form from Cormac, Abair, or Ó Siadhail takes precedence over Duolingo.</li>
+              </ul>
+            </article>
+            <article data-dialect-panel="munster" hidden>
+              <h3>Munster</h3>
+              <p class="dialect-flag">This roadmap does not set out Munster forms.</p>
+              <ul class="tuft">
+                <li>The shade is a simplified dialect region, not an official boundary.</li>
+                <li>Raidió na Gaeltachta and TG4 use mixed Gaeltacht Irish. Hearing Munster on those stations is ordinary.</li>
+                <li>Nothing further about Munster is stated on this page.</li>
+              </ul>
+            </article>
+            <article data-dialect-panel="ulster" hidden>
+              <h3>Ulster</h3>
+              <p class="dialect-flag">This roadmap does not set out Ulster forms.</p>
+              <ul class="tuft">
+                <li>The shade is a simplified dialect region, not an official boundary.</li>
+                <li>Raidió na Gaeltachta and TG4 use mixed Gaeltacht Irish. Hearing Ulster on those stations is ordinary.</li>
+                <li>Nothing further about Ulster is stated on this page.</li>
+              </ul>
+            </article>
+          </div>
         </div>
       </section>
 <details class="fold" id="connacht">
@@ -821,9 +907,9 @@
         </aside>
       </details>
       </div>
-<p class="source-note">Found by Grok Bot on December 8, 2026. Map: Natural Earth coastline, public domain. Gaeltacht boundaries © Tailte Éireann, CC BY 4.0, simplified. Crest and logo: the Joyce family marks, recolored to the Irish palette by a fill swap. Fonts: Playfair Display Lining, Montserrat, and Uncial Antiqua Lining under the SIL Open Font License; Joyce Symbols under its DejaVu license. Phrase audio: Abair.ie, voice ga_CO_pmc_piper, pitched one semitone lower.</p>
+<p class="source-note">Found by Grok Bot on December 8, 2026. Map: Natural Earth coastline, public domain. Gaeltacht boundaries © Tailte Éireann, CC BY 4.0, simplified. Crest and wordmark recolored to the Irish palette by a fill swap. Fonts: Playfair Display Lining, Montserrat, and Uncial Antiqua Lining under the SIL Open Font License; Joyce Symbols under its DejaVu license. Phrase audio: Abair.ie, voice ga_CO_pmc_piper, pitched one semitone lower.</p>
 <footer class="site-footer">
-        <p>The Joyce Family</p>
+        <p>Irish Roadmap</p>
       </footer>
     </main>
 
