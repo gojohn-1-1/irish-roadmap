@@ -126,13 +126,15 @@
     if (leftEl) leftEl.textContent = String(c.left);
     if (totalEl) totalEl.textContent = String(c.total);
     var planLine = $("plan-progress");
-    if (planLine) planLine.textContent = line;
+    if (planLine) planLine.textContent = c.done + " of " + c.total + " done";
     renderDashboard(c);
     document.querySelectorAll("[data-phase-count]").forEach(function (el) {
       var phase = R.phases[Number(el.getAttribute("data-phase-count"))];
-      var study = phase.items.filter(function (item) { return !isGaa(item); });
-      var n = study.filter(function (item) { return isDone(item.id); }).length;
-      el.textContent = phase.name + ": " + n + " of " + study.length + " study items done. Gaelic games items for this phase are on the Gaelic Games tab.";
+      if (!phase) return;
+      var n = phase.items.filter(function (item) { return isDone(item.id); }).length;
+      var total = phase.items.length;
+      el.textContent = n + " of " + total;
+      el.setAttribute("aria-label", n + " of " + total + " milestones in " + phaseTitle(phase));
     });
   }
 
@@ -449,40 +451,81 @@
     return item.id.indexOf("gaa") === 0;
   }
 
+  var mileFilter = "all";
+
+  function applyMileFilter(next) {
+    mileFilter = next === "language" || next === "gaa" ? next : "all";
+    var root = $("phase-list");
+    if (root) root.setAttribute("data-mile-filter", mileFilter);
+    document.querySelectorAll(".mile-filter [data-filter]").forEach(function (btn) {
+      var on = btn.getAttribute("data-filter") === mileFilter;
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  function renderAims(phase) {
+    var aims = phase.aims;
+    if (!aims) return null;
+    var details = document.createElement("details");
+    details.className = "fold aim-fold start-closed";
+    var summary = document.createElement("summary");
+    var head = document.createElement("span");
+    head.className = "sec-head";
+    var heading = document.createElement("h4");
+    heading.textContent = "Aims & Duolingo notes";
+    head.appendChild(heading);
+    summary.appendChild(head);
+    details.appendChild(summary);
+    if (aims.when) {
+      var when = document.createElement("p");
+      when.textContent = aims.when;
+      details.appendChild(when);
+    }
+    var notes = document.createElement("ul");
+    notes.className = "tuft";
+    (aims.points || []).forEach(function (text) {
+      var li = document.createElement("li");
+      li.textContent = text;
+      notes.appendChild(li);
+    });
+    details.appendChild(notes);
+    return details;
+  }
+
   function renderPhases() {
     var root = $("phase-list");
     var gaaBox = $("gaa-list");
     root.textContent = "";
     if (gaaBox) gaaBox.textContent = "";
     R.phases.forEach(function (phase) {
-      var study = phase.items.filter(function (item) { return !isGaa(item); });
       var gaa = phase.items.filter(isGaa);
       var art = document.createElement("article");
       art.className = "stop-panel";
       art.id = "phase-" + phase.id;
+      var head = document.createElement("div");
+      head.className = "phase-head";
+      var titles = document.createElement("div");
       var kicker = document.createElement("p");
       kicker.className = "kicker-small";
       kicker.textContent = phase.dates + " · " + phase.level;
       var title = document.createElement("h3");
       title.textContent = phase.name;
-      var notes = document.createElement("ul");
-      notes.className = "phase-notes tuft";
-      phase.bullets.forEach(function (text) {
-        var li = document.createElement("li");
-        li.textContent = text;
-        notes.appendChild(li);
-      });
+      titles.appendChild(kicker);
+      titles.appendChild(title);
+      var count = document.createElement("p");
+      count.className = "phase-count";
+      count.setAttribute("data-phase-count", String(phase.id));
+      head.appendChild(titles);
+      head.appendChild(count);
       var list = document.createElement("ul");
       list.className = "ticks";
-      study.forEach(function (item) { list.appendChild(tickItem(item)); });
-      var count = document.createElement("p");
-      count.className = "fine";
-      count.setAttribute("data-phase-count", String(phase.id));
-      art.appendChild(kicker);
-      art.appendChild(title);
-      art.appendChild(notes);
+      phase.items.forEach(function (item) {
+        list.appendChild(tickItem(item, { badge: true }));
+      });
+      art.appendChild(head);
+      var aims = renderAims(phase);
+      if (aims) art.appendChild(aims);
       art.appendChild(list);
-      art.appendChild(count);
       root.appendChild(art);
       if (gaaBox && gaa.length) {
         var block = document.createElement("div");
@@ -497,11 +540,14 @@
         gaaBox.appendChild(block);
       }
     });
+    applyMileFilter(mileFilter);
     renderProgress();
   }
 
-  function tickItem(item) {
+  function tickItem(item, opts) {
     var li = document.createElement("li");
+    li.className = "tick-row";
+    li.setAttribute("data-kind", isGaa(item) ? "gaa" : "language");
     var label = document.createElement("label");
     label.className = "tick";
     var input = document.createElement("input");
@@ -513,7 +559,13 @@
       setMessage("");
     });
     var span = document.createElement("span");
-    span.textContent = item.text;
+    if (opts && opts.badge && isGaa(item)) {
+      var badge = document.createElement("span");
+      badge.className = "gaa-badge";
+      badge.textContent = "GAA";
+      span.appendChild(badge);
+    }
+    span.appendChild(document.createTextNode(item.text));
     label.appendChild(input);
     label.appendChild(span);
     li.appendChild(label);
@@ -607,7 +659,6 @@
     "cefr-c1": "overview",
     "cefr-c2": "overview",
     roadmap: "plan",
-    "phase-plans": "plan",
     milestones: "plan",
     checks: "plan",
     grammar: "plan",
@@ -644,6 +695,7 @@
     var id = (hash || "").replace(/^#/, "");
     if (!id || id === "top" || id === "panel-overview") return null;
     if (TABS.indexOf(id) >= 0) return { tab: id, anchor: "" };
+    if (id === "phase-plans") return { tab: "plan", anchor: "milestones" };
     if (/^phase-[0-4]$/.test(id)) return { tab: "plan", anchor: id };
     if (SECTIONS[id]) return { tab: SECTIONS[id], anchor: id };
     return null;
@@ -678,6 +730,7 @@
           panel.removeAttribute("hidden");
           if (name !== "overview") {
             Array.prototype.forEach.call(panel.querySelectorAll("details"), function (details) {
+              if (details.classList.contains("start-closed")) return;
               details.open = true;
             });
           }
@@ -869,6 +922,11 @@
         });
         var panel = document.getElementById("phase-" + btn.getAttribute("data-phase"));
         if (panel) panel.scrollIntoView({ block: "start" });
+      });
+    });
+    document.querySelectorAll(".mile-filter [data-filter]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        applyMileFilter(btn.getAttribute("data-filter"));
       });
     });
     $("export-ticks").addEventListener("click", exportTicks);

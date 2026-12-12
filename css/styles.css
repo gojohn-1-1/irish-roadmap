@@ -465,21 +465,84 @@ button[aria-pressed="true"] {
 
 .fine { font-size: 0.92rem; color: var(--ink); }
 
-.phase-switch { margin: 0.4rem 0 0.8rem; }
+.phase-switch,
+.mile-filter {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0.45rem 0 0.85rem;
+  max-width: 36rem;
+}
 
-@media (max-width: 720px) {
-  .phase-switch {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.4rem;
-  }
-  .phase-switch button {
-    white-space: nowrap;
-    font-size: 0.92rem;
-    padding-left: 0.45rem;
-    padding-right: 0.45rem;
-  }
-  .phase-switch button:last-child { grid-column: 1 / -1; }
+.phase-switch { grid-template-columns: 1fr 1fr; }
+.phase-switch button:last-child { grid-column: 1 / -1; }
+
+.mile-filter { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.phase-switch button,
+.mile-filter button {
+  white-space: normal;
+  line-height: 1.25;
+  padding-left: 0.45rem;
+  padding-right: 0.45rem;
+}
+
+.phase-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.phase-count {
+  margin: 0.15rem 0 0;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.2rem;
+  line-height: 1.1;
+  color: var(--primary);
+  white-space: nowrap;
+  font-variant-numeric: lining-nums;
+}
+
+.stop-panel .aim-fold {
+  margin: 0.15rem 0 0.35rem;
+  padding-top: 0.15rem;
+  border-top: 1px solid var(--rule);
+}
+
+.stop-panel .aim-fold summary { min-height: 40px; }
+
+.stop-panel .aim-fold h4 {
+  margin: 0;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.tick > span { min-width: 0; }
+
+.gaa-badge {
+  display: inline-block;
+  margin: 0 0.4rem 0 0;
+  padding: 0.05rem 0.32rem 0.02rem;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--depth);
+  background: rgba(220, 176, 86, 0.45);
+  vertical-align: 0.12em;
+  white-space: nowrap;
+}
+
+#phase-list[data-mile-filter="language"] .tick-row[data-kind="gaa"],
+#phase-list[data-mile-filter="gaa"] .tick-row[data-kind="language"] {
+  display: none;
 }
 
 #phase-list .stop-panel + .stop-panel { margin-top: 0.8rem; }
@@ -794,6 +857,7 @@ ol.seq li + li { margin-top: 0.4rem; }
     box-shadow: inset 0 0 0 1px var(--rule);
   }
   section, .fold { scroll-margin-top: 3.25rem; margin-top: 1.35rem; }
+  #panel-plan > #milestones { margin-top: 1.35rem; }
   .kpis { gap: 0.45rem; margin-top: 0.75rem; }
   .kpi { padding: 0.5rem 0.6rem 0.45rem; }
   .kpi-value { font-size: 1.85rem; }
@@ -1078,9 +1142,36 @@ body::before {
 .jumps a:hover { color: var(--saffron); }
 
 .plan-progress {
-  margin: 1rem 0 0;
-  color: var(--muted);
-  font-size: 0.95rem;
+  margin: 0.2rem 0 0.85rem;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.65rem;
+  line-height: 1.15;
+  color: var(--primary);
+  font-variant-numeric: lining-nums;
+}
+
+#panel-plan > #milestones { margin-top: 1.75rem; }
+
+.ref-divider {
+  margin-top: 0.35rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--rule);
+}
+
+.ref-divider .dash-label { color: var(--primary); }
+
+.class-group + .class-group {
+  margin-top: 1.35rem;
+  padding-top: 1.15rem;
+  border-top: 2px solid var(--primary);
+}
+
+.class-group > h3 { margin-top: 0.15rem; }
+
+.class-group-note {
+  margin: 0.2rem 0 0;
+  color: var(--ink);
 }
 
 .dash {
