@@ -14,8 +14,16 @@
     view: "all",
     showGael: true,
     done: {},
+    notes: emptyNotes(),
+    dialect: "connacht",
     saving: "checking",
     geo: null,
+  };
+
+  var DIALECTS = {
+    connacht: "#0E4D3B",
+    munster: "#DCB056",
+    ulster: "#74C0D4",
   };
 
   var svg = document.getElementById("map");
@@ -73,16 +81,69 @@
     return done;
   }
 
-  function readStore() {
-    if (state.saving !== "saved") return {};
+  function emptyNotes() {
+    return { "0": [], "1": [], "2": [], "3": [], "4": [] };
+  }
+
+  function todayISO() {
+    var d = new Date();
+    var month = d.getMonth() + 1;
+    var day = d.getDate();
+    return d.getFullYear() + "-" + (month < 10 ? "0" : "") + month + "-" + (day < 10 ? "0" : "") + day;
+  }
+
+  function makeId() {
+    if (window.crypto && typeof window.crypto.randomUUID === "function") return window.crypto.randomUUID();
+    return "n-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
+  }
+
+  function normalizeNotes(raw) {
+    var notes = emptyNotes();
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return notes;
+    Object.keys(notes).forEach(function (phase) {
+      var list = raw[phase];
+      if (!Array.isArray(list)) return;
+      list.forEach(function (note) {
+        if (!note || typeof note !== "object") return;
+        var text = typeof note.text === "string" ? note.text.trim() : "";
+        if (!text) return;
+        if (text.length > 4000) text = text.slice(0, 4000);
+        var date = typeof note.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(note.date) ? note.date : todayISO();
+        var id = typeof note.id === "string" && note.id.trim() ? note.id.trim() : makeId();
+        notes[phase].push({ id: id, date: date, text: text });
+      });
+    });
+    return notes;
+  }
+
+  function notesFor(phaseId) {
+    var list = state.notes[String(phaseId)];
+    return Array.isArray(list) ? list : [];
+  }
+
+  function noteTotal() {
+    var count = 0;
+    Object.keys(state.notes).forEach(function (key) {
+      count += state.notes[key].length;
+    });
+    return count;
+  }
+
+  function readRecord() {
+    var empty = { done: {}, notes: emptyNotes() };
+    if (state.saving !== "saved") return empty;
     var s = store();
-    if (!s) return {};
+    if (!s) return empty;
     try {
       var raw = s.getItem(R.storageKey);
-      if (!raw) return {};
-      return normalizeDone(JSON.parse(raw));
+      if (!raw) return empty;
+      var parsed = JSON.parse(raw);
+      return {
+        done: normalizeDone(parsed),
+        notes: normalizeNotes(parsed && parsed.notes),
+      };
     } catch (e) {
-      return {};
+      return empty;
     }
   }
 
@@ -95,7 +156,7 @@
       Object.keys(state.done).forEach(function (id) {
         if (state.done[id]) out[id] = true;
       });
-      s.setItem(R.storageKey, JSON.stringify(out));
+      s.setItem(R.storageKey, JSON.stringify({ done: out, notes: state.notes }));
     } catch (e) {
       state.saving = "session";
       renderSaveNote();
@@ -355,9 +416,9 @@
   function renderSaveNote() {
     var el = $("save-note");
     if (state.saving === "saved") {
-      el.textContent = "Ticks are saved in this browser, on this device only. The record on the page itself changes only when Cormac edits the page. Export keeps a file that can be imported in another browser.";
+      el.textContent = "Ticks and study notes are saved in this browser, on this device only. The record on the page itself changes only when Cormac edits the page. Export keeps a file that can be imported in another browser.";
     } else if (state.saving === "session") {
-      el.textContent = "This browser does not allow saving, so ticks last only until the page reloads. Tell Cormac what is done if it should be recorded on the page. Export can still download a file of the ticks on this screen.";
+      el.textContent = "This browser does not allow saving, so ticks and study notes last only until the page reloads. Tell Cormac what is done if it should be recorded on the page. Export can still download a file of the ticks and notes on this screen.";
     } else {
       el.textContent = "";
     }
@@ -404,6 +465,58 @@
     return node;
   }
 
+  function selectDialect(id) {
+    if (!DIALECTS[id]) return;
+    state.dialect = id;
+    var regions = document.querySelectorAll(".dialect-region");
+    Array.prototype.forEach.call(regions, function (node) {
+      var regionId = node.getAttribute("data-dialect");
+      var on = regionId === id;
+      node.setAttribute("aria-pressed", on ? "true" : "false");
+      node.setAttribute("fill-opacity", on ? "0.58" : "0.36");
+      node.setAttribute("stroke", on ? "#082E24" : "none");
+      node.setAttribute("stroke-width", on ? "4" : "0");
+    });
+    if (gaelPath && gaelPath.parentNode) {
+      Array.prototype.forEach.call(regions, function (node) {
+        if (node.getAttribute("data-dialect") !== id) gaelPath.parentNode.insertBefore(node, gaelPath);
+      });
+      var selected = svg.querySelector('.dialect-region[data-dialect="' + id + '"]');
+      if (selected) gaelPath.parentNode.insertBefore(selected, gaelPath);
+    }
+    document.querySelectorAll("[data-dialect-panel]").forEach(function (panel) {
+      if (panel.getAttribute("data-dialect-panel") === id) panel.removeAttribute("hidden");
+      else panel.setAttribute("hidden", "");
+    });
+  }
+
+  function dialectRegion(id) {
+    var on = state.dialect === id;
+    var path = el("path", {
+      d: ringPath(R[id]),
+      fill: DIALECTS[id],
+      "fill-opacity": on ? "0.58" : "0.36",
+      stroke: on ? "#082E24" : "none",
+      "stroke-width": on ? "4" : "0",
+      "vector-effect": "non-scaling-stroke",
+      "clip-path": "url(#land-clip)",
+      role: "button",
+      tabindex: "0",
+      "aria-pressed": on ? "true" : "false",
+      "aria-label": id.charAt(0).toUpperCase() + id.slice(1),
+      "data-dialect": id,
+    });
+    path.setAttribute("class", "dialect-region");
+    path.addEventListener("click", function () { selectDialect(id); });
+    path.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        selectDialect(id);
+      }
+    });
+    return path;
+  }
+
   function drawBase() {
     while (svg.firstChild) svg.removeChild(svg.firstChild);
     var defs = el("defs");
@@ -412,7 +525,9 @@
     defs.appendChild(clip);
     svg.appendChild(defs);
 
-    svg.appendChild(el("rect", { x: 0, y: 0, width: R.map.w, height: R.map.h, fill: PAL.sea }));
+    svg.appendChild(el("rect", {
+      x: 0, y: 0, width: R.map.w, height: R.map.h, fill: PAL.sea, "pointer-events": "none",
+    }));
     svg.appendChild(
       el("path", {
         d: state.geo.coast,
@@ -421,18 +536,13 @@
         "stroke-width": 1,
         "vector-effect": "non-scaling-stroke",
         "fill-rule": "evenodd",
-      })
-    );
-    svg.appendChild(
-      el("path", {
-        id: "connacht",
-        d: ringPath(R.connacht),
-        fill: PAL.connemara,
-        "fill-opacity": 0.2,
-        "clip-path": "url(#land-clip)",
         "pointer-events": "none",
       })
     );
+    ["ulster", "munster", "connacht"].forEach(function (id) {
+      if (id !== state.dialect) svg.appendChild(dialectRegion(id));
+    });
+    svg.appendChild(dialectRegion(state.dialect));
     gaelPath = el("path", {
       d: state.geo.gael,
       fill: PAL.emerald,
@@ -441,6 +551,7 @@
       "stroke-width": 0.8,
       "vector-effect": "non-scaling-stroke",
       "fill-rule": "evenodd",
+      "pointer-events": "none",
     });
     gaelPath.style.display = state.showGael ? "" : "none";
     svg.appendChild(gaelPath);
@@ -492,6 +603,98 @@
     return details;
   }
 
+  function formatNoteDate(iso) {
+    var parts = String(iso || "").split("-");
+    var month = MONTHS[Number(parts[1]) - 1];
+    if (!month || parts.length < 3) return iso;
+    return month + " " + Number(parts[2]) + ", " + parts[0];
+  }
+
+  function renderStudyNotes(phase) {
+    var key = String(phase.id);
+    var details = document.createElement("details");
+    details.className = "study-notes start-closed";
+    details.id = "notes-" + key;
+    var summary = document.createElement("summary");
+    details.appendChild(summary);
+
+    var form = document.createElement("div");
+    form.className = "note-form";
+    var label = document.createElement("label");
+    label.className = "note-label";
+    var labelText = document.createElement("span");
+    labelText.textContent = "Note";
+    var area = document.createElement("textarea");
+    area.rows = 3;
+    area.maxLength = 4000;
+    area.id = "note-input-" + key;
+    label.appendChild(labelText);
+    label.appendChild(area);
+    var save = document.createElement("button");
+    save.type = "button";
+    save.className = "note-save";
+    save.textContent = "Save note";
+    var status = document.createElement("p");
+    status.className = "note-status";
+    status.setAttribute("role", "status");
+    var list = document.createElement("ul");
+    list.className = "note-list";
+    form.appendChild(label);
+    form.appendChild(save);
+    form.appendChild(status);
+    details.appendChild(form);
+    details.appendChild(list);
+
+    function paintList() {
+      var notes = notesFor(key);
+      summary.textContent = notes.length > 0 ? "Study Notes (" + notes.length + ")" : "Study Notes";
+      list.textContent = "";
+      notes.forEach(function (note) {
+        var li = document.createElement("li");
+        var date = document.createElement("p");
+        date.className = "note-date";
+        date.textContent = formatNoteDate(note.date);
+        var body = document.createElement("p");
+        body.className = "note-text";
+        body.textContent = note.text;
+        var del = document.createElement("button");
+        del.type = "button";
+        del.className = "note-delete";
+        del.textContent = "Delete";
+        del.setAttribute("aria-label", "Delete note from " + formatNoteDate(note.date));
+        del.addEventListener("click", function () {
+          state.notes[key] = notesFor(key).filter(function (item) { return item.id !== note.id; });
+          persist();
+          paintList();
+          status.textContent = "";
+        });
+        li.appendChild(date);
+        li.appendChild(body);
+        li.appendChild(del);
+        list.appendChild(li);
+      });
+    }
+
+    save.addEventListener("click", function () {
+      var text = area.value.trim();
+      if (!text) {
+        status.textContent = "Write a note before saving.";
+        area.focus();
+        return;
+      }
+      var next = notesFor(key).slice();
+      next.unshift({ id: makeId(), date: todayISO(), text: text });
+      state.notes[key] = next;
+      persist();
+      area.value = "";
+      status.textContent = "";
+      paintList();
+    });
+
+    paintList();
+    return details;
+  }
+
   function renderPhases() {
     var root = $("phase-list");
     var gaaBox = $("gaa-list");
@@ -523,6 +726,7 @@
         list.appendChild(tickItem(item, { badge: true }));
       });
       art.appendChild(head);
+      art.appendChild(renderStudyNotes(phase));
       var aims = renderAims(phase);
       if (aims) art.appendChild(aims);
       art.appendChild(list);
@@ -578,10 +782,11 @@
       done[item.id] = !!state.done[item.id];
     });
     var payload = {
-      name: "Joyce Irish roadmap ticks",
-      version: 1,
+      name: "Joyce Irish roadmap",
+      version: 2,
       saved: new Date().toISOString(),
       done: done,
+      notes: state.notes,
     };
     var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
     var url = URL.createObjectURL(blob);
@@ -617,10 +822,13 @@
           throw new Error("unrecognized");
         }
         state.done = next;
+        if (parsed && Object.prototype.hasOwnProperty.call(parsed, "notes")) {
+          state.notes = normalizeNotes(parsed.notes);
+        }
         persist();
         renderPhases();
         var c = counts();
-        setMessage("Imported ticks. " + c.done + " of " + c.total + " milestones done, " + c.left + " remaining.");
+        setMessage("Imported. " + c.done + " of " + c.total + " milestones done, " + c.left + " remaining. " + noteTotal() + " study notes.");
       } catch (e) {
         setMessage("That file could not be read as roadmap ticks.");
       }
@@ -633,15 +841,17 @@
 
   function clearTicks() {
     var c = counts();
-    if (c.done === 0) {
-      setMessage("There are no ticks to clear.");
+    var notes = noteTotal();
+    if (c.done === 0 && notes === 0) {
+      setMessage("There are no ticks or study notes to clear.");
       return;
     }
-    if (!window.confirm("Clear all ticks in this browser?")) return;
+    if (!window.confirm("Clear all ticks and study notes in this browser?")) return;
     state.done = {};
+    state.notes = emptyNotes();
     persist();
     renderPhases();
-    setMessage("All ticks cleared in this browser.");
+    setMessage("Ticks and study notes cleared in this browser.");
   }
 
   var TABS = ["overview", "plan", "dialect", "resources", "games", "reading"];
@@ -939,7 +1149,9 @@
     bindMenu();
     window.addEventListener("storage", function (event) {
       if (event.key !== R.storageKey) return;
-      state.done = readStore();
+      var record = readRecord();
+      state.done = record.done;
+      state.notes = record.notes;
       renderPhases();
     });
   }
@@ -1153,7 +1365,9 @@
   async function init() {
     document.documentElement.classList.add("js");
     state.saving = probeStorage();
-    state.done = readStore();
+    var record = readRecord();
+    state.done = record.done;
+    state.notes = record.notes;
     stackTables();
     bindToTop();
     bindMenuCrest();

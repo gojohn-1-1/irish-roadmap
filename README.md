@@ -1,6 +1,6 @@
 # Irish Roadmap
 
-A static study page for Connacht Irish from December 2026 through July 2027, on the Joyce Family brand with an Irish palette. The page is one document with six sections — Overview, Plan, Phrases & Dialect, Resources, Gaelic Games, and Long-Term Reading — opened from a menu. The address hash is the section (`#plan`, `#dialect`, and the same for the others). A link to a heading, such as `#aim`, opens the section that contains it. The last section is remembered in this browser. Ticks are stored separately. The original 25 milestone identifiers are unchanged. Five Gaelic-games items are appended (`gaa1` to `gaa5`).
+A static study page for Connacht Irish from December 2026 through July 2027, on the Joyce brand with an Irish palette. The page is one document with six sections — Overview, Plan, Phrases & Dialect, Resources, Gaelic Games, and Long-Term Reading — opened from a menu. The address hash is the section (`#plan`, `#dialect`, and the same for the others). A link to a heading, such as `#aim`, opens the section that contains it. The last section is remembered in this browser. Ticks are stored separately. The original 25 milestone identifiers are unchanged. Five Gaelic-games items are appended (`gaa1` to `gaa5`).
 
 ## Local view
 
