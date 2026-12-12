@@ -700,6 +700,7 @@
     rememberTab(id);
     scrollMode = anchor || "top";
     if (!deferScroll && !menuOpen) applyScroll();
+    refreshMenuCrest();
   }
 
   function backgroundNodes() {
@@ -745,6 +746,7 @@
     unlockScroll();
     if (!skipScroll) applyScroll();
     if (returnFocus) btn.focus();
+    refreshMenuCrest();
   }
 
   function focusableInDrawer() {
@@ -897,20 +899,187 @@
     });
   }
 
-  function bindMenuCrest() {
-    var banner = document.querySelector(".header-main");
-    var lockup = document.querySelector(".menu-lockup");
-    if (!banner || !lockup) return;
-    if (!("IntersectionObserver" in window)) {
-      lockup.classList.add("is-shown");
-      return;
+  var menuCrestBanner = null;
+  var menuCrestLockup = null;
+  var menuCrestObserver = null;
+
+  function bannerIsInView() {
+    if (!menuCrestBanner) return false;
+    var rect = menuCrestBanner.getBoundingClientRect();
+    var viewH = window.innerHeight || document.documentElement.clientHeight || 0;
+    return rect.width > 0 && rect.height > 0 && rect.bottom > 0 && rect.top < viewH;
+  }
+
+  function syncMenuCrest() {
+    if (!menuCrestBanner || !menuCrestLockup) return;
+    menuCrestLockup.classList.toggle("is-shown", !bannerIsInView());
+  }
+
+  function refreshMenuCrest() {
+    if (menuCrestObserver && menuCrestBanner) {
+      menuCrestObserver.unobserve(menuCrestBanner);
+      menuCrestObserver.observe(menuCrestBanner);
     }
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        lockup.classList.toggle("is-shown", !entry.isIntersecting);
+    syncMenuCrest();
+    var started = Date.now();
+    function follow() {
+      syncMenuCrest();
+      if (Date.now() - started < 700) window.requestAnimationFrame(follow);
+    }
+    window.requestAnimationFrame(follow);
+  }
+
+  function bindMenuCrest() {
+    menuCrestBanner = document.querySelector(".header-main");
+    menuCrestLockup = document.querySelector(".menu-lockup");
+    if (!menuCrestBanner || !menuCrestLockup) return;
+    if ("IntersectionObserver" in window) {
+      menuCrestObserver = new IntersectionObserver(function () {
+        syncMenuCrest();
+      }, { threshold: 0 });
+      menuCrestObserver.observe(menuCrestBanner);
+    }
+    window.addEventListener("scroll", syncMenuCrest, { passive: true });
+    window.addEventListener("resize", syncMenuCrest);
+    if ("onscrollend" in window) window.addEventListener("scrollend", syncMenuCrest);
+    syncMenuCrest();
+  }
+
+  var PHRASE_RATE_KEY = "joyce-irish-roadmap-audio-rate";
+  var phraseRate = 1;
+  var phraseToken = 0;
+
+  function phraseAudio() {
+    return $("phrase-audio");
+  }
+
+  function readPhraseRate() {
+    try {
+      if (localStorage.getItem(PHRASE_RATE_KEY) === "0.8") return 0.8;
+    } catch (e) { /* keep 1× */ }
+    return 1;
+  }
+
+  function svgIcon(className, nodeName, attrs) {
+    var svg = document.createElementNS(svgNS, "svg");
+    svg.setAttribute("class", className);
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("width", "14");
+    svg.setAttribute("height", "14");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("focusable", "false");
+    var shape = document.createElementNS(svgNS, nodeName);
+    Object.keys(attrs).forEach(function (key) {
+      shape.setAttribute(key, attrs[key]);
+    });
+    svg.appendChild(shape);
+    return svg;
+  }
+
+  function clearPhraseUi() {
+    Array.prototype.forEach.call(document.querySelectorAll(".play-btn[aria-pressed='true']"), function (btn) {
+      btn.setAttribute("aria-pressed", "false");
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".is-playing"), function (row) {
+      row.classList.remove("is-playing");
+    });
+  }
+
+  function enforcePhraseRate() {
+    var audio = phraseAudio();
+    if (!audio) return;
+    audio.preservesPitch = true;
+    if (audio.playbackRate !== phraseRate) audio.playbackRate = phraseRate;
+  }
+
+  function stopPhrase() {
+    phraseToken += 1;
+    var audio = phraseAudio();
+    if (audio) {
+      audio.pause();
+      try { audio.currentTime = 0; } catch (e) { /* not seekable yet */ }
+    }
+    clearPhraseUi();
+  }
+
+  function playPhrase(btn, line) {
+    var src = line.getAttribute("data-audio");
+    var audio = phraseAudio();
+    if (!src || !audio) return;
+    audio.pause();
+    var token = ++phraseToken;
+    clearPhraseUi();
+    btn.setAttribute("aria-pressed", "true");
+    var row = line.closest("tr");
+    if (row) row.classList.add("is-playing");
+    else line.classList.add("is-playing");
+    if (audio.getAttribute("data-src") !== src) {
+      audio.setAttribute("data-src", src);
+      audio.src = new URL(src, document.baseURI).href;
+    }
+    try { audio.currentTime = 0; } catch (e) { /* load resets it */ }
+    enforcePhraseRate();
+    var pending = audio.play();
+    if (pending && pending.then) {
+      pending.then(function () {
+        if (token !== phraseToken) return;
+        enforcePhraseRate();
+      }).catch(function (err) {
+        if (token !== phraseToken) return;
+        if (err && err.name === "AbortError") return;
+        stopPhrase();
       });
-    }, { threshold: 0 });
-    observer.observe(banner);
+    }
+  }
+
+  function applyPhraseRate(next, persist) {
+    phraseRate = next === 0.8 ? 0.8 : 1;
+    enforcePhraseRate();
+    Array.prototype.forEach.call(document.querySelectorAll(".speed-switch [data-rate]"), function (btn) {
+      var on = Number(btn.getAttribute("data-rate")) === phraseRate;
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    if (!persist) return;
+    try { localStorage.setItem(PHRASE_RATE_KEY, String(phraseRate)); } catch (e) { /* private mode */ }
+  }
+
+  function mountPlayButton(line) {
+    if (line.querySelector(".play-btn")) return;
+    var phrase = line.getAttribute("data-phrase") || "";
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "play-btn";
+    btn.setAttribute("aria-label", "Play Connacht audio for " + phrase);
+    btn.setAttribute("aria-pressed", "false");
+    btn.appendChild(svgIcon("icon-play", "path", { fill: "currentColor", d: "M9.2 6.2v11.6l8.2-5.8z" }));
+    btn.appendChild(svgIcon("icon-stop", "rect", { fill: "currentColor", x: "7.2", y: "7.2", width: "9.6", height: "9.6" }));
+    line.insertBefore(btn, line.firstChild);
+    btn.addEventListener("click", function () {
+      if (btn.getAttribute("aria-pressed") === "true") stopPhrase();
+      else playPhrase(btn, line);
+    });
+  }
+
+  function bindPhraseAudio() {
+    var audio = phraseAudio();
+    if (!audio) return;
+    phraseRate = readPhraseRate();
+    audio.preservesPitch = true;
+    audio.playbackRate = phraseRate;
+    audio.addEventListener("loadedmetadata", enforcePhraseRate);
+    audio.addEventListener("play", enforcePhraseRate);
+    audio.addEventListener("ended", stopPhrase);
+    audio.addEventListener("error", function () {
+      if (!audio.getAttribute("data-src")) return;
+      stopPhrase();
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".phrase-line[data-audio]"), mountPlayButton);
+    Array.prototype.forEach.call(document.querySelectorAll(".speed-switch [data-rate]"), function (btn) {
+      btn.addEventListener("click", function () {
+        applyPhraseRate(Number(btn.getAttribute("data-rate")), true);
+      });
+    });
+    applyPhraseRate(phraseRate, false);
   }
 
   function bindToTop() {
@@ -930,6 +1099,7 @@
     stackTables();
     bindToTop();
     bindMenuCrest();
+    bindPhraseAudio();
     bind();
     applyViewBox();
     renderSaveNote();
