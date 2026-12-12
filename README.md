@@ -1,6 +1,12 @@
 # Irish Roadmap
 
-A static study page for Connacht Irish from December 2026 through July 2027, on the Joyce brand with an Irish palette. The page is one document with six sections — Overview, Plan, Phrases & Dialect, Resources, Gaelic Games, and Long-Term Reading — opened from a menu. The address hash is the section (`#plan`, `#dialect`, and the same for the others). A link to a heading, such as `#aim`, opens the section that contains it. The last section is remembered in this browser. Ticks are stored separately. The original 25 milestone identifiers are unchanged. Five Gaelic-games items are appended (`gaa1` to `gaa5`).
+A static study page for Connacht Irish from December 2026 through July 2027. The page is one document with six sections, opened from the menu: Overview, Plan, Phrases & Dialect, Resources, Gaelic Games, and Long-Term Reading. Plan holds the milestones and the grammar sequence. Resources holds the source list, classes, and Gaeltacht immersion.
+
+The address hash is the section (`#plan`, `#dialect`, and the same for the others). A link to a heading, such as `#aim`, opens the section that contains it. The last section is remembered in this browser.
+
+Ticks and study notes are stored together in this browser. Export writes both to a JSON file, and import reads that file back. The original 25 milestone identifiers are unchanged. Five Gaelic-games items are appended (`gaa1` to `gaa5`).
+
+Connacht clips from Abair.ie, voice ga_CO_pmc_piper, play on every core phrase, the full prayer texts, the Mass responses, and the Gaelic-games headwords. Speed is 1× or 0.8× slow, and one clip plays at a time. Core Phrases can hide the English gloss.
 
 ## Local view
 

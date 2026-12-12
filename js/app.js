@@ -129,6 +129,10 @@
     return count;
   }
 
+  function notesLabel(count) {
+    return count + (count === 1 ? " study note" : " study notes");
+  }
+
   function readRecord() {
     var empty = { done: {}, notes: emptyNotes() };
     if (state.saving !== "saved") return empty;
@@ -828,7 +832,7 @@
         persist();
         renderPhases();
         var c = counts();
-        setMessage("Imported. " + c.done + " of " + c.total + " milestones done, " + c.left + " remaining. " + noteTotal() + " study notes.");
+        setMessage("Imported. " + c.done + " of " + c.total + " milestones done, " + c.left + " remaining. " + notesLabel(noteTotal()) + ".");
       } catch (e) {
         setMessage("That file could not be read as roadmap ticks.");
       }
@@ -980,8 +984,10 @@
   }
 
   function unlockScroll() {
+    var y = lockY;
     document.body.classList.remove("menu-open");
     document.body.style.top = "";
+    window.scrollTo({ top: y, left: 0, behavior: "instant" });
   }
 
   function openMenu() {
@@ -1064,11 +1070,11 @@
     if (!drawer || !btn) return;
     drawer.inert = true;
     btn.addEventListener("click", function () {
-      if (menuOpen) closeMenu(true);
+      if (menuOpen) closeMenu(true, true);
       else openMenu();
     });
-    $("menu-close").addEventListener("click", function () { closeMenu(true); });
-    $("menu-overlay").addEventListener("click", function () { closeMenu(true); });
+    $("menu-close").addEventListener("click", function () { closeMenu(true, true); });
+    $("menu-overlay").addEventListener("click", function () { closeMenu(true, true); });
     document.querySelectorAll('[role="tab"]').forEach(function (tab) {
       tab.addEventListener("click", function () {
         var id = tab.getAttribute("data-tab");
@@ -1084,7 +1090,7 @@
       if (!menuOpen) return;
       if (event.key === "Escape") {
         event.preventDefault();
-        closeMenu(true);
+        closeMenu(true, true);
         return;
       }
       if (event.key === "ArrowDown" || event.key === "ArrowRight") {
