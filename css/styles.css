@@ -466,6 +466,21 @@ button[aria-pressed="true"] {
 
 .phase-switch { margin: 0.4rem 0 0.8rem; }
 
+@media (max-width: 720px) {
+  .phase-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4rem;
+  }
+  .phase-switch button {
+    white-space: nowrap;
+    font-size: 0.92rem;
+    padding-left: 0.45rem;
+    padding-right: 0.45rem;
+  }
+  .phase-switch button:last-child { grid-column: 1 / -1; }
+}
+
 #phase-list .stop-panel + .stop-panel { margin-top: 0.8rem; }
 #phase-list .stop-panel { scroll-margin-top: calc(3.25rem + env(safe-area-inset-top)); }
 
@@ -786,8 +801,18 @@ ol.seq li + li { margin-top: 0.4rem; }
   .wrap { width: min(var(--wrap), calc(100% - 1.25rem)); }
   .tick-tools .btn, .tick-tools button { flex: 1 1 calc(50% - 0.5rem); }
   .map-frame, .map-frame svg { max-width: 100%; }
-  .map-frame { display: flex; justify-content: center; }
-  .map-frame svg { max-height: 220px; width: auto; }
+  .map-column figure {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 8.75rem;
+    column-gap: 0.7rem;
+    row-gap: 0.2rem;
+    align-items: center;
+  }
+  .map-frame { grid-column: 1; grid-row: 1; display: block; }
+  .map-frame svg { width: 100%; height: auto; max-height: none; }
+  #map-status { grid-column: 1; margin: 0.15rem 0 0; }
+  .legend-wrap { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+  .legend { flex-direction: column; align-items: flex-start; gap: 0.55rem; }
   p, li, td, a { overflow-wrap: break-word; }
   .table-wrap { overflow: visible; }
   table { min-width: 0; }
@@ -851,6 +876,24 @@ body::before {
   padding: 0 0.85rem 0 0.35rem;
   background: var(--primary);
   color: var(--cream);
+}
+
+.menu-lockup {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: 0;
+  margin-left: -0.55rem;
+  opacity: 0;
+  overflow: hidden;
+  flex: 0 0 auto;
+  transition: width 200ms ease, opacity 160ms ease, margin-left 200ms ease;
+}
+
+.menu-lockup.is-shown {
+  width: 1.85rem;
+  margin-left: 0;
+  opacity: 1;
 }
 
 .menu-crest {
@@ -1091,12 +1134,19 @@ body::before {
   gap: 0.7rem;
 }
 
-.ring { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; }
-.ring p { margin: 0; text-align: center; line-height: 1.1; }
+.ring { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; }
+.ring p { margin: 0; text-align: center; line-height: 1.15; }
+.ring-face {
+  display: grid;
+  place-items: center;
+}
+.ring-face svg,
+.ring-num { grid-area: 1 / 1; }
 .ring-num {
   font-family: var(--serif);
   font-weight: 700;
   font-size: 1.35rem;
+  line-height: 1;
   color: var(--primary);
   font-variant-numeric: lining-nums;
 }
@@ -1236,9 +1286,12 @@ body::before {
   margin: 0;
   padding: 0;
 }
-.week-tile { padding: 0.4rem 0.55rem 0.45rem; }
+.week-tile { padding: 0.45rem 0.6rem 0.5rem; }
 .week-min {
-  display: block;
+  display: flex;
+  align-items: baseline;
+  gap: 0.28rem;
+  margin: 0;
   font-family: var(--serif);
   font-weight: 700;
   font-size: 1.25rem;
@@ -1246,12 +1299,31 @@ body::before {
   color: var(--primary);
   font-variant-numeric: lining-nums;
 }
+.week-unit {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: lowercase;
+  color: var(--muted);
+}
+.week-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0.28rem 0 0;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
 .swatch-dot {
   display: inline-block;
   width: 0.55rem;
   height: 0.55rem;
-  margin-right: 0.35rem;
-  vertical-align: -1px;
+  flex: 0 0 auto;
   background: var(--swatch, var(--primary));
 }
 .w-cormac { background: var(--primary); --swatch: var(--primary); }
@@ -1310,12 +1382,23 @@ h3 {
     line-height: 1.15;
     padding: 0.45rem 0.12rem;
   }
-  .track a:nth-child(2) { flex-grow: 1.28; }
+  .track a:nth-child(2) { flex-grow: 1.8; }
+  .track a:nth-child(3) { flex-grow: 1.12; }
+  .track a:nth-child(4) { flex-grow: 1.35; }
+}
+
+@media (max-width: 420px) {
+  .track a {
+    letter-spacing: 0;
+    padding-left: 0.2rem;
+    padding-right: 0.2rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .drawer-overlay,
   .drawer-panel,
-  .ring-arc { transition: none; }
+  .ring-arc,
+  .menu-lockup { transition: none; }
 }
