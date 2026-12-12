@@ -1103,6 +1103,8 @@ body::before {
 
 .tab-block { border-top: 1px solid rgba(220, 176, 86, 0.35); }
 
+.tab-block:first-child { padding-top: 1.125rem; }
+
 #tablist [role="tab"] {
   display: flex;
   align-items: center;
