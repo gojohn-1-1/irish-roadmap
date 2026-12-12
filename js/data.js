@@ -1,6 +1,6 @@
 /* Connacht Irish roadmap.
    Milestones, phases and caveats. No itinerary and no family history.
-   Irish phrases are drafts to check with Cormac. */
+   Phrases on the page use standard spelling. Unset Irish wording is marked on the page. */
 (function () {
   var SCALE = 400;
   var LON0 = -10.8;
@@ -123,10 +123,10 @@
         items: [
           { id: "p1a", text: "January 31, 2027 check: two-minute recording." },
           { id: "p1b", text: "Sé do bheatha, a Mhuire: learned, read, and said (Phase 1 prayer)." },
-          { id: "p1c", text: "Introduce himself in about eight sentences, spoken and written (Phase 1 aim). Duolingo: Section 1, Unit 6, \"Talk about where you're from\" (approximate; Duolingo's path changes over time)." },
+          { id: "p1c", text: "Give an introduction of about eight sentences, spoken and written (Phase 1 aim). Duolingo: Section 1, Unit 6, \"Talk about where you're from\" (approximate; Duolingo's path changes over time)." },
           { id: "p1d", text: "Answer five simple questions in a slow role-play with Cormac, listening and speaking (Phase 1 aim)." },
           { id: "p1e", text: "February 28, 2027 check: Phase 1 self-assessment and recording." },
-          { id: "gaa2", text: "Read and say these terms with the meanings in Ó Dónaill: iománaíocht, camán, sliotar, an pheil ghaelach, cúl, cúl báire, pointe, imreoir, foireann, réiteoir, cluiche, Maigh Eo. Check the Connacht sound on Abair.ie." },
+          { id: "gaa2", text: "Read and say these terms with the meanings in Ó Dónaill: iománaíocht, camán, sliotar, an pheil ghaelach, cúl, cúl báire, pointe, imreoir, foireann, réiteoir, cluiche, Maigh Eo. Hear each term with the Connacht audio beside it (Abair.ie)." },
         ],
       },
       {
@@ -190,14 +190,14 @@
           points: [
             "Final check on June 27, 2027, covering comprehension, speaking, reading, and writing on familiar topics.",
             "No new grammar. Review known material.",
-            "Rehearse the request An bhfuil cead agam beagán Gaeilge a labhairt leat? (draft).",
+            "Rehearse the request An bhfuil cead agam beagán Gaeilge a labhairt leat?",
             "If the other person answers in English, thank them, add one further line, and stop.",
             "The closing weeks do not add new material.",
             "Gaelic games: listen to one An Spota Dubh episode that discusses Gaelic games.",
           ],
         },
         items: [
-          { id: "p4a", text: "Rehearse the request: An bhfuil cead agam beagán Gaeilge a labhairt leat? (draft)." },
+          { id: "p4a", text: "Rehearse the request: An bhfuil cead agam beagán Gaeilge a labhairt leat?" },
           { id: "p4b", text: "If possible, have a teacher or an Irish speaker hear one recording." },
           { id: "p4c", text: "If the other person answers in English, thank them, add one further line, and stop." },
           { id: "p4d", text: "June 27, 2027 final check: comprehension, speaking, reading, and writing on familiar topics, with Cormac." },
