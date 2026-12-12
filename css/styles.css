@@ -1858,6 +1858,232 @@ button.play-btn[aria-pressed="true"]:hover::before { background: var(--depth); }
 
 button.play-btn[aria-pressed="true"] .icon-play { display: none; }
 
+.prayer-cards {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 0.9rem;
+}
+
+.prayer-card,
+.scan-card {
+  background: var(--cream);
+  border-radius: 2px;
+  box-shadow:
+    0 8px 18px rgba(8, 46, 36, 0.14),
+    inset 0 0 0 1px var(--rule);
+  padding: 0.85rem 0.95rem 0.95rem;
+  min-width: 0;
+}
+
+.prayer-card.is-playing {
+  background: #e7f2ec;
+  box-shadow:
+    inset 3px 0 0 var(--saffron),
+    inset 0 0 0 1px var(--rule);
+}
+
+.prayer-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.25rem 0.65rem;
+}
+
+.prayer-head .phrase-line {
+  flex: 1 1 12rem;
+  min-width: 0;
+  padding: 0;
+}
+
+.prayer-titles { min-width: 0; }
+
+.prayer-name {
+  margin: 0;
+  padding-top: 0.35rem;
+  font-size: 1.35rem;
+  line-height: 1.15;
+}
+
+.prayer-pending .prayer-name { padding-top: 0; }
+
+.prayer-en-name {
+  margin: 0.12rem 0 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.3;
+}
+
+.phase-badge {
+  margin: 0.45rem 0 0 auto;
+  flex: 0 0 auto;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--depth);
+  background: var(--saffron);
+  padding: 0.28rem 0.5rem;
+  line-height: 1.2;
+}
+
+.prayer-verse { margin: 0.7rem 0 0; }
+
+.prayer-verse p {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.12rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.prayer-en {
+  margin-top: 0.7rem;
+  border-top: 1px solid var(--rule);
+}
+
+.prayer-en summary {
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  list-style: none;
+}
+
+.prayer-en summary::-webkit-details-marker { display: none; }
+
+.prayer-en summary::after {
+  content: "";
+  width: 0.4rem;
+  height: 0.4rem;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: rotate(-45deg);
+}
+
+.prayer-en[open] summary::after {
+  transform: rotate(45deg);
+  margin-top: -0.15rem;
+}
+
+.prayer-verse-en { margin-top: 0; padding-bottom: 0.15rem; }
+
+.prayer-verse-en p {
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.prayer-source,
+.prayer-pending > p {
+  margin: 0.7rem 0 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.prayer-source cite { font-style: italic; }
+
+.ref-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0.85rem 0 0.15rem;
+}
+
+.ref-strip p {
+  margin: 0;
+  min-width: 0;
+  background: var(--cream);
+  box-shadow: inset 0 3px 0 var(--saffron), inset 0 0 0 1px var(--rule);
+  padding: 0.55rem 0.6rem 0.65rem;
+}
+
+.ref-strip span {
+  display: block;
+  font-weight: 600;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.ref-strip strong {
+  display: block;
+  margin-top: 0.18rem;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.02rem;
+  line-height: 1.2;
+  color: var(--primary);
+}
+
+.scan-card { margin-top: 0.85rem; }
+
+.scan-card h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+.scan-card p { margin: 0.45rem 0 0; }
+
+.scan-card .tuft,
+.scan-card .seq { margin-bottom: 0; }
+
+.level-callout {
+  background: var(--primary);
+  color: #fff;
+  border-left: 4px solid var(--atlantic);
+  padding: 0.9rem 1rem 1rem;
+  margin: 0.85rem 0 0.15rem;
+}
+
+.level-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem 1.15rem;
+  margin-top: 0.55rem;
+}
+
+.level-mark {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.55rem;
+  line-height: 1;
+  color: var(--saffron);
+}
+
+.level-callout .dash-label {
+  margin: 0;
+  color: var(--atlantic);
+}
+
+.level-callout p {
+  margin: 0.35rem 0 0;
+  color: #fff;
+}
+
+.level-callout .level-mark { color: var(--saffron); }
+
+.level-callout a { color: var(--atlantic); }
+
+@media (max-width: 720px) {
+  .ref-strip { grid-template-columns: 1fr 1fr; }
+  .level-pair { grid-template-columns: 1fr; }
+  .prayer-name { font-size: 1.22rem; }
+  .prayer-verse p { font-size: 1.05rem; }
+}
+
 button.play-btn[aria-pressed="true"] .icon-stop { display: block; }
 
 .phrase-line.is-playing {
