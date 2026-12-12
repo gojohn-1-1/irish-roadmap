@@ -49,11 +49,17 @@
         name: "0 Sounds",
         dates: "12/08/26 – 12/31/26",
         level: "Start of A1",
-        bullets: [
-          "Grammar: spelling and sound only. No tenses.",
-          "Reading and speech: the first line of the Ár nAthair, learned by ear.",
-          "Duolingo is not used for sounds. Its audio is not a Connacht model.",
-        ],
+        aims: {
+          when: "December 8 to December 31, 2026.",
+          points: [
+            "By December 31, read simple Irish words aloud with the correct broad and slender sounds, and say and write 10 set phrases.",
+            "Grammar is spelling and sound only. No tenses.",
+            "Hear and then read the first line of the Ár nAthair.",
+            "Duolingo is not the sound model. Its audio is not a Connacht model. Phrase work can use Section 2, Unit 2, “Use basic phrases,” and Unit 4, “Use common phrases.” Approximate; Duolingo’s path changes over time.",
+            "Check on December 27, 2026: a one-minute baseline recording and the first self-assessment.",
+            "Gaelic games: learn the pitch, the side of 15, and the scoring, in English.",
+          ],
+        },
         items: [
           { id: "p0a", text: "Read simple Irish words aloud with the correct broad and slender sounds by December 31, 2026." },
           { id: "p0b", text: "Say and write 10 set phrases: hello, thanks, please, I don't understand, my name. Duolingo: Section 2, Unit 2, \"Use basic phrases,\" and Unit 4, \"Use common phrases\" (approximate; Duolingo's path changes over time)." },
@@ -67,11 +73,17 @@
         name: "1 Foundations",
         dates: "01/01/27 – 02/28/27",
         level: "A1",
-        bullets: [
-          "Grammar: the copula (is) against tá, séimhiú basics, numbers 1 to 20, days and times.",
-          "Speaking and writing: an introduction of about eight sentences, and answers to simple questions.",
-          "Duolingo: Section 1, Units 1–6, including Unit 6, \"Talk about where you're from\" (approximate; Duolingo's path changes over time). Connacht forms take precedence.",
-        ],
+        aims: {
+          when: "January 1 to February 28, 2027.",
+          points: [
+            "Speak and write an introduction of about eight sentences, and answer five simple questions in a slow role-play.",
+            "Grammar: the copula is against tá, séimhiú basics, numbers 1 to 20, days and times.",
+            "Read and say Sé do bheatha, a Mhuire.",
+            "Duolingo: Section 1, Units 1–6, including Unit 6, “Talk about where you’re from.” Approximate; Duolingo’s path changes over time. Connacht forms take precedence.",
+            "Check on February 28, 2027, plus the monthly two-minute recording from January.",
+            "Gaelic games: read and say the verified term list.",
+          ],
+        },
         items: [
           { id: "p1a", text: "January 31, 2027 check: two-minute recording." },
           { id: "p1b", text: "Sé do bheatha, a Mhuire: learned, read, and said (Phase 1 prayer)." },
@@ -86,12 +98,18 @@
         name: "2 Past and Present",
         dates: "03/01/27 – 04/30/27",
         level: "A1 toward A2",
-        bullets: [
-          "Grammar: present and past tenses, urú basics, prepositional pronouns (agam, agat, liom, leat).",
-          "Duolingo: Section 3, Unit 2, \"Form the past tense,\" and Unit 6, \"Say what people did\"; Section 2, Unit 19, \"Use prepositions\" (approximate; Duolingo's path changes over time).",
-          "Prayer: the Glory Be, read and said.",
-          "Optional: an in-person beginner intensive, if chosen.",
-        ],
+        aims: {
+          when: "March 1 to April 30, 2027.",
+          points: [
+            "Speak and write about the past in about eight simple sentences, and order a drink and a meal in a short role-play, spoken and written.",
+            "Grammar: present and past tenses, urú basics, prepositional pronouns (agam, agat, liom, leat).",
+            "Read and say the Glory Be.",
+            "Duolingo: Section 3, Unit 2, “Form the past tense,” and Unit 6, “Say what people did”; Section 1, Unit 1, “Place order at cafe,” and Unit 3, “Order food and drink”; Section 2, Unit 19, “Use prepositions.” Approximate; Duolingo’s path changes over time.",
+            "Optional: an in-person beginner intensive.",
+            "Check on April 25, 2027.",
+            "Gaelic games: read a score and convert goals and points.",
+          ],
+        },
         items: [
           { id: "po", text: "Optional: decide whether to take an in-person beginner intensive week." },
           { id: "p2a", text: "Speak and write about the past in about eight simple sentences (Phase 2 aim). Duolingo: Section 3, Unit 2, \"Form the past tense,\" and Unit 6, \"Say what people did\" (approximate; Duolingo's path changes over time)." },
@@ -107,11 +125,17 @@
         name: "3 Scenarios",
         dates: "05/01/27 – 06/15/27",
         level: "Low A2",
-        bullets: [
-          "Grammar: future tense, more prepositional pronouns, numbers with nouns and prices, the genitive through place names.",
-          "Duolingo: Section 3, Unit 19, \"Form the future tense,\" and Unit 21, \"Say what you will do\"; Unit 15, \"Understand directions\"; Section 2, Unit 20, \"Using the genitive case,\" and Unit 28, \"Count things\" (approximate; Duolingo's path changes over time).",
-          "Reading: Mass responses checked against an Irish missal.",
-        ],
+        aims: {
+          when: "May 1 to June 15, 2027.",
+          points: [
+            "Three role-plays of two to three minutes (pub, B&B, directions), mostly in Irish, each also written as a short paragraph. Repeat and slower-speech lines are allowed.",
+            "Grammar: future tense, further prepositional pronouns, numbers with nouns and prices, the genitive through place names.",
+            "Read Mass responses against an Irish missal.",
+            "Duolingo: Section 3, Unit 15, “Understand directions,” Unit 19, “Form the future tense,” and Unit 21, “Say what you will do”; Section 2, Unit 20, “Using the genitive case,” and Unit 28, “Count things.” Approximate; Duolingo’s path changes over time.",
+            "Check on June 15, 2027.",
+            "Gaelic games: listen to part of a match broadcast and note the score words that are understood.",
+          ],
+        },
         items: [
           { id: "p3a", text: "Three role-plays of two to three minutes (pub, B&B, directions), mostly in Irish, each also written as a short paragraph (Phase 3 aim). Duolingo: Section 3, Unit 15, \"Understand directions\" (approximate; Duolingo's path changes over time)." },
           { id: "p3b", text: "May 30, 2027 check: two-minute recording." },
@@ -125,12 +149,17 @@
         name: "4 Review",
         dates: "06/16/27 – Jul-27",
         level: "Low A2, reviewed",
-        bullets: [
-          "No new grammar. Review known material in listening, speaking, reading, and writing.",
-          "Rehearse the request An bhfuil cead agam beagán Gaeilge a labhairt leat? (draft).",
-          "If the other person answers in English, thank them, add one further line, and stop.",
-          "The closing weeks include review without new material.",
-        ],
+        aims: {
+          when: "June 16, 2027 through July 2027.",
+          points: [
+            "Final check on June 27, 2027, covering comprehension, speaking, reading, and writing on familiar topics.",
+            "No new grammar. Review known material.",
+            "Rehearse the request An bhfuil cead agam beagán Gaeilge a labhairt leat? (draft).",
+            "If the other person answers in English, thank them, add one further line, and stop.",
+            "The closing weeks do not add new material.",
+            "Gaelic games: listen to one An Spota Dubh episode that discusses Gaelic games.",
+          ],
+        },
         items: [
           { id: "p4a", text: "Rehearse the request: An bhfuil cead agam beagán Gaeilge a labhairt leat? (draft)." },
           { id: "p4b", text: "If possible, have a teacher or an Irish speaker hear one recording." },

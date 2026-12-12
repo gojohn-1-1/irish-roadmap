@@ -44,30 +44,29 @@
         <div class="tab-block" data-block="overview">
           <button type="button" role="tab" id="tab-overview" data-tab="overview" aria-controls="panel-overview" aria-selected="true" tabindex="0">Overview</button>
           <nav class="jumps" data-jumps="overview" aria-label="Overview">
-            <a href="#aim">Learning Aim</a>
-            <a href="#estimate">Level Estimate</a>
-            <a href="#cefr">Level definitions</a>
             <a href="#week">Typical Week</a>
+            <a href="#aim">Learning Aim</a>
+            <a href="#cefr">Level Definitions</a>
+            <a href="#estimate">Level Estimate</a>
             <a href="#open">Open Items</a>
           </nav>
         </div>
         <div class="tab-block" data-block="plan">
           <button type="button" role="tab" id="tab-plan" data-tab="plan" aria-controls="panel-plan" aria-selected="false" tabindex="-1">Plan</button>
           <nav class="jumps" data-jumps="plan" aria-label="Plan" hidden>
-            <a href="#roadmap">Phase Outline</a>
-            <a href="#phase-plans">Phase Aims</a>
             <a href="#milestones">Milestones</a>
+            <a href="#roadmap">Phase Outline</a>
             <a href="#checks">Progress Checks</a>
             <a href="#grammar">Grammar Sequence</a>
           </nav>
         </div>
         <div class="tab-block" data-block="dialect">
-          <button type="button" role="tab" id="tab-dialect" data-tab="dialect" aria-controls="panel-dialect" aria-selected="false" tabindex="-1">Dialect &amp; Phrases</button>
-          <nav class="jumps" data-jumps="dialect" aria-label="Dialect and phrases" hidden>
-            <a href="#journey">Dialect Map</a>
-            <a href="#connacht">Connacht Dialect</a>
+          <button type="button" role="tab" id="tab-dialect" data-tab="dialect" aria-controls="panel-dialect" aria-selected="false" tabindex="-1">Phrases &amp; Dialect</button>
+          <nav class="jumps" data-jumps="dialect" aria-label="Phrases and dialect" hidden>
             <a href="#phrases">Core Phrases</a>
             <a href="#faith">Prayer Texts</a>
+            <a href="#journey">Dialect Map</a>
+            <a href="#connacht">Connacht Dialect</a>
           </nav>
         </div>
         <div class="tab-block" data-block="resources">
@@ -222,6 +221,10 @@
           <p>At 4 hours 40 minutes a week, the likely result by July 2027 is A2.</p>
         </aside>
 
+        <div class="ref-divider">
+          <h2 class="dash-label">Plan Reference</h2>
+        </div>
+
         <details class="fold" id="aim">
           <summary><span class="sec-head"><h2>Learning Aim</h2></span></summary>
           <p>December 8, 2026. Every Irish phrase is a draft to check with Cormac.</p>
@@ -280,7 +283,7 @@
           <summary><span class="sec-head"><h2>Open Items</h2></span></summary>
           <ul class="tuft">
             <li>Mr. Joyce: whether to join a class (Conradh na Gaeilge or Na Gaeil) or a beginner intensive.</li>
-            <li>Not confirmed: spring 2027 class days, times, and prices for Na Gaeil, Conradh na Gaeilge, and Gael Linn.</li>
+            <li>Not confirmed: spring 2027 days and times for Na Gaeil, Conradh na Gaeilge, and Gael Linn. Conradh’s spring term price on the page is €150. Spring prices for Na Gaeil and Gael Linn were not seen.</li>
             <li>The Gaeltacht areas and the Connacht shade on the map are simplified. The official map decides any boundary question.</li>
             <li>Not confirmed: the current state of Duolingo’s audio, and the sub-dialect of the Abair voice.</li>
             <li>Duolingo unit names are from a public list of July 8, 2025. A later public count of sections differs. Treat every unit citation as approximate. Duolingo’s path changes over time.</li>
@@ -292,7 +295,39 @@
       </div>
 
       <div class="tab-panel" role="tabpanel" id="panel-plan" aria-labelledby="tab-plan" hidden>
-<details class="fold" id="roadmap">
+<div class="panel-column" id="milestones">
+            <h2>Milestones</h2>
+            <p class="plan-progress" id="plan-progress"></p>
+            <p class="dash-label">Jump to a phase</p>
+            <div class="phase-switch" role="group" aria-label="Jump to a phase">
+              <button type="button" data-phase="0">0 · Sounds</button>
+              <button type="button" data-phase="1">1 · Foundations</button>
+              <button type="button" data-phase="2">2 · Past &amp; Present</button>
+              <button type="button" data-phase="3">3 · Scenarios</button>
+              <button type="button" data-phase="4">4 · Review</button>
+            </div>
+            <div class="mile-filter-block">
+              <p class="dash-label">Show</p>
+              <div class="mile-filter" role="group" aria-label="Filter milestones">
+                <button type="button" data-filter="all" aria-pressed="true">All (30)</button>
+                <button type="button" data-filter="language" aria-pressed="false">Language (25)</button>
+                <button type="button" data-filter="gaa" aria-pressed="false">Gaelic Games (5)</button>
+              </div>
+            </div>
+            <div id="phase-list"></div>
+            <div class="tick-foot">
+              <div class="tick-tools">
+                <button type="button" id="export-ticks">Export ticks</button>
+                <label class="btn">Import ticks
+                  <input id="import-file" type="file" accept="application/json,.json">
+                </label>
+                <button type="button" id="clear-ticks">Clear all ticks</button>
+              </div>
+              <p id="save-note" class="fine"></p>
+            </div>
+            <p id="tick-message" role="status" hidden></p>
+          </div>
+<details class="fold start-closed" id="roadmap">
         <summary>
           <span class="sec-head">
             <h2>Phase Outline</h2>
@@ -314,86 +349,6 @@
         </div>
         <p class="fine">Phase 4 runs from June 16, 2027 into July 2027. No end day is set. The table writes that as Jul-27.</p>
       </details>
-<details class="fold" id="phase-plans">
-        <summary>
-          <span class="sec-head">
-            <h2>Phase Aims</h2>
-          </span>
-        </summary>
-        <h3>Phase 0. Sounds</h3>
-        <p>December 8 to December 31, 2026.</p>
-        <ul class="tuft">
-          <li>By December 31, read simple Irish words aloud with the correct broad and slender sounds, and say and write 10 set phrases.</li>
-          <li>Grammar is spelling and sound only. No tenses.</li>
-          <li>Hear and then read the first line of the Ár nAthair.</li>
-          <li>Duolingo is not the sound model. Phrase work can use Section 2, Unit 2, “Use basic phrases,” and Unit 4, “Use common phrases.” Approximate; Duolingo’s path changes over time.</li>
-          <li>Check on December 27, 2026: a one-minute baseline recording and the first self-assessment.</li>
-          <li>Gaelic games: learn the pitch, the side of 15, and the scoring, in English.</li>
-        </ul>
-        <h3>Phase 1. Foundations</h3>
-        <p>January 1 to February 28, 2027.</p>
-        <ul class="tuft">
-          <li>Speak and write an introduction of about eight sentences, and answer five simple questions in a slow role-play.</li>
-          <li>Grammar: the copula is against tá, séimhiú basics, numbers 1 to 20, days and times.</li>
-          <li>Read and say Sé do bheatha, a Mhuire.</li>
-          <li>Duolingo: Section 1, Units 1–6, including Unit 6, “Talk about where you’re from.” Approximate; Duolingo’s path changes over time. Connacht forms take precedence.</li>
-          <li>Check on February 28, 2027, plus the monthly two-minute recording from January.</li>
-          <li>Gaelic games: read and say the verified term list.</li>
-        </ul>
-        <h3>Phase 2. Past and Present</h3>
-        <p>March 1 to April 30, 2027.</p>
-        <ul class="tuft">
-          <li>Speak and write about the past in about eight simple sentences, and order a drink and a meal in a short role-play, spoken and written.</li>
-          <li>Grammar: present and past tenses, urú basics, prepositional pronouns (agam, agat, liom, leat).</li>
-          <li>Read and say the Glory Be.</li>
-          <li>Duolingo: Section 3, Unit 2, “Form the past tense,” and Unit 6, “Say what people did”; Section 1, Unit 1, “Place order at cafe,” and Unit 3, “Order food and drink”; Section 2, Unit 19, “Use prepositions.” Approximate; Duolingo’s path changes over time.</li>
-          <li>Optional: an in-person beginner intensive.</li>
-          <li>Check on April 25, 2027.</li>
-          <li>Gaelic games: read a score and convert goals and points.</li>
-        </ul>
-        <h3>Phase 3. Scenarios</h3>
-        <p>May 1 to June 15, 2027.</p>
-        <ul class="tuft">
-          <li>Three role-plays of two to three minutes (pub, B&amp;B, directions), mostly in Irish, each also written as a short paragraph. Repeat and slower-speech lines are allowed.</li>
-          <li>Grammar: future tense, further prepositional pronouns, numbers with nouns and prices, the genitive through place names.</li>
-          <li>Read Mass responses against an Irish missal.</li>
-          <li>Duolingo: Section 3, Unit 15, “Understand directions,” Unit 19, “Form the future tense,” and Unit 21, “Say what you will do”; Section 2, Unit 20, “Using the genitive case,” and Unit 28, “Count things.” Approximate; Duolingo’s path changes over time.</li>
-          <li>Check on June 15, 2027.</li>
-          <li>Gaelic games: listen to part of a match broadcast and note the score words that are understood.</li>
-        </ul>
-        <h3>Phase 4. Review</h3>
-        <p>June 16, 2027 through July 2027.</p>
-        <ul class="tuft">
-          <li>Final check on June 27, 2027, covering comprehension, speaking, reading, and writing on familiar topics.</li>
-          <li>No new grammar. Review known material.</li>
-          <li>Rehearse the request An bhfuil cead agam beagán Gaeilge a labhairt leat? (draft).</li>
-          <li>If the other person answers in English, thank them, add one further line, and stop.</li>
-          <li>The closing weeks do not add new material.</li>
-          <li>Gaelic games: listen to one An Spota Dubh episode that discusses Gaelic games.</li>
-        </ul>
-      </details>
-<div class="panel-column" id="milestones">
-            <h2>Milestones</h2>
-            <p class="plan-progress" id="plan-progress"></p>
-            <p id="save-note" class="fine"></p>
-            <p class="dash-label">Jump to a phase</p>
-            <div class="phase-switch" role="group" aria-label="Jump to a phase">
-              <button type="button" data-phase="0">0 · Sounds</button>
-              <button type="button" data-phase="1">1 · Foundations</button>
-              <button type="button" data-phase="2">2 · Past &amp; Present</button>
-              <button type="button" data-phase="3">3 · Scenarios</button>
-              <button type="button" data-phase="4">4 · Review</button>
-            </div>
-            <div id="phase-list"></div>
-            <div class="tick-tools">
-              <button type="button" id="export-ticks">Export ticks</button>
-              <label class="btn">Import ticks
-                <input id="import-file" type="file" accept="application/json,.json">
-              </label>
-              <button type="button" id="clear-ticks">Clear all ticks</button>
-            </div>
-            <p id="tick-message" role="status" hidden></p>
-          </div>
 <details class="fold" id="checks">
         <summary>
           <span class="sec-head">
@@ -442,6 +397,106 @@
       </div>
 
       <div class="tab-panel" role="tabpanel" id="panel-dialect" aria-labelledby="tab-dialect" hidden>
+<details class="fold" id="phrases">
+        <summary>
+          <span class="sec-head">
+            <h2>Core Phrases</h2>
+          </span>
+        </summary>
+        <div class="audio-bar">
+          <div class="speed-switch" role="group" aria-label="Playback speed">
+            <button type="button" data-rate="1" aria-pressed="true">1×</button>
+            <button type="button" data-rate="0.8" aria-pressed="false">0.8× Slow</button>
+          </div>
+          <p class="audio-caption">Connacht audio via Abair.ie (ga_CO_pmc_piper).</p>
+        </div>
+        <ol class="seq">
+          <li>
+            <p class="phrase-en">Hello and thank you</p>
+            <ul class="phrase-lines">
+              <li class="phrase-line" data-audio="assets/audio/dia-duit.mp3" data-phrase="Dia duit"><span class="phrase-copy"><span class="phrase-ga" lang="ga">Dia duit</span><span class="phrase-gloss">Hello</span></span></li>
+              <li class="phrase-line" data-audio="assets/audio/go-raibh-maith-agat.mp3" data-phrase="Go raibh maith agat"><span class="phrase-copy"><span class="phrase-ga" lang="ga">Go raibh maith agat</span><span class="phrase-gloss">Thank you</span></span></li>
+            </ul>
+          </li>
+          <li>
+            <p class="phrase-en">Asking for help</p>
+            <ul class="phrase-lines">
+              <li class="phrase-line" data-audio="assets/audio/aris-le-do-thoil.mp3" data-phrase="Arís, le do thoil"><span class="phrase-copy"><span class="phrase-ga" lang="ga">Arís, le do thoil</span><span class="phrase-gloss">Again, please</span></span></li>
+              <li class="phrase-line" data-audio="assets/audio/ni-thuigim.mp3" data-phrase="Ní thuigim"><span class="phrase-copy"><span class="phrase-ga" lang="ga">Ní thuigim</span><span class="phrase-gloss">I don’t understand</span></span></li>
+              <li class="phrase-line" data-audio="assets/audio/nios-moille-le-do-thoil.mp3" data-phrase="Níos moille, le do thoil"><span class="phrase-copy"><span class="phrase-ga" lang="ga">Níos moille, le do thoil</span><span class="phrase-gloss">Slower, please</span></span></li>
+            </ul>
+          </li>
+          <li>
+            <p class="phrase-en">Explaining your level</p>
+            <ul class="phrase-lines">
+              <li class="phrase-line" data-audio="assets/audio/ta-me-ag-foghlaim-gaeilge.mp3" data-phrase="Tá mé ag foghlaim Gaeilge"><span class="phrase-copy"><span class="phrase-ga" lang="ga">Tá mé ag foghlaim Gaeilge</span><span class="phrase-gloss">I am learning Irish</span></span></li>
+              <li class="phrase-line" data-audio="assets/audio/nil-ach-beagan-gaeilge-agam.mp3" data-phrase="Níl ach beagán Gaeilge agam"><span class="phrase-copy"><span class="phrase-ga" lang="ga">Níl ach beagán Gaeilge agam</span><span class="phrase-gloss">I only have a little Irish</span></span></li>
+            </ul>
+          </li>
+          <li>
+            <p class="phrase-en">The request (draft, to check)</p>
+            <ul class="phrase-lines">
+              <li class="phrase-line" data-audio="assets/audio/an-bhfuil-cead-agam-beagan-gaeilge-a-labhairt-leat.mp3" data-phrase="An bhfuil cead agam beagán Gaeilge a labhairt leat?"><span class="phrase-copy"><span class="phrase-ga" lang="ga">An bhfuil cead agam beagán Gaeilge a labhairt leat?</span><span class="phrase-gloss">May I speak a little Irish with you?</span></span></li>
+            </ul>
+          </li>
+          <li>Introductions (name and hometown) — Irish wording not set yet.</li>
+          <li>
+            <p class="phrase-en">Food and drink</p>
+            <ul class="phrase-lines">
+              <li class="phrase-line" data-audio="assets/audio/pionta-le-do-thoil.mp3" data-phrase="Pionta, le do thoil"><span class="phrase-copy"><span class="phrase-ga" lang="ga">Pionta, le do thoil</span><span class="phrase-gloss">A pint, please</span></span></li>
+            </ul>
+          </li>
+          <li>
+            <p class="phrase-en">Directions and prices</p>
+            <ul class="phrase-lines">
+              <li class="phrase-line" data-audio="assets/audio/ca-bhfuil.mp3" data-phrase="Cá bhfuil...?"><span class="phrase-copy"><span class="phrase-ga" lang="ga">Cá bhfuil...?</span><span class="phrase-gloss">Where is...?</span></span></li>
+            </ul>
+            <p class="phrase-note">Numbers and times.</p>
+          </li>
+          <li>Mass and prayers.</li>
+          <li>Goodbye and thanks.</li>
+        </ol>
+      </details>
+<details class="fold" id="faith">
+        <summary>
+          <span class="sec-head">
+            <h2>Prayer Texts</h2>
+          </span>
+        </summary>
+        <div class="audio-bar">
+          <div class="speed-switch" role="group" aria-label="Playback speed">
+            <button type="button" data-rate="1" aria-pressed="true">1×</button>
+            <button type="button" data-rate="0.8" aria-pressed="false">0.8× Slow</button>
+          </div>
+          <p class="audio-caption">Connacht audio via Abair.ie (ga_CO_pmc_piper).</p>
+        </div>
+        <p>Prayers run alongside the lessons as prayer, not as drills. Check each text against a printed Irish prayer book. Tap any play button to hear the Connacht pronunciation, or ask Cormac to practice it line by line.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Prayer</th><th>Opening (draft)</th><th>Phase</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td lang="ga">Ár nAthair</td>
+                <td lang="ga"><span class="phrase-line" data-audio="assets/audio/ar-nathair-ata-ar-neamh-go-naofar-dainm.mp3" data-phrase="Ár nAthair atá ar neamh, go naofar d'ainm"><span class="phrase-ga" lang="ga">Ár nAthair atá ar neamh, go naofar d'ainm</span></span></td>
+                <td>0</td>
+              </tr>
+              <tr>
+                <td>Hail Mary</td>
+                <td lang="ga"><span class="phrase-line" data-audio="assets/audio/se-do-bheatha-a-mhuire-ata-lan-de-ghrasta-ta-an-tiarna-leat.mp3" data-phrase="Sé do bheatha, a Mhuire, atá lán de ghrásta, tá an Tiarna leat"><span class="phrase-ga" lang="ga">Sé do bheatha, a Mhuire, atá lán de ghrásta, tá an Tiarna leat</span></span></td>
+                <td>1</td>
+              </tr>
+              <tr>
+                <td>Glory Be</td>
+                <td lang="ga"><span class="phrase-line" data-audio="assets/audio/gloir-don-athair-agus-don-mhac-agus-don-spiorad-naomh.mp3" data-phrase="Glóir don Athair, agus don Mhac, agus don Spiorad Naomh"><span class="phrase-ga" lang="ga">Glóir don Athair, agus don Mhac, agus don Spiorad Naomh</span></span></td>
+                <td>2</td>
+              </tr>
+              <tr><td>Mass responses</td><td>Wording to be checked against an Irish missal</td><td>3</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
 <section id="journey">
         <div class="section-head">
           <h2>Dialect Map</h2>
@@ -502,106 +557,6 @@
           <li>The Mayo Gaeltacht has its own local Irish. How it differs from Connemara is not described here. Nothing is invented. Ask local speakers.</li>
           <li>Cormac will say which dialect a form belongs to, or that it is unsure.</li>
         </ul>
-      </details>
-<details class="fold" id="phrases">
-        <summary>
-          <span class="sec-head">
-            <h2>Core Phrases</h2>
-          </span>
-        </summary>
-        <div class="audio-bar">
-          <div class="speed-switch" role="group" aria-label="Playback speed">
-            <button type="button" data-rate="1" aria-pressed="true">1×</button>
-            <button type="button" data-rate="0.8" aria-pressed="false">0.8× Slow</button>
-          </div>
-          <p class="audio-caption">Connacht audio via Abair.ie (ga_CO_pmc_piper).</p>
-        </div>
-        <ol class="seq">
-          <li>
-            <p class="phrase-en">Hello and thank you</p>
-            <ul class="phrase-lines">
-              <li class="phrase-line" data-audio="assets/audio/dia-duit.mp3" data-phrase="Dia duit"><span class="phrase-copy"><span class="phrase-ga" lang="ga">Dia duit</span><span class="phrase-gloss">Hello</span></span></li>
-              <li class="phrase-line" data-audio="assets/audio/go-raibh-maith-agat.mp3" data-phrase="Go raibh maith agat"><span class="phrase-copy"><span class="phrase-ga" lang="ga">Go raibh maith agat</span><span class="phrase-gloss">Thank you</span></span></li>
-            </ul>
-          </li>
-          <li>
-            <p class="phrase-en">Asking for help</p>
-            <ul class="phrase-lines">
-              <li class="phrase-line" data-audio="assets/audio/aris-le-do-thoil.mp3" data-phrase="Arís, le do thoil"><span class="phrase-copy"><span class="phrase-ga" lang="ga">Arís, le do thoil</span><span class="phrase-gloss">Again, please</span></span></li>
-              <li class="phrase-line" data-audio="assets/audio/ni-thuigim.mp3" data-phrase="Ní thuigim"><span class="phrase-copy"><span class="phrase-ga" lang="ga">Ní thuigim</span><span class="phrase-gloss">I don’t understand</span></span></li>
-              <li class="phrase-line" data-audio="assets/audio/nios-moille-le-do-thoil.mp3" data-phrase="Níos moille, le do thoil"><span class="phrase-copy"><span class="phrase-ga" lang="ga">Níos moille, le do thoil</span><span class="phrase-gloss">Slower, please</span></span></li>
-            </ul>
-          </li>
-          <li>
-            <p class="phrase-en">Where he stands</p>
-            <ul class="phrase-lines">
-              <li class="phrase-line" data-audio="assets/audio/ta-me-ag-foghlaim-gaeilge.mp3" data-phrase="Tá mé ag foghlaim Gaeilge"><span class="phrase-copy"><span class="phrase-ga" lang="ga">Tá mé ag foghlaim Gaeilge</span><span class="phrase-gloss">I am learning Irish</span></span></li>
-              <li class="phrase-line" data-audio="assets/audio/nil-ach-beagan-gaeilge-agam.mp3" data-phrase="Níl ach beagán Gaeilge agam"><span class="phrase-copy"><span class="phrase-ga" lang="ga">Níl ach beagán Gaeilge agam</span><span class="phrase-gloss">I only have a little Irish</span></span></li>
-            </ul>
-          </li>
-          <li>
-            <p class="phrase-en">The request (draft, to check)</p>
-            <ul class="phrase-lines">
-              <li class="phrase-line" data-audio="assets/audio/an-bhfuil-cead-agam-beagan-gaeilge-a-labhairt-leat.mp3" data-phrase="An bhfuil cead agam beagán Gaeilge a labhairt leat?"><span class="phrase-copy"><span class="phrase-ga" lang="ga">An bhfuil cead agam beagán Gaeilge a labhairt leat?</span><span class="phrase-gloss">May I speak a little Irish with you?</span></span></li>
-            </ul>
-          </li>
-          <li>His name and where he is from. The Irish wording is not set on this page.</li>
-          <li>
-            <p class="phrase-en">Food and drink</p>
-            <ul class="phrase-lines">
-              <li class="phrase-line" data-audio="assets/audio/pionta-le-do-thoil.mp3" data-phrase="Pionta, le do thoil"><span class="phrase-copy"><span class="phrase-ga" lang="ga">Pionta, le do thoil</span><span class="phrase-gloss">A pint, please</span></span></li>
-            </ul>
-          </li>
-          <li>
-            <p class="phrase-en">Directions and prices</p>
-            <ul class="phrase-lines">
-              <li class="phrase-line" data-audio="assets/audio/ca-bhfuil.mp3" data-phrase="Cá bhfuil...?"><span class="phrase-copy"><span class="phrase-ga" lang="ga">Cá bhfuil...?</span><span class="phrase-gloss">Where is...?</span></span></li>
-            </ul>
-            <p class="phrase-note">Numbers and times.</p>
-          </li>
-          <li>Mass and prayers.</li>
-          <li>Goodbye and thanks.</li>
-        </ol>
-      </details>
-<details class="fold" id="faith">
-        <summary>
-          <span class="sec-head">
-            <h2>Prayer Texts</h2>
-          </span>
-        </summary>
-        <div class="audio-bar">
-          <div class="speed-switch" role="group" aria-label="Playback speed">
-            <button type="button" data-rate="1" aria-pressed="true">1×</button>
-            <button type="button" data-rate="0.8" aria-pressed="false">0.8× Slow</button>
-          </div>
-          <p class="audio-caption">Connacht audio via Abair.ie (ga_CO_pmc_piper).</p>
-        </div>
-        <p>Prayers run alongside the lessons as prayer, not as drills. Check each text against a printed Irish prayer book. Tap any play button to hear the Connacht pronunciation, or ask Cormac to practice it line by line.</p>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>Prayer</th><th>Opening (draft)</th><th>Phase</th></tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td lang="ga">Ár nAthair</td>
-                <td lang="ga"><span class="phrase-line" data-audio="assets/audio/ar-nathair-ata-ar-neamh-go-naofar-dainm.mp3" data-phrase="Ár nAthair atá ar neamh, go naofar d'ainm"><span class="phrase-ga" lang="ga">Ár nAthair atá ar neamh, go naofar d'ainm</span></span></td>
-                <td>0</td>
-              </tr>
-              <tr>
-                <td>Hail Mary</td>
-                <td lang="ga"><span class="phrase-line" data-audio="assets/audio/se-do-bheatha-a-mhuire-ata-lan-de-ghrasta-ta-an-tiarna-leat.mp3" data-phrase="Sé do bheatha, a Mhuire, atá lán de ghrásta, tá an Tiarna leat"><span class="phrase-ga" lang="ga">Sé do bheatha, a Mhuire, atá lán de ghrásta, tá an Tiarna leat</span></span></td>
-                <td>1</td>
-              </tr>
-              <tr>
-                <td>Glory Be</td>
-                <td lang="ga"><span class="phrase-line" data-audio="assets/audio/gloir-don-athair-agus-don-mhac-agus-don-spiorad-naomh.mp3" data-phrase="Glóir don Athair, agus don Mhac, agus don Spiorad Naomh"><span class="phrase-ga" lang="ga">Glóir don Athair, agus don Mhac, agus don Spiorad Naomh</span></span></td>
-                <td>2</td>
-              </tr>
-              <tr><td>Mass responses</td><td>Wording to be checked against an Irish missal</td><td>3</td></tr>
-            </tbody>
-          </table>
-        </div>
       </details>
       </div>
 
@@ -664,63 +619,73 @@
           </span>
         </summary>
         <p>Class times on Irish sites are Irish time, about six hours ahead of Chicago.</p>
-        <div class="rows">
-          <article class="row">
-            <div class="lead">Chicago</div>
-            <div>
-              <h3>Na Gaeil Chicago, Irish American Heritage Center</h3>
-              <p>In-person and Zoom terms of 14 weeks. Fall 2026 runs to mid-January. Registration pages seen showed that sales had ended. The site says the spring term picks up where fall leaves off, so a beginner may have to wait. Email <a href="mailto:info@nagaeil.org">info@nagaeil.org</a>.</p>
-            </div>
-          </article>
-          <article class="row">
-            <div class="lead">Online</div>
-            <div>
-              <h3>Conradh na Gaeilge</h3>
-              <p>Beginners 1 (A1.1) is for complete beginners. Spring Term 2027 registration was open on the page. Ten weeks of 1.5 hours, €150 per term. Spring days and times were not seen.</p>
-            </div>
-          </article>
-          <article class="row">
-            <div class="lead">Online</div>
-            <div>
-              <h3>Gael Linn</h3>
-              <p>Beginners (A0 to A1), 10 weeks. Only autumn 2026 dates and prices were seen (€100 day, €120 evening).</p>
-            </div>
-          </article>
-          <article class="row">
-            <div class="lead">Free</div>
-            <div>
-              <h3>The Irish Hub, Ciorcal Cainte</h3>
-              <p>A free weekly Zoom conversation circle, all levels. The next session date was listed as coming soon.</p>
-            </div>
-          </article>
-          <article class="row">
-            <div class="lead">Connemara</div>
-            <div>
-              <h3>University of Galway, Carna</h3>
-              <p>Beginner A1, April 26 to April 30, 2027. Tuition €350, taught in Irish. Payment is due March 19, 2027. A host family is optional (€250 shared, €450 single). The week requires time off work. The decision is Mr. Joyce’s.</p>
-            </div>
-          </article>
-          <article class="row">
-            <div class="lead">Connemara</div>
-            <div>
-              <h3>Coláiste Naomh Éanna, Spiddal</h3>
-              <p>Adult beginner weeks July 4 to July 11, 2027, and July 11 to July 18, 2027. €400 per week for classes only, subject to demand.</p>
-            </div>
-          </article>
-          <article class="row">
-            <div class="lead">Course</div>
-            <div>
-              <h3>Scoil Acla</h3>
-              <p>Lists basic conversational and advanced adult Irish classes. No dates were on the page. <a href="mailto:info@scoilacla.ie">info@scoilacla.ie</a>.</p>
-            </div>
-          </article>
-          <article class="row">
-            <div class="lead">Mayo</div>
-            <div>
-              <h3>Tourmakeady and Erris</h3>
-              <p>Community groups are listed by Mayo County Council. No verified adult beginner course in the Mayo Gaeltacht for July 2027 was found.</p>
-            </div>
-          </article>
+        <div class="class-group">
+          <h3>Chicago &amp; Online</h3>
+          <p class="class-group-note">Classes and circles that can be joined from Chicago now, in person or on Zoom.</p>
+          <div class="rows">
+            <article class="row">
+              <div class="lead">Chicago</div>
+              <div>
+                <h3>Na Gaeil Chicago, Irish American Heritage Center</h3>
+                <p>In-person and Zoom terms of 14 weeks. Fall 2026 runs to mid-January. Registration pages seen showed that sales had ended. The site says the spring term picks up where fall leaves off, so a beginner may have to wait. Email <a href="mailto:info@nagaeil.org">info@nagaeil.org</a>.</p>
+              </div>
+            </article>
+            <article class="row">
+              <div class="lead">Online</div>
+              <div>
+                <h3>Conradh na Gaeilge</h3>
+                <p>Beginners 1 (A1.1) is for complete beginners. Spring Term 2027 registration was open on the page. Ten weeks of 1.5 hours, €150 per term. Spring days and times were not seen.</p>
+              </div>
+            </article>
+            <article class="row">
+              <div class="lead">Online</div>
+              <div>
+                <h3>Gael Linn</h3>
+                <p>Beginners (A0 to A1), 10 weeks. Only autumn 2026 dates and prices were seen (€100 day, €120 evening).</p>
+              </div>
+            </article>
+            <article class="row">
+              <div class="lead">Free</div>
+              <div>
+                <h3>The Irish Hub, Ciorcal Cainte</h3>
+                <p>A free weekly Zoom conversation circle, all levels. The next session date was listed as coming soon.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+        <div class="class-group">
+          <h3>In Ireland (Gaeltacht Immersion)</h3>
+          <p class="class-group-note">Courses in the Gaeltacht. Carna is a week in April 2027. Spiddal lists weeks in July 2027.</p>
+          <div class="rows">
+            <article class="row">
+              <div class="lead">Connemara</div>
+              <div>
+                <h3>University of Galway, Carna</h3>
+                <p>Beginner A1, April 26 to April 30, 2027. Tuition €350, taught in Irish. Payment is due March 19, 2027. A host family is optional (€250 shared, €450 single). The week requires time off work. The decision is Mr. Joyce’s.</p>
+              </div>
+            </article>
+            <article class="row">
+              <div class="lead">Connemara</div>
+              <div>
+                <h3>Coláiste Naomh Éanna, Spiddal</h3>
+                <p>Adult beginner weeks July 4 to July 11, 2027, and July 11 to July 18, 2027. €400 per week for classes only, subject to demand.</p>
+              </div>
+            </article>
+            <article class="row">
+              <div class="lead">Course</div>
+              <div>
+                <h3>Scoil Acla</h3>
+                <p>Lists basic conversational and advanced adult Irish classes. No dates were on the page. <a href="mailto:info@scoilacla.ie">info@scoilacla.ie</a>.</p>
+              </div>
+            </article>
+            <article class="row">
+              <div class="lead">Mayo</div>
+              <div>
+                <h3>Tourmakeady and Erris</h3>
+                <p>Community groups are listed by Mayo County Council. No verified adult beginner course in the Mayo Gaeltacht for July 2027 was found.</p>
+              </div>
+            </article>
+          </div>
         </div>
       </details>
 <details class="fold" id="after">
