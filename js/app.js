@@ -964,8 +964,8 @@
     var svg = document.createElementNS(svgNS, "svg");
     svg.setAttribute("class", className);
     svg.setAttribute("viewBox", "0 0 24 24");
-    svg.setAttribute("width", "16");
-    svg.setAttribute("height", "16");
+    svg.setAttribute("width", "14");
+    svg.setAttribute("height", "14");
     svg.setAttribute("aria-hidden", "true");
     svg.setAttribute("focusable", "false");
     var shape = document.createElementNS(svgNS, nodeName);
@@ -1051,8 +1051,8 @@
     btn.className = "play-btn";
     btn.setAttribute("aria-label", "Play Connacht audio for " + phrase);
     btn.setAttribute("aria-pressed", "false");
-    btn.appendChild(svgIcon("icon-play", "path", { fill: "currentColor", d: "M8 5.5v13l11-6.5z" }));
-    btn.appendChild(svgIcon("icon-stop", "rect", { fill: "currentColor", x: "6.5", y: "6.5", width: "11", height: "11" }));
+    btn.appendChild(svgIcon("icon-play", "path", { fill: "currentColor", d: "M9.2 6.2v11.6l8.2-5.8z" }));
+    btn.appendChild(svgIcon("icon-stop", "rect", { fill: "currentColor", x: "7.2", y: "7.2", width: "9.6", height: "9.6" }));
     line.insertBefore(btn, line.firstChild);
     btn.addEventListener("click", function () {
       if (btn.getAttribute("aria-pressed") === "true") stopPhrase();
