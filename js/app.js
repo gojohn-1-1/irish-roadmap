@@ -612,7 +612,7 @@
     checks: "plan",
     grammar: "plan",
     journey: "dialect",
-    dialect: "dialect",
+    connacht: "dialect",
     phrases: "dialect",
     faith: "dialect",
     resources: "resources",
@@ -897,6 +897,22 @@
     });
   }
 
+  function bindMenuCrest() {
+    var banner = document.querySelector(".header-main");
+    var lockup = document.querySelector(".menu-lockup");
+    if (!banner || !lockup) return;
+    if (!("IntersectionObserver" in window)) {
+      lockup.classList.add("is-shown");
+      return;
+    }
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        lockup.classList.toggle("is-shown", !entry.isIntersecting);
+      });
+    }, { threshold: 0 });
+    observer.observe(banner);
+  }
+
   function bindToTop() {
     var btn = document.querySelector(".to-top");
     if (!btn) return;
@@ -913,6 +929,7 @@
     state.done = readStore();
     stackTables();
     bindToTop();
+    bindMenuCrest();
     bind();
     applyViewBox();
     renderSaveNote();
