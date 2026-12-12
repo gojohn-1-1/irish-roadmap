@@ -377,7 +377,8 @@ p { margin: 0.75rem 0; }
 
 .view-switch,
 .phase-switch,
-.tick-tools {
+.tick-tools,
+.speed-switch {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
@@ -1401,4 +1402,119 @@ h3 {
   .drawer-panel,
   .ring-arc,
   .menu-lockup { transition: none; }
+}
+
+#phrase-audio {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.audio-bar { margin: 0.85rem 0 0.35rem; }
+
+.audio-caption {
+  margin: 0.4rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.phrase-en,
+.phrase-note { margin: 0; }
+
+.phrase-en { font-weight: 600; }
+
+.phrase-note {
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.phrase-lines {
+  list-style: none;
+  margin: 0.3rem 0 0;
+  padding: 0;
+}
+
+.phrase-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  min-width: 0;
+  max-width: 100%;
+  margin-top: 0.2rem;
+  padding: 0.12rem 0.35rem 0.12rem 0;
+}
+
+.phrase-ga {
+  min-width: 0;
+  flex: 1 1 auto;
+  padding-top: 0.55rem;
+  overflow-wrap: break-word;
+}
+
+button.play-btn {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 44px;
+  line-height: 0;
+  color: var(--primary);
+  background: var(--cream);
+  border: 1.5px solid var(--primary);
+}
+
+button.play-btn:hover { background: #fff; }
+
+button.play-btn .icon-stop { display: none; }
+
+button.play-btn[aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--saffron);
+  border-color: var(--saffron);
+}
+
+button.play-btn[aria-pressed="true"]:hover {
+  background: var(--depth);
+  color: var(--saffron);
+}
+
+button.play-btn[aria-pressed="true"] .icon-play { display: none; }
+
+button.play-btn[aria-pressed="true"] .icon-stop { display: block; }
+
+.phrase-line.is-playing {
+  background: #e7f2ec;
+  box-shadow: inset 3px 0 0 var(--saffron);
+}
+
+tbody tr.is-playing,
+tbody tr.is-playing:nth-child(even) {
+  background: #e7f2ec;
+  box-shadow: inset 3px 0 0 var(--saffron);
+}
+
+@media (max-width: 720px) {
+  table tbody tr.is-playing,
+  table tbody tr.is-playing:nth-child(even) {
+    background: #e7f2ec;
+    box-shadow: inset 3px 0 0 var(--saffron), inset 0 0 0 1px var(--rule);
+  }
+
+  table td:has(.phrase-line) {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.15rem;
+  }
+
+  td .phrase-line { width: 100%; }
 }
