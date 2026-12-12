@@ -44,10 +44,10 @@
         <div class="tab-block" data-block="overview">
           <button type="button" role="tab" id="tab-overview" data-tab="overview" aria-controls="panel-overview" aria-selected="true" tabindex="0">Overview</button>
           <nav class="jumps" data-jumps="overview" aria-label="Overview">
-            <a href="#aim">Learning Aim</a>
-            <a href="#estimate">Level Estimate</a>
-            <a href="#cefr">Level definitions</a>
             <a href="#week">Typical Week</a>
+            <a href="#aim">Learning Aim</a>
+            <a href="#cefr">Level Definitions</a>
+            <a href="#estimate">Level Estimate</a>
             <a href="#open">Open Items</a>
           </nav>
         </div>
@@ -298,7 +298,6 @@
 <div class="panel-column" id="milestones">
             <h2>Milestones</h2>
             <p class="plan-progress" id="plan-progress"></p>
-            <p id="save-note" class="fine"></p>
             <p class="dash-label">Jump to a phase</p>
             <div class="phase-switch" role="group" aria-label="Jump to a phase">
               <button type="button" data-phase="0">0 · Sounds</button>
@@ -307,18 +306,24 @@
               <button type="button" data-phase="3">3 · Scenarios</button>
               <button type="button" data-phase="4">4 · Review</button>
             </div>
-            <div class="mile-filter" role="group" aria-label="Filter milestones">
-              <button type="button" data-filter="all" aria-pressed="true">All (30)</button>
-              <button type="button" data-filter="language" aria-pressed="false">Language (25)</button>
-              <button type="button" data-filter="gaa" aria-pressed="false">Gaelic Games (5)</button>
+            <div class="mile-filter-block">
+              <p class="dash-label">Show</p>
+              <div class="mile-filter" role="group" aria-label="Filter milestones">
+                <button type="button" data-filter="all" aria-pressed="true">All (30)</button>
+                <button type="button" data-filter="language" aria-pressed="false">Language (25)</button>
+                <button type="button" data-filter="gaa" aria-pressed="false">Gaelic Games (5)</button>
+              </div>
             </div>
             <div id="phase-list"></div>
-            <div class="tick-tools">
-              <button type="button" id="export-ticks">Export ticks</button>
-              <label class="btn">Import ticks
-                <input id="import-file" type="file" accept="application/json,.json">
-              </label>
-              <button type="button" id="clear-ticks">Clear all ticks</button>
+            <div class="tick-foot">
+              <div class="tick-tools">
+                <button type="button" id="export-ticks">Export ticks</button>
+                <label class="btn">Import ticks
+                  <input id="import-file" type="file" accept="application/json,.json">
+                </label>
+                <button type="button" id="clear-ticks">Clear all ticks</button>
+              </div>
+              <p id="save-note" class="fine"></p>
             </div>
             <p id="tick-message" role="status" hidden></p>
           </div>

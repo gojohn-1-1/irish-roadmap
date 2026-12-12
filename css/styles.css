@@ -469,14 +469,45 @@ button[aria-pressed="true"] {
 .mile-filter {
   display: grid;
   gap: 0.4rem;
-  margin: 0.45rem 0 0.85rem;
+}
+
+.phase-switch {
+  grid-template-columns: 1fr 1fr;
+  margin: 0.45rem 0 0;
+}
+.phase-switch button:last-child { grid-column: 1 / -1; }
+
+.mile-filter-block { margin-top: 14px; }
+
+.mile-filter {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0.4rem 0 0.85rem;
   max-width: 36rem;
 }
 
-.phase-switch { grid-template-columns: 1fr 1fr; }
-.phase-switch button:last-child { grid-column: 1 / -1; }
+.tick-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.65rem 1.25rem;
+  margin-top: 1.15rem;
+}
 
-.mile-filter { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tick-foot .tick-tools { margin: 0; }
+
+.tick-foot #save-note {
+  flex: 1 1 18rem;
+  margin: 0;
+  max-width: 40rem;
+}
+
+@media (min-width: 640px) {
+  .phase-switch {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    max-width: none;
+  }
+  .phase-switch button:last-child { grid-column: auto; }
+}
 
 .phase-switch button,
 .mile-filter button {
