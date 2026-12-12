@@ -416,9 +416,9 @@
   function renderSaveNote() {
     var el = $("save-note");
     if (state.saving === "saved") {
-      el.textContent = "Ticks and study notes are saved in this browser, on this device only. The record on the page itself changes only when Cormac edits the page. Export keeps a file that can be imported in another browser.";
+      el.textContent = "Ticks and study notes are saved in this browser, on this device only. They do not change the published page. Export keeps a file that can be imported in another browser.";
     } else if (state.saving === "session") {
-      el.textContent = "This browser does not allow saving, so ticks and study notes last only until the page reloads. Tell Cormac what is done if it should be recorded on the page. Export can still download a file of the ticks and notes on this screen.";
+      el.textContent = "This browser does not allow saving, so ticks and study notes last only until the page reloads. To keep a tick with the plan, tell Cormac. Export can still download a file of the ticks and notes on this screen.";
     } else {
       el.textContent = "";
     }
@@ -876,6 +876,7 @@
     connacht: "dialect",
     phrases: "dialect",
     faith: "dialect",
+    sound: "dialect",
     resources: "resources",
     people: "resources",
     after: "resources",

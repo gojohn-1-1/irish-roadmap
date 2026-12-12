@@ -2119,3 +2119,181 @@ tbody tr.is-playing:nth-child(even) {
   #faith td .phrase-line,
   #gaa td .phrase-line { width: 100%; }
 }
+
+.sound-grid {
+  display: grid;
+  gap: 0.35rem 1.5rem;
+  margin-top: 0.35rem;
+}
+
+.sound-grid h3 { margin-top: 0.85rem; }
+
+.pair-table { min-width: 0; }
+
+@media (min-width: 800px) {
+  .sound-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+}
+
+@media (max-width: 720px) {
+  table.pair-table { display: table; width: 100%; min-width: 0; }
+  table.pair-table thead {
+    display: table-header-group;
+    position: static;
+    width: auto;
+    height: auto;
+    padding: 0;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+  }
+  table.pair-table tbody { display: table-row-group; }
+  table.pair-table tr {
+    display: table-row;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  table.pair-table tbody tr:nth-child(even) { background: #f3ecdf; }
+  table.pair-table th,
+  table.pair-table td {
+    display: table-cell;
+    padding: 0.45rem 0.7rem;
+  }
+  table.pair-table td::before { content: none; }
+}
+
+@media print {
+  @page { margin: 14mm; }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #241c1e;
+    font-size: 11pt;
+    line-height: 1.45;
+  }
+
+  body::before,
+  .skip,
+  .menu-bar,
+  .toc,
+  .drawer,
+  .to-top,
+  button.play-btn,
+  .speed-switch,
+  .mile-filter-block,
+  .mile-filter,
+  #milestones > .dash-label,
+  #milestones > .phase-switch,
+  .tick-tools,
+  .view-switch,
+  .toggle,
+  .note-form,
+  .note-delete {
+    display: none !important;
+  }
+
+  .wrap.page {
+    background: #fff;
+    min-height: 0;
+  }
+
+  .header-main,
+  .banner-rule {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    box-shadow: none;
+  }
+
+  .header-main h1 { color: #fffdf8; }
+
+  h2,
+  h3 {
+    color: #0e4d3b;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  h2 { font-size: 16pt; }
+  h3 { font-size: 13pt; }
+
+  a { color: #0e4d3b; }
+
+  th {
+    background: #fff !important;
+    color: #0e4d3b !important;
+    border-bottom: 2px solid #0e4d3b;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .dash-card,
+  .week-tile,
+  .prayer-card,
+  .scan-card,
+  .row,
+  .kpi,
+  .panel,
+  .takeaway,
+  .level-callout,
+  .ref-strip {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .dash-card,
+  .week-tile,
+  .prayer-card,
+  .scan-card,
+  .kpi,
+  .panel {
+    background: #fff !important;
+    box-shadow: none !important;
+    border: 1px solid #cfc3b0;
+  }
+
+  .takeaway,
+  .level-callout {
+    background: #fff !important;
+    color: #241c1e !important;
+    border-left: 4px solid #0e4d3b;
+    box-shadow: none;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .takeaway p,
+  .level-callout p,
+  .takeaway-label,
+  .level-callout .dash-label,
+  .level-mark {
+    color: #0e4d3b !important;
+  }
+
+  .takeaway p:last-child,
+  .level-callout .level-pair p {
+    color: #241c1e !important;
+  }
+
+  .level-callout .level-mark { color: #0e4d3b !important; }
+
+  .level-callout a { color: #0e4d3b !important; }
+
+  .week-bar span,
+  .swatch,
+  .swatch-dot {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  table { min-width: 0 !important; }
+  .table-wrap { overflow: visible; }
+  img, svg, .map-frame { max-width: 100%; }
+
+  details::details-content {
+    content-visibility: visible !important;
+    display: block !important;
+  }
+}
