@@ -612,7 +612,7 @@
     checks: "plan",
     grammar: "plan",
     journey: "dialect",
-    dialect: "dialect",
+    connacht: "dialect",
     phrases: "dialect",
     faith: "dialect",
     resources: "resources",
