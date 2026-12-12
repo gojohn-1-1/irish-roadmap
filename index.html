@@ -36,7 +36,7 @@
 
     <div class="drawer" id="site-menu" aria-hidden="true">
     <div class="drawer-overlay" id="menu-overlay"></div>
-    <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="menu-title">
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="menu-title" tabindex="-1">
       <div class="drawer-top">
         <img src="assets/marks/crest-on-green.svg" width="1993" height="3193" alt="">
         <p id="menu-title" class="drawer-title">Sections</p>
@@ -457,13 +457,16 @@
           </span>
         </summary>
         <div class="audio-bar">
-          <div class="speed-switch" role="group" aria-label="Playback speed">
-            <button type="button" data-rate="1" aria-pressed="true">1×</button>
-            <button type="button" data-rate="0.8" aria-pressed="false">0.8× Slow</button>
+          <div class="audio-controls">
+            <div class="speed-switch" role="group" aria-label="Playback speed">
+              <button type="button" data-rate="1" aria-pressed="true">1×</button>
+              <button type="button" data-rate="0.8" aria-pressed="false">0.8× Slow</button>
+            </div>
+            <button type="button" class="english-toggle" id="hide-english" aria-pressed="false" aria-controls="phrase-list">Hide English</button>
           </div>
-          <p class="audio-caption">Connacht audio via Abair.ie (ga_CO_pmc_piper).</p>
+          <p class="audio-caption audio-credit">Connacht audio via Abair.ie (ga_CO_pmc_piper).</p>
         </div>
-        <ol class="seq">
+        <ol class="seq" id="phrase-list">
           <li>
             <p class="phrase-en">Hello and thank you</p>
             <ul class="phrase-lines">
@@ -492,7 +495,16 @@
               <li class="phrase-line" data-audio="assets/audio/an-bhfuil-cead-agam-beagan-gaeilge-a-labhairt-leat.mp3" data-phrase="An bhfuil cead agam beagán Gaeilge a labhairt leat?"><span class="phrase-copy"><span class="phrase-ga" lang="ga">An bhfuil cead agam beagán Gaeilge a labhairt leat?</span><span class="phrase-gloss">May I speak a little Irish with you?</span></span></li>
             </ul>
           </li>
-          <li>Introductions (name and hometown) — Irish wording not set yet.</li>
+          <li id="introductions">
+            <p class="phrase-en">Introductions</p>
+            <ul class="phrase-lines">
+              <li class="phrase-line" data-audio="assets/audio/cen-t-ainm-ata-ort.mp3" data-phrase="Cén t-ainm atá ort?"><span class="phrase-copy"><span class="phrase-ga" lang="ga">Cén t-ainm atá ort?</span><span class="phrase-gloss">What is your name?</span></span></li>
+              <li class="phrase-line is-frame"><span class="phrase-copy"><span class="phrase-ga" lang="ga">Is mise …</span><span class="phrase-gloss">My name is …</span></span></li>
+              <li class="phrase-line" data-audio="assets/audio/cad-as-duit.mp3" data-phrase="Cad as duit?"><span class="phrase-copy"><span class="phrase-ga" lang="ga">Cad as duit?</span><span class="phrase-gloss">Where are you from?</span></span></li>
+              <li class="phrase-line is-frame"><span class="phrase-copy"><span class="phrase-ga" lang="ga">Is as … mé</span><span class="phrase-gloss">I am from …</span></span></li>
+            </ul>
+            <p class="phrase-note">The name and the place stay blank. Those two lines are not recorded.</p>
+          </li>
           <li>
             <p class="phrase-en">Food and drink</p>
             <ul class="phrase-lines">
@@ -521,7 +533,7 @@
             <button type="button" data-rate="1" aria-pressed="true">1×</button>
             <button type="button" data-rate="0.8" aria-pressed="false">0.8× Slow</button>
           </div>
-          <p class="audio-caption">Connacht audio via Abair.ie (ga_CO_pmc_piper).</p>
+          <p class="audio-caption audio-credit">Connacht audio via Abair.ie (ga_CO_pmc_piper).</p>
         </div>
         <p>Prayers run alongside the lessons as prayer, not as drills. Check each text against a printed Irish prayer book. Tap any play button to hear the Connacht pronunciation, or ask Cormac to practice it line by line.</p>
         <div class="table-wrap">
@@ -545,10 +557,41 @@
                 <td lang="ga"><span class="phrase-line" data-audio="assets/audio/gloir-don-athair-agus-don-mhac-agus-don-spiorad-naomh.mp3" data-phrase="Glóir don Athair, agus don Mhac, agus don Spiorad Naomh"><span class="phrase-ga" lang="ga">Glóir don Athair, agus don Mhac, agus don Spiorad Naomh</span></span></td>
                 <td>2</td>
               </tr>
-              <tr><td>Mass responses</td><td>Wording to be checked against an Irish missal</td><td>3</td></tr>
             </tbody>
           </table>
         </div>
+        <article class="prayer-card" id="mass-responses" aria-labelledby="mass-title">
+          <p class="dash-label">Phase 3</p>
+          <h3 id="mass-title">Mass responses</h3>
+          <ol class="mass-pairs">
+            <li class="mass-pair">
+              <p class="mass-prompt" lang="ga">Go raibh an Tiarna libh.</p>
+              <div class="phrase-line" data-audio="assets/audio/agus-le-do-spiorad.mp3" data-phrase="Agus le do spiorad."><span class="phrase-copy"><span class="phrase-ga" lang="ga">Agus le do spiorad.</span></span></div>
+            </li>
+            <li class="mass-pair">
+              <p class="mass-prompt" lang="ga">Briathar an Tiarna.</p>
+              <div class="phrase-line" data-audio="assets/audio/buiochas-le-dia.mp3" data-phrase="Buíochas le Dia."><span class="phrase-copy"><span class="phrase-ga" lang="ga">Buíochas le Dia.</span></span></div>
+            </li>
+            <li class="mass-pair">
+              <p class="mass-prompt" lang="ga">Sliocht as an Soiscéal Naofa…</p>
+              <div class="phrase-line" data-audio="assets/audio/gloir-duit-a-thiarna.mp3" data-phrase="Glóir duit, a Thiarna."><span class="phrase-copy"><span class="phrase-ga" lang="ga">Glóir duit, a Thiarna.</span></span></div>
+            </li>
+            <li class="mass-pair">
+              <p class="mass-prompt" lang="ga">Soiscéal an Tiarna.</p>
+              <div class="phrase-line" data-audio="assets/audio/moladh-duit-a-chriost.mp3" data-phrase="Moladh duit, a Chríost."><span class="phrase-copy"><span class="phrase-ga" lang="ga">Moladh duit, a Chríost.</span></span></div>
+            </li>
+          </ol>
+          <details class="gloss-fold start-closed">
+            <summary>English</summary>
+            <ol class="mass-gloss">
+              <li><span class="mass-en-cue">The Lord be with you.</span><span class="mass-en-line">And with your spirit.</span></li>
+              <li><span class="mass-en-cue">The word of the Lord.</span><span class="mass-en-line">Thanks be to God.</span></li>
+              <li><span class="mass-en-cue">A reading from the holy Gospel…</span><span class="mass-en-line">Glory to you, O Lord.</span></li>
+              <li><span class="mass-en-cue">The Gospel of the Lord.</span><span class="mass-en-line">Praise to you, Lord Jesus Christ.</span></li>
+            </ol>
+          </details>
+          <p class="prayer-cite">An Leabhar Aifrinn Rómhánach (Veritas, 2017); Irish Catholic Bishops’ Conference.</p>
+        </article>
       </details>
 <section id="journey">
         <div class="section-head">
@@ -842,7 +885,7 @@
             <button type="button" data-rate="1" aria-pressed="true">1×</button>
             <button type="button" data-rate="0.8" aria-pressed="false">0.8× Slow</button>
           </div>
-          <p class="audio-caption">Connacht audio via Abair.ie (ga_CO_pmc_piper).</p>
+          <p class="audio-caption audio-credit">Connacht audio via Abair.ie (ga_CO_pmc_piper).</p>
         </div>
         <p>Spellings and senses are from Foclóir Gaeilge–Béarla (Ó Dónaill) on teanglann.ie, except Maigh Eo, which is the Irish name of the county. This page does not print a phonetic spelling.</p>
         <div class="table-wrap">
