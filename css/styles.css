@@ -2491,7 +2491,7 @@ tbody tr.is-playing:nth-child(even) {
 }
 
 .knot-divider .div-knot { height: 1.7rem; }
-.knot-divider .div-harp { height: 1.85rem; }
+.knot-divider .div-claddagh { height: 1.85rem; }
 .knot-divider .flip { transform: scaleX(-1); }
 
 .ring-medallion {
@@ -2515,7 +2515,7 @@ tbody tr.is-playing:nth-child(even) {
   top: 50%;
   transform: translate(-50%, -50%);
   z-index: 1;
-  width: 30%;
+  width: 52%;
 }
 
 .ring-medallion .ring-face svg {
