@@ -24,6 +24,8 @@ Published at [https://gojohn-1-1.github.io/irish-roadmap/](https://gojohn-1-1.gi
 
 Headlines and figures use Playfair Display Lining. Body, labels, and the footer use Montserrat. Uncial Antiqua Lining is used only for the words “The takeaway.” Joyce Symbols supplies the list tuft, the open tuft, and the KPI cross. The header brand row uses the white primary logo, the crest locked to “Joyce.” The menu bar uses the white crest with a saffron bar beside the section name. Section titles are plain Playfair labels. The monogram is not used. Licenses are in `assets/fonts/`.
 
+The header harp and the footer harp are the heraldic harp from [Coat of arms of Ireland](https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Ireland.svg) (Wikimedia Commons, public domain, drawing by Setanta Saki). The shield is removed. The original path data is kept and filled with `#d6ad52`. The header uses six of those string paths, thickened so they still read at 24px. The footer uses the full set.
+
 The Irish palette keeps the Joyce roles: deep green for maroon, darker green for oxblood, saffron for wheat, and a light Atlantic blue for the restricted highlight. Parchment, cream, rule, and ink stay close to the Joyce values. Muted is darkened slightly so small text meets WCAG AA. Atlantic is lightened to `#74C0D4` so the takeaway label meets AA on the green panel. The highlight stays on the takeaway spine and label and on the today marker in the phase strip.
 
 ## CEFR

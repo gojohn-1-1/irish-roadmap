@@ -178,16 +178,16 @@ button[aria-pressed="true"]:focus-visible,
   border: 0;
   margin: 0;
   box-shadow:
-    inset 0 1px 0 rgba(214, 173, 82, 0.95),
-    inset 0 -1px 0 rgba(214, 173, 82, 0.42);
+    inset 0 1px 0 #d6ad52,
+    inset 0 -1px 0 #d6ad52;
 }
 
 .frieze {
   display: block;
-  height: 11px;
+  height: 12px;
   background-color: var(--gold);
-  -webkit-mask: url("../assets/ornaments/plait.svg") center / auto 11px repeat-x;
-  mask: url("../assets/ornaments/plait.svg") center / auto 11px repeat-x;
+  -webkit-mask: url("../assets/ornaments/plait.svg") left center / auto 12px repeat-x;
+  mask: url("../assets/ornaments/plait.svg") left center / auto 12px repeat-x;
 }
 
 .brand {
@@ -233,12 +233,12 @@ h1 {
   color: var(--cream);
 }
 
-.brand-harp {
-  height: 25px;
+.brand img.brand-harp,
+.footer-harp {
   width: auto;
-  display: block;
+  max-width: none;
+  height: 24px;
   flex: 0 0 auto;
-  color: var(--gold);
 }
 
 .lead {
@@ -790,7 +790,7 @@ button[aria-pressed="true"] {
 .duo-bookmark {
   position: relative;
   margin: 0.1rem 0 0.75rem;
-  padding: 1.05rem 0.85rem 0.7rem;
+  padding: 1.45rem 0.85rem 0.7rem;
   background: var(--cream);
   box-shadow:
     inset 3px 0 0 var(--saffron),
@@ -979,7 +979,7 @@ button[aria-pressed="true"] {
 .stop-panel {
   position: relative;
   background: var(--cream);
-  padding: 1.2rem 1rem 0.4rem;
+  padding: 1.5rem 1rem 0.4rem;
   box-shadow: inset 0 0 0 1px var(--rule);
 }
 
@@ -1215,6 +1215,7 @@ ol.seq li + li { margin-top: 0.4rem; }
   margin-top: 0.4rem;
   padding: 0.7rem 0 calc(4.5rem + env(safe-area-inset-bottom));
   border-top: 1px solid var(--rule);
+  text-align: center;
 }
 
 .site-footer p {
@@ -1265,8 +1266,8 @@ ol.seq li + li { margin-top: 0.4rem; }
   }
   .brand { gap: 0.55rem; }
   .brand img { width: 7.75rem; }
-  h1 { font-size: 1.15rem; gap: 0.28rem; }
-  .brand-harp { height: 22px; }
+  h1 { font-size: 1.12rem; gap: 0.28rem; }
+  .brand-harp { height: 24px; }
   .lead { margin-top: 0.7rem; font-size: 1rem; }
   .toc {
     position: sticky;
@@ -2416,62 +2417,73 @@ tbody tr.is-playing:nth-child(even) {
   table.pair-table td::before { content: none; }
 }
 
-.knot-band {
+.knot-rule {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
   height: 12px;
-  margin: 1.25rem 0 0.4rem;
+  margin: 1.2rem 0 0.45rem;
+  pointer-events: none;
+}
+
+.knot-rule::before,
+.knot-rule::after {
+  content: "";
+  flex: 1 1 0;
+  height: 1px;
+  background: #c4b496;
+}
+
+.knot-band {
+  flex: 0 0 auto;
+  width: min(12.5rem, 54%);
+  height: 12px;
   background-color: var(--knot);
   -webkit-mask: url("../assets/ornaments/plait.svg") center / auto 12px repeat-x;
   mask: url("../assets/ornaments/plait.svg") center / auto 12px repeat-x;
-  pointer-events: none;
 }
 
-.dash > .knot-band { margin: 0.15rem 0; }
+.dash > .knot-rule { margin: 0.2rem 0; }
 
-.knot-band + .fold,
-.knot-band + section,
-.knot-band + details { margin-top: 0.4rem; }
-
-.knot-frame {
-  --knot-size: 14px;
-  position: absolute;
-  inset: 4px;
-  display: grid;
-  grid-template-columns: var(--knot-size) minmax(0, 1fr) var(--knot-size);
-  grid-template-rows: var(--knot-size) minmax(0, 1fr) var(--knot-size);
-  pointer-events: none;
-  color: var(--knot);
-  opacity: 0.92;
-  z-index: 1;
-}
-
-.knot-frame > span { background-color: currentColor; }
-
-.kf-tl { grid-area: 1 / 1; -webkit-mask: url("../assets/ornaments/corner-tl.svg") center / 100% 100% no-repeat; mask: url("../assets/ornaments/corner-tl.svg") center / 100% 100% no-repeat; }
-.kf-top { grid-area: 1 / 2; -webkit-mask: url("../assets/ornaments/plait.svg") left center / auto 100% repeat-x; mask: url("../assets/ornaments/plait.svg") left center / auto 100% repeat-x; }
-.kf-tr { grid-area: 1 / 3; -webkit-mask: url("../assets/ornaments/corner-tr.svg") center / 100% 100% no-repeat; mask: url("../assets/ornaments/corner-tr.svg") center / 100% 100% no-repeat; }
-.kf-left { grid-area: 2 / 1; -webkit-mask: url("../assets/ornaments/plait-v.svg") center top / 100% auto repeat-y; mask: url("../assets/ornaments/plait-v.svg") center top / 100% auto repeat-y; }
-.kf-right { grid-area: 2 / 3; -webkit-mask: url("../assets/ornaments/plait-v.svg") center top / 100% auto repeat-y; mask: url("../assets/ornaments/plait-v.svg") center top / 100% auto repeat-y; }
-.kf-bl { grid-area: 3 / 1; -webkit-mask: url("../assets/ornaments/corner-bl.svg") center / 100% 100% no-repeat; mask: url("../assets/ornaments/corner-bl.svg") center / 100% 100% no-repeat; }
-.kf-bot { grid-area: 3 / 2; -webkit-mask: url("../assets/ornaments/plait.svg") left center / auto 100% repeat-x; mask: url("../assets/ornaments/plait.svg") left center / auto 100% repeat-x; }
-.kf-br { grid-area: 3 / 3; -webkit-mask: url("../assets/ornaments/corner-br.svg") center / 100% 100% no-repeat; mask: url("../assets/ornaments/corner-br.svg") center / 100% 100% no-repeat; }
+.knot-rule + .fold,
+.knot-rule + section,
+.knot-rule + details { margin-top: 0.35rem; }
 
 .insular { position: relative; }
 
-.insular.now-card,
-.insular.prayer-card {
-  padding: 1.7rem calc(1.4rem + 10px) 1.45rem;
+.now-card.insular,
+.prayer-card.insular {
+  border: 1px solid #d3c4ae;
+  box-shadow:
+    inset 0 0 0 1px rgba(214, 173, 82, 0.72),
+    0 8px 18px rgba(8, 46, 36, 0.12);
+  padding: 1.75rem 1.05rem 1.05rem;
 }
 
-.insular.takeaway,
-.insular.level-callout {
-  padding: 1.7rem 1.35rem 1.45rem 2rem;
+.now-card.insular::before,
+.prayer-card.insular::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: 7px;
+  height: 11px;
+  background-color: var(--knot);
+  -webkit-mask: url("../assets/ornaments/plait.svg") center / auto 11px repeat-x;
+  mask: url("../assets/ornaments/plait.svg") center / auto 11px repeat-x;
+  pointer-events: none;
 }
 
-.takeaway .knot-frame,
-.level-callout .knot-frame {
-  inset: 5px 5px 5px 9px;
-  color: var(--gold);
-  opacity: 0.9;
+.prayer-card.insular.is-playing {
+  background: #e7f2ec;
+  box-shadow:
+    inset 0 0 0 1px rgba(214, 173, 82, 0.72),
+    inset 3px 0 0 var(--saffron);
+}
+
+.takeaway.insular,
+.level-callout.insular {
+  box-shadow: inset 0 0 0 1px rgba(214, 173, 82, 0.8);
 }
 
 .prayer-name {
@@ -2480,69 +2492,55 @@ tbody tr.is-playing:nth-child(even) {
   gap: 0.38em;
 }
 
-.prayer-name::before {
+.prayer-card:not(#mass-responses) .prayer-name::before {
   content: "";
   flex: 0 0 auto;
-  width: 0.68em;
-  height: 0.98em;
-  margin-top: 0.14em;
+  width: 0.72em;
+  height: 1.05em;
+  margin-top: 0.12em;
   background-color: var(--knot);
   -webkit-mask: url("../assets/ornaments/ringed-cross.svg") center / contain no-repeat;
   mask: url("../assets/ornaments/ringed-cross.svg") center / contain no-repeat;
 }
 
 .stop-panel::before,
-.dialect-panel::before,
 .duo-bookmark::before {
   content: "";
   position: absolute;
-  left: 10px;
-  right: 10px;
+  left: 0;
+  right: 0;
   top: 0;
   height: 10px;
   background-color: var(--knot);
-  -webkit-mask: url("../assets/ornaments/plait.svg") center / auto 10px repeat-x;
-  mask: url("../assets/ornaments/plait.svg") center / auto 10px repeat-x;
+  -webkit-mask: url("../assets/ornaments/plait.svg") left center / auto 10px repeat-x;
+  mask: url("../assets/ornaments/plait.svg") left center / auto 10px repeat-x;
   pointer-events: none;
-}
-
-#journey > .section-head h2::before,
-#gaa > summary h2::before {
-  content: "";
-  display: inline-block;
-  width: 1.05em;
-  height: 1.35em;
-  margin-right: 0.42em;
-  vertical-align: -0.22em;
-  background-color: var(--primary);
-  -webkit-mask: url("../assets/ornaments/harp.svg") center / contain no-repeat;
-  mask: url("../assets/ornaments/harp.svg") center / contain no-repeat;
 }
 
 .footer-mark {
   display: grid;
   justify-items: center;
-  gap: 0.35rem;
-  margin-bottom: 0.45rem;
+  gap: 0.45rem;
+  width: 100%;
+  margin-bottom: 0.35rem;
 }
 
-.footer-mark .knot-band {
-  width: min(14rem, 72%);
-  margin: 0;
+.footer-mark .knot-rule {
+  justify-self: stretch;
+  width: 100%;
+  margin: 0 0 0.15rem;
 }
 
-.footer-harp {
+img.footer-harp {
   display: block;
-  width: 1.55rem;
-  height: 2.05rem;
-  background-color: var(--knot);
-  -webkit-mask: url("../assets/ornaments/harp.svg") center / contain no-repeat;
-  mask: url("../assets/ornaments/harp.svg") center / contain no-repeat;
+  height: 32px;
+  width: auto;
+  max-width: none;
+  flex: none;
 }
 
 @media (min-width: 800px) {
-  .knot-frame { --knot-size: 16px; }
-  .brand-harp { height: 25px; }
+  .brand-harp { height: 24px; }
 }
 
 @media print {
@@ -2587,15 +2585,15 @@ tbody tr.is-playing:nth-child(even) {
   .banner-rule,
   .frieze,
   .brand-harp,
-  .knot-frame > span,
-  .knot-band,
   .footer-harp,
+  .knot-band,
+  .knot-rule::before,
+  .knot-rule::after,
   .stop-panel::before,
-  .dialect-panel::before,
   .duo-bookmark::before,
-  .prayer-name::before,
-  #journey > .section-head h2::before,
-  #gaa > summary h2::before {
+  .now-card.insular::before,
+  .prayer-card.insular::before,
+  .prayer-card:not(#mass-responses) .prayer-name::before {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
@@ -2605,20 +2603,14 @@ tbody tr.is-playing:nth-child(even) {
 
   .header-main h1 { color: #fffdf7; }
 
-  .brand-harp { color: #d6ad52 !important; background: none !important; }
   .frieze { background-color: #d6ad52 !important; }
 
-  .knot-frame { color: #0e4d3b !important; opacity: 1 !important; }
-
-  .knot-frame > span,
   .knot-band,
-  .footer-harp,
   .stop-panel::before,
-  .dialect-panel::before,
   .duo-bookmark::before,
-  .prayer-name::before,
-  #journey > .section-head h2::before,
-  #gaa > summary h2::before {
+  .now-card.insular::before,
+  .prayer-card.insular::before,
+  .prayer-card:not(#mass-responses) .prayer-name::before {
     background-color: #0e4d3b !important;
     opacity: 1 !important;
   }
