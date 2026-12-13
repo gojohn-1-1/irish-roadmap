@@ -4,7 +4,7 @@ A static study page for Connacht Irish from December 2026 through July 2027. The
 
 The address hash is the section (`#plan`, `#dialect`, and the same for the others). A link to a heading, such as `#aim`, opens the section that contains it. The last section is remembered in this browser.
 
-Ticks and study notes are stored together in this browser. Export writes both to a JSON file, and import reads that file back. The original 25 milestone identifiers are unchanged. Five Gaelic-games items are appended (`gaa1` to `gaa5`).
+Ticks, study notes, and the current Duolingo unit bookmark are stored together in this browser. Export writes all three to a JSON file, and import reads that file back. An older file without `duolingoUnit` still imports. The original 25 milestone identifiers are unchanged. Five Gaelic-games items are appended (`gaa1` to `gaa5`).
 
 Connacht clips from Abair.ie, voice ga_CO_pmc_piper, play on every core phrase, the full prayer texts, the Mass responses, and the Gaelic-games headwords. Speed is 1× or 0.8× slow, and one clip plays at a time. Core Phrases can hide the English gloss.
 
@@ -31,6 +31,10 @@ The Irish palette keeps the Joyce roles: deep green for maroon, darker green for
 A1 to C2 name the Common European Framework of Reference (Council of Europe). The one-line descriptions on the Level Estimate section paraphrase Table 1, the global scale, at [coe.int](https://www.coe.int/en/web/common-european-framework-reference-languages/table-1-cefr-3.3-common-reference-levels-global-scale). They were checked against that page in December 2026. They are not the official sentences, and they are not a rating of this plan. The “Meaning here” table is unchanged and is this plan’s own use of A1, A2, and early B1.
 
 ## Duolingo units
+
+The four 10-minute Duolingo sessions are a warm-up. They feed the Cormac lesson or the Abair listening on the same day. The Connacht phase order stays as it is. Duolingo does not set that order.
+
+Each phase card has a visible “Duolingo in this phase” note: how to use the session in the lesson, approximate topics as reference only, and one Connacht note. The collapsed drawer on the card is Aims. The Plan tab keeps a Current Duolingo unit bookmark in this browser (`duolingoUnit` on the same saved record as the ticks and notes). The bookmark has its own Clear. Export and import include the field. Clear ticks and notes leaves the bookmark in place and still writes `duolingoUnit` with the saved record.
 
 Unit names are taken from the unofficial public list [Irish from English, 66 units](https://duolingodata.com/dat/gafen66v2.html), dated July 8, 2025 and edited July 9, 2025. That page gives Section 1 (9 units), Section 2 (30 units), and Section 3 (27 units), with a name for each unit. The Duome guidebook for the same course was not publicly readable. A November 2026 summary of unit counts lists a different section structure and does not give unit names. Every citation on the page is therefore marked approximate. Duolingo’s path changes over time.
 

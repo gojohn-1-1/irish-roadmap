@@ -761,6 +761,157 @@ button[aria-pressed="true"] {
   color: var(--muted);
 }
 
+.duo-bookmark {
+  margin: 0.1rem 0 0.75rem;
+  padding: 0.65rem 0.85rem 0.7rem;
+  background: var(--cream);
+  box-shadow:
+    inset 3px 0 0 var(--saffron),
+    inset 0 0 0 1px var(--rule);
+}
+
+.duo-bookmark h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+.duo-bookmark-hint {
+  margin: 0.15rem 0 0.45rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.duo-unit-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  max-width: 100%;
+}
+
+.duo-unit-row input {
+  flex: 1 1 16rem;
+  min-width: min(100%, 12rem);
+  max-width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 0.45rem 0.7rem;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  background: #fff;
+  border: 1.5px solid var(--rule);
+  border-radius: 2px;
+}
+
+.duo-unit-row button {
+  flex: 0 0 auto;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.duo-clear[hidden] { display: none !important; }
+
+.duo-clear {
+  background: transparent;
+  border-color: transparent;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: none;
+}
+
+.duo-clear:hover,
+.duo-clear:focus-visible {
+  background: transparent;
+  color: var(--primary);
+}
+
+.duo-unit-status {
+  margin: 0.4rem 0 0;
+  min-height: 1.2em;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.duo-unit-status:empty { display: none; }
+
+.duo-phase {
+  margin: 0.1rem 0 0.15rem;
+  padding: 0.45rem 0 0.5rem 0.75rem;
+  border-top: 1px solid var(--rule);
+  box-shadow: inset 3px 0 0 var(--saffron);
+}
+
+.duo-kicker {
+  margin: 0;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.duo-phase dl {
+  display: grid;
+  gap: 0.45rem 1.25rem;
+  margin: 0.35rem 0 0;
+}
+
+.duo-phase dt {
+  margin: 0;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.duo-phase dd {
+  margin: 0.12rem 0 0;
+  font-size: 0.98rem;
+  line-height: 1.45;
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 640px) {
+  .duo-unit-row input { flex-basis: 100%; }
+}
+
+.duo-ref {
+  display: block;
+  margin: 0 0 0.2rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.phase-folds {
+  display: grid;
+}
+
+.stop-panel { container-type: inline-size; }
+
+@container (min-width: 640px) {
+  .phase-folds {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 1.25rem;
+    align-items: start;
+  }
+}
+
+@container (min-width: 720px) {
+  .duo-phase dl {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
 .tick > span { min-width: 0; }
 
 .gaa-badge {
@@ -786,6 +937,17 @@ button[aria-pressed="true"] {
 
 #phase-list .stop-panel + .stop-panel { margin-top: 0.8rem; }
 #phase-list .stop-panel { scroll-margin-top: calc(3.25rem + env(safe-area-inset-top)); }
+
+@media (min-width: 1100px) {
+  #phase-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.85rem 1rem;
+    align-items: start;
+  }
+  #phase-list .stop-panel + .stop-panel { margin-top: 0; }
+  #phase-list .stop-panel:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
 
 .stop-panel {
   background: var(--cream);
@@ -1587,6 +1749,11 @@ body::before {
 .scale .is-faded { color: var(--muted); }
 .scale-note { margin: 0.55rem 0 0; color: var(--muted); font-size: 0.95rem; }
 
+.week-note {
+  margin: 0.75rem 0 0;
+  max-width: 42rem;
+}
+
 .week-head {
   display: flex;
   align-items: baseline;
@@ -2368,5 +2535,36 @@ tbody tr.is-playing:nth-child(even) {
 
   #phrases .phrase-line.is-frame {
     padding-left: 0;
+  }
+
+  #phase-list {
+    display: block !important;
+  }
+  #phase-list .stop-panel:last-child:nth-child(odd) { grid-column: auto !important; }
+  #phase-list .stop-panel + .stop-panel { margin-top: 0.8rem !important; }
+  .phase-folds { display: block !important; }
+
+  .duo-bookmark,
+  .duo-phase {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    background: #fff !important;
+    box-shadow: none !important;
+    border: 1px solid #cfc3b0;
+    border-left: 3px solid #0e4d3b;
+  }
+
+  .duo-unit-form button,
+  .duo-bookmark button,
+  .duo-unit-status {
+    display: none !important;
+  }
+
+  .duo-bookmark input {
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding-left: 0 !important;
+    color: #241c1e !important;
   }
 }
