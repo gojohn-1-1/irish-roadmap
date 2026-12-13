@@ -91,10 +91,14 @@
             "By December 31, read simple Irish words aloud with the correct broad and slender sounds, and say and write 10 set phrases.",
             "Grammar is spelling and sound only. No tenses.",
             "Hear and then read the first line of the Ár nAthair.",
-            "Duolingo is not the sound model. Its audio is not a Connacht model. Phrase work can use Section 2, Unit 2, “Use basic phrases,” and Unit 4, “Use common phrases.” Approximate; Duolingo’s path changes over time.",
             "Check on December 27, 2026: a one-minute baseline recording and the first self-assessment.",
             "Gaelic games: learn the pitch, the side of 15, and the scoring, in English.",
           ],
+        },
+        duolingo: {
+          use: "Check each new word against the broad and slender spelling, then hear it on Abair instead of the app audio.",
+          topics: "Section 2, Unit 2, “Use basic phrases,” and Unit 4, “Use common phrases.”",
+          connacht: "Broad and slender sounds are the check. Hear them in the Connacht voice on Abair. The app audio is not the Connacht model.",
         },
         items: [
           { id: "p0a", text: "Read simple Irish words aloud with the correct broad and slender sounds by December 31, 2026." },
@@ -115,10 +119,14 @@
             "Speak and write an introduction of about eight sentences, and answer five simple questions in a slow role-play.",
             "Grammar: the copula is against tá, séimhiú basics, numbers 1 to 20, days and times.",
             "Read and say Sé do bheatha, a Mhuire.",
-            "Duolingo: Section 1, Units 1–6, including Unit 6, “Talk about where you’re from.” Approximate; Duolingo’s path changes over time. Connacht forms take precedence.",
             "Check on February 28, 2027, plus the monthly two-minute recording from January.",
             "Gaelic games: read and say the verified term list.",
           ],
+        },
+        duolingo: {
+          use: "Take 3–5 Duolingo sentences in the week and say them again aloud in the Cormac session.",
+          topics: "Section 1, Units 1–6, including Unit 6, “Talk about where you’re from.”",
+          connacht: "In Connacht, “what” is céard. Questions use cén, as in cén t\u2011ainm atá ort. Say tá mé, not the Munster táim.",
         },
         items: [
           { id: "p1a", text: "January 31, 2027 check: two-minute recording." },
@@ -140,11 +148,15 @@
             "Speak and write about the past in about eight simple sentences, and order a drink and a meal in a short role-play, spoken and written.",
             "Grammar: present and past tenses, urú basics, prepositional pronouns (agam, agat, liom, leat).",
             "Read and say the Glory Be.",
-            "Duolingo: Section 3, Unit 2, “Form the past tense,” and Unit 6, “Say what people did”; Section 1, Unit 1, “Place order at cafe,” and Unit 3, “Order food and drink”; Section 2, Unit 19, “Use prepositions.” Approximate; Duolingo’s path changes over time.",
             "Optional: an in-person beginner intensive.",
             "Check on April 25, 2027.",
             "Gaelic games: read a score and convert goals and points.",
           ],
+        },
+        duolingo: {
+          use: "Turn a present or past sentence from Duolingo into a Connacht question and answer, then into a verbal-noun line: tá mé ag…",
+          topics: "Section 3, Unit 2, “Form the past tense,” and Unit 6, “Say what people did”; Section 1, Unit 1, “Place order at cafe,” and Unit 3, “Order food and drink”; Section 2, Unit 19, “Use prepositions.”",
+          connacht: "For bí, Connacht stays analytic: an bhfuil tú?, níl mé, and bhí mé. Nílim is the Munster synthetic. A regular past line stays analytic: cheannaigh mé.",
         },
         items: [
           { id: "po", text: "Optional: decide whether to take an in-person beginner intensive week." },
@@ -167,10 +179,14 @@
             "Three role-plays of two to three minutes (pub, B&B, directions), mostly in Irish, each also written as a short paragraph. Repeat and slower-speech lines are allowed.",
             "Grammar: future tense, further prepositional pronouns, numbers with nouns and prices, the genitive through place names.",
             "Read Mass responses against an Irish missal.",
-            "Duolingo: Section 3, Unit 15, “Understand directions,” Unit 19, “Form the future tense,” and Unit 21, “Say what you will do”; Section 2, Unit 20, “Using the genitive case,” and Unit 28, “Count things.” Approximate; Duolingo’s path changes over time.",
             "Check on June 15, 2027.",
             "Gaelic games: listen to part of a match broadcast and note the score words that are understood.",
           ],
+        },
+        duolingo: {
+          use: "Pull topic words from Duolingo into the travel, Mass, and Gaelic games role-plays, and say them in Connacht.",
+          topics: "Section 3, Unit 15, “Understand directions,” Unit 19, “Form the future tense,” and Unit 21, “Say what you will do”; Section 2, Unit 20, “Using the genitive case,” and Unit 28, “Count things.”",
+          connacht: "The Connacht greeting is Cén chaoi a bhfuil tú? The standard line Conas atá tú? may stand beside it. Use the Connacht greeting in speech.",
         },
         items: [
           { id: "p3a", text: "Three role-plays of two to three minutes (pub, B&B, directions), mostly in Irish, each also written as a short paragraph (Phase 3 aim). Duolingo: Section 3, Unit 15, \"Understand directions\" (approximate; Duolingo's path changes over time)." },
@@ -195,6 +211,11 @@
             "The closing weeks do not add new material.",
             "Gaelic games: listen to one An Spota Dubh episode that discusses Gaelic games.",
           ],
+        },
+        duolingo: {
+          use: "A brief vocabulary refresh only. Keep the speech in Connacht, and add no new grammar.",
+          topics: "No new unit list. This phase reviews words already met.",
+          connacht: "Follow Connacht pace. Ordinary spoken shortenings come from Connacht voices on TG4 and Raidió na Gaeltachta, which also carry other dialects. The fuller textbook or app line is not the spoken model.",
         },
         items: [
           { id: "p4a", text: "Rehearse the request: An bhfuil cead agam beagán Gaeilge a labhairt leat?" },

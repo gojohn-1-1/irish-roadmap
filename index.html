@@ -195,6 +195,7 @@
             <li class="week-tile"><p class="week-min">15 <span class="week-unit">min</span></p><p class="week-name"><span class="swatch-dot w-review" aria-hidden="true"></span>Review</p></li>
             <li class="week-tile"><p class="week-min">10 <span class="week-unit">min</span></p><p class="week-name"><span class="swatch-dot w-pray" aria-hidden="true"></span>Prayers</p></li>
           </ul>
+          <p class="week-note">The 10-minute Duolingo sessions are a warm-up for the Cormac lesson or the Abair listening on the same day. Bring 2–3 words, sentences, or grammar questions across, and hear or say them in Connacht Irish.</p>
           <details class="fold">
             <summary><span class="sec-head"><h3>Day by Day</h3></span></summary>
             <p>About 4 hours 40 minutes.</p>
@@ -204,18 +205,18 @@
                   <tr><th>Day</th><th>Min</th><th>Work</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td>Mon</td><td>35</td><td>Duolingo 10, Cormac unit 25</td></tr>
-                  <tr><td>Tue</td><td>30</td><td>Duolingo 10, Abair listen and repeat 20</td></tr>
-                  <tr><td>Wed</td><td>35</td><td>Duolingo 10, Cormac dialogue or grammar 25</td></tr>
+                  <tr><td>Mon</td><td>35</td><td>Duolingo 10 as a warm-up, then the Cormac unit 25, using 2–3 of those words</td></tr>
+                  <tr><td>Tue</td><td>30</td><td>Duolingo 10 as a warm-up, then Abair 20 on the same words</td></tr>
+                  <tr><td>Wed</td><td>35</td><td>Duolingo 10 as a warm-up, then Cormac dialogue or grammar 25</td></tr>
                   <tr><td>Thu</td><td>30</td><td>Shadowing 15, native media 15</td></tr>
-                  <tr><td>Fri</td><td>30</td><td>Duolingo 10, Cormac review 20</td></tr>
+                  <tr><td>Fri</td><td>30</td><td>Duolingo 10 as a warm-up, then Cormac review 20</td></tr>
                   <tr><td>Sat</td><td>75</td><td>Textbook 30, Cormac role-play 45 (or a class)</td></tr>
                   <tr><td>Sun</td><td>45</td><td>Media 20, prayers 10, review or recording 15</td></tr>
                 </tbody>
               </table>
             </div>
             <p>The tiles add the minutes in the table: 280 minutes, which is 4 hours 40 minutes. Cormac is the person who checks the work. Abair.ie supplies the Connacht audio. A class adds 90 minutes. In a class week, drop the Saturday block. A missed day does not reset the plan. There are no streaks and no points.</p>
-            <p>The four 10-minute Duolingo sessions follow the Irish-from-English course in order. Names of units under the phases come from an unofficial public list dated July 8, 2025. They are approximate. Duolingo’s path changes over time. Duolingo is a standard or mixed variety, not Connacht. Connacht forms from the other resources take precedence.</p>
+            <p>The four 10-minute Duolingo sessions are a warm-up, not a separate habit. Monday, Wednesday, and Friday lead straight into the Cormac lesson. Tuesday leads into Abair listen-and-repeat. Bring 2–3 words, sentences, or grammar questions from Duolingo into that next block and hear or say them in Connacht Irish. The sessions follow the Irish-from-English course in order. Names of units under the phases come from an unofficial public list dated July 8, 2025. They are approximate. Duolingo’s path changes over time, and it does not set the order of the phases. Duolingo is a standard or mixed variety, not Connacht. Connacht forms from Cormac, Abair, and Ó Siadhail take precedence.</p>
           </details>
         </section>
 
@@ -291,7 +292,7 @@
             <li>Not confirmed: the current state of Duolingo’s audio, and the sub-dialect of the Abair voice.</li>
             <li>Duolingo unit names are from a public list of July 8, 2025. A later public count of sections differs. Treat every unit citation as approximate. Duolingo’s path changes over time.</li>
             <li>The Fuaimeanna na Gaeilge site failed to load, so it is not listed. Only one podcast, Gaeilge Weekly, was verified for general listening. An Spota Dubh is verified separately as a sports programme.</li>
-            <li>Ticks on this page last only in this browser, and only if the browser allows saving. They do not change the published page. To keep a tick with the plan, tell Cormac.</li>
+            <li>Ticks, study notes, and the Duolingo unit bookmark last only in this browser, and only if the browser allows saving. They do not change the published page. To keep a tick with the plan, tell Cormac.</li>
           </ul>
         </details>
       </div>
@@ -317,6 +318,16 @@
                 <button type="button" data-filter="gaa" aria-pressed="false">Gaelic Games (5)</button>
               </div>
             </div>
+            <form class="duo-bookmark" id="duo-unit-form" autocomplete="off">
+              <h3 id="duo-unit-title">Current Duolingo unit</h3>
+              <p class="duo-bookmark-hint" id="duo-unit-hint">A bookmark for the unit you are on. It does not change the phase order.</p>
+              <div class="duo-unit-row">
+                <input id="duo-unit-input" type="text" maxlength="120" enterkeyhint="done" placeholder="e.g. Section 1, Unit 4 — Greetings" autocomplete="off" spellcheck="false" aria-labelledby="duo-unit-title" aria-describedby="duo-unit-hint duo-unit-status">
+                <button type="submit">Save</button>
+                <button type="button" class="duo-clear" id="duo-unit-clear" hidden>Clear</button>
+              </div>
+              <p class="duo-unit-status" id="duo-unit-status" role="status"></p>
+            </form>
             <div id="phase-list"></div>
             <div class="tick-foot">
               <div class="tick-tools">
@@ -852,7 +863,7 @@
             <div class="lead">40 min</div>
             <div>
               <h3>Duolingo Irish</h3>
-              <p>Vocabulary and habit only. A fixed 10 minutes on four days. No streaks and no points. Standard or mixed Irish, not Connacht. Use it for words, not for sounds. Unit names cited on this page are from duolingodata.com, Irish from English, 66 units, listed July 8, 2025, and edited July 9, 2025. A November 2026 count of sections does not match that list, so every unit citation is marked approximate.</p>
+              <p>A 10-minute warm-up on four days, then straight into the Cormac lesson or Abair listening. Bring 2–3 words, sentences, or a grammar question from the session and say or hear them in Connacht Irish. Vocabulary and pattern practice only. No streaks and no points. The course is a standard or mixed variety, not Connacht. Connacht forms from Cormac, Abair, and Ó Siadhail take precedence over the app. Use it for words, not for sounds. Unit names cited on this page are from duolingodata.com, Irish from English, 66 units, listed July 8, 2025, and edited July 9, 2025. A November 2026 count of sections does not match that list, so every unit citation is marked approximate.</p>
             </div>
           </article>
           <article class="row">
