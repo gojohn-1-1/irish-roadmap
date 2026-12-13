@@ -65,10 +65,13 @@
 :root {
   --primary: #0e4d3b;
   --depth: #082e24;
-  --saffron: #dcb056;
+  --saffron: #d6ad52;
+  --gold: #d6ad52;
+  --gold-deep: #c89b3c;
+  --knot: #8d6728;
   --atlantic: #74c0d4;
-  --parchment: #f7f1e6;
-  --cream: #fffdf8;
+  --parchment: #f6f1e4;
+  --cream: #fffdf7;
   --muted: #6a5c54;
   --rule: #d8cbb4;
   --ink: #241c1e;
@@ -171,10 +174,20 @@ button[aria-pressed="true"]:focus-visible,
 }
 
 .banner-rule {
-  height: 1px;
-  background: var(--saffron);
+  background: var(--primary);
   border: 0;
   margin: 0;
+  box-shadow:
+    inset 0 1px 0 rgba(214, 173, 82, 0.95),
+    inset 0 -1px 0 rgba(214, 173, 82, 0.42);
+}
+
+.frieze {
+  display: block;
+  height: 11px;
+  background-color: var(--gold);
+  -webkit-mask: url("../assets/ornaments/plait.svg") center / auto 11px repeat-x;
+  mask: url("../assets/ornaments/plait.svg") center / auto 11px repeat-x;
 }
 
 .brand {
@@ -208,12 +221,24 @@ h1, h2, h3, .kpi-value, .panel-value {
 }
 
 h1 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.38rem;
   margin: 0 0 0 auto;
   font-size: clamp(1.2rem, 4.4vw, 2rem);
   line-height: 1;
   text-align: right;
   white-space: nowrap;
   color: var(--cream);
+}
+
+.brand-harp {
+  height: 1.7rem;
+  width: auto;
+  display: block;
+  flex: 0 0 auto;
+  color: var(--gold);
 }
 
 .lead {
@@ -492,7 +517,7 @@ button[aria-pressed="true"] {
 
 .swatch.gael { background: rgba(14, 77, 59, 0.55); }
 .swatch.connacht { background: rgba(14, 77, 59, 0.55); }
-.swatch.munster { background: rgba(220, 176, 86, 0.9); }
+.swatch.munster { background: rgba(214, 173, 82, 0.9); }
 .swatch.ulster { background: #74c0d4; }
 
 .dialect-region { cursor: pointer; }
@@ -503,9 +528,10 @@ button[aria-pressed="true"] {
 }
 
 .dialect-panel {
+  position: relative;
   background: var(--cream);
   box-shadow: inset 0 0 0 1px var(--rule);
-  padding: 0.85rem 1rem 0.35rem;
+  padding: 1.2rem 1rem 0.35rem;
 }
 
 .dialect-panel h3 {
@@ -762,8 +788,9 @@ button[aria-pressed="true"] {
 }
 
 .duo-bookmark {
+  position: relative;
   margin: 0.1rem 0 0.75rem;
-  padding: 0.65rem 0.85rem 0.7rem;
+  padding: 1.05rem 0.85rem 0.7rem;
   background: var(--cream);
   box-shadow:
     inset 3px 0 0 var(--saffron),
@@ -925,7 +952,7 @@ button[aria-pressed="true"] {
   line-height: 1.4;
   text-transform: uppercase;
   color: var(--depth);
-  background: rgba(220, 176, 86, 0.45);
+  background: rgba(214, 173, 82, 0.5);
   vertical-align: 0.12em;
   white-space: nowrap;
 }
@@ -950,8 +977,9 @@ button[aria-pressed="true"] {
 }
 
 .stop-panel {
+  position: relative;
   background: var(--cream);
-  padding: 0.95rem 1rem 0.4rem;
+  padding: 1.2rem 1rem 0.4rem;
   box-shadow: inset 0 0 0 1px var(--rule);
 }
 
@@ -1237,7 +1265,8 @@ ol.seq li + li { margin-top: 0.4rem; }
   }
   .brand { gap: 0.55rem; }
   .brand img { width: 7.75rem; }
-  h1 { font-size: 1.2rem; }
+  h1 { font-size: 1.15rem; gap: 0.28rem; }
+  .brand-harp { height: 1.32rem; }
   .lead { margin-top: 0.7rem; font-size: 1rem; }
   .toc {
     position: sticky;
@@ -1501,7 +1530,7 @@ body::before {
   text-transform: uppercase;
 }
 
-.tab-block { border-top: 1px solid rgba(220, 176, 86, 0.35); }
+.tab-block { border-top: 1px solid rgba(214, 173, 82, 0.4); }
 
 .tab-block:first-child { padding-top: 1.125rem; }
 
@@ -1556,9 +1585,8 @@ body::before {
 #panel-plan > #milestones { margin-top: 1.75rem; }
 
 .ref-divider {
-  margin-top: 0.35rem;
-  padding-top: 0.85rem;
-  border-top: 1px solid var(--rule);
+  margin-top: 0.15rem;
+  padding-top: 0.35rem;
 }
 
 .ref-divider .dash-label { color: var(--primary); }
@@ -2388,6 +2416,135 @@ tbody tr.is-playing:nth-child(even) {
   table.pair-table td::before { content: none; }
 }
 
+.knot-band {
+  height: 12px;
+  margin: 1.25rem 0 0.4rem;
+  background-color: var(--knot);
+  -webkit-mask: url("../assets/ornaments/plait.svg") center / auto 12px repeat-x;
+  mask: url("../assets/ornaments/plait.svg") center / auto 12px repeat-x;
+  pointer-events: none;
+}
+
+.dash > .knot-band { margin: 0.15rem 0; }
+
+.knot-band + .fold,
+.knot-band + section,
+.knot-band + details { margin-top: 0.4rem; }
+
+.knot-frame {
+  --knot-size: 14px;
+  position: absolute;
+  inset: 4px;
+  display: grid;
+  grid-template-columns: var(--knot-size) minmax(0, 1fr) var(--knot-size);
+  grid-template-rows: var(--knot-size) minmax(0, 1fr) var(--knot-size);
+  pointer-events: none;
+  color: var(--knot);
+  opacity: 0.92;
+  z-index: 1;
+}
+
+.knot-frame > span { background-color: currentColor; }
+
+.kf-tl { grid-area: 1 / 1; -webkit-mask: url("../assets/ornaments/corner-tl.svg") center / 100% 100% no-repeat; mask: url("../assets/ornaments/corner-tl.svg") center / 100% 100% no-repeat; }
+.kf-top { grid-area: 1 / 2; -webkit-mask: url("../assets/ornaments/plait.svg") left center / auto 100% repeat-x; mask: url("../assets/ornaments/plait.svg") left center / auto 100% repeat-x; }
+.kf-tr { grid-area: 1 / 3; -webkit-mask: url("../assets/ornaments/corner-tr.svg") center / 100% 100% no-repeat; mask: url("../assets/ornaments/corner-tr.svg") center / 100% 100% no-repeat; }
+.kf-left { grid-area: 2 / 1; -webkit-mask: url("../assets/ornaments/plait-v.svg") center top / 100% auto repeat-y; mask: url("../assets/ornaments/plait-v.svg") center top / 100% auto repeat-y; }
+.kf-right { grid-area: 2 / 3; -webkit-mask: url("../assets/ornaments/plait-v.svg") center top / 100% auto repeat-y; mask: url("../assets/ornaments/plait-v.svg") center top / 100% auto repeat-y; }
+.kf-bl { grid-area: 3 / 1; -webkit-mask: url("../assets/ornaments/corner-bl.svg") center / 100% 100% no-repeat; mask: url("../assets/ornaments/corner-bl.svg") center / 100% 100% no-repeat; }
+.kf-bot { grid-area: 3 / 2; -webkit-mask: url("../assets/ornaments/plait.svg") left center / auto 100% repeat-x; mask: url("../assets/ornaments/plait.svg") left center / auto 100% repeat-x; }
+.kf-br { grid-area: 3 / 3; -webkit-mask: url("../assets/ornaments/corner-br.svg") center / 100% 100% no-repeat; mask: url("../assets/ornaments/corner-br.svg") center / 100% 100% no-repeat; }
+
+.insular { position: relative; }
+
+.insular.now-card,
+.insular.prayer-card {
+  padding: 1.7rem 1.4rem 1.45rem;
+}
+
+.insular.takeaway,
+.insular.level-callout {
+  padding: 1.7rem 1.35rem 1.45rem 2rem;
+}
+
+.takeaway .knot-frame,
+.level-callout .knot-frame {
+  inset: 5px 5px 5px 9px;
+  color: var(--gold);
+  opacity: 0.9;
+}
+
+.prayer-name {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.38em;
+}
+
+.prayer-name::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 0.68em;
+  height: 0.98em;
+  margin-top: 0.14em;
+  background-color: var(--knot);
+  -webkit-mask: url("../assets/ornaments/ringed-cross.svg") center / contain no-repeat;
+  mask: url("../assets/ornaments/ringed-cross.svg") center / contain no-repeat;
+}
+
+.stop-panel::before,
+.dialect-panel::before,
+.duo-bookmark::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: 0;
+  height: 10px;
+  background-color: var(--knot);
+  -webkit-mask: url("../assets/ornaments/plait.svg") center / auto 10px repeat-x;
+  mask: url("../assets/ornaments/plait.svg") center / auto 10px repeat-x;
+  pointer-events: none;
+}
+
+#journey > .section-head h2::before,
+#gaa > summary h2::before {
+  content: "";
+  display: inline-block;
+  width: 1.05em;
+  height: 1.35em;
+  margin-right: 0.42em;
+  vertical-align: -0.22em;
+  background-color: var(--primary);
+  -webkit-mask: url("../assets/ornaments/harp.svg") center / contain no-repeat;
+  mask: url("../assets/ornaments/harp.svg") center / contain no-repeat;
+}
+
+.footer-mark {
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.45rem;
+}
+
+.footer-mark .knot-band {
+  width: min(14rem, 72%);
+  margin: 0;
+}
+
+.footer-harp {
+  display: block;
+  width: 1.55rem;
+  height: 2.05rem;
+  background-color: var(--knot);
+  -webkit-mask: url("../assets/ornaments/harp.svg") center / contain no-repeat;
+  mask: url("../assets/ornaments/harp.svg") center / contain no-repeat;
+}
+
+@media (min-width: 800px) {
+  .knot-frame { --knot-size: 16px; }
+  .brand-harp { height: 1.9rem; }
+}
+
 @media print {
   @page { margin: 14mm; }
 
@@ -2427,13 +2584,44 @@ tbody tr.is-playing:nth-child(even) {
   }
 
   .header-main,
-  .banner-rule {
+  .banner-rule,
+  .frieze,
+  .brand-harp,
+  .knot-frame > span,
+  .knot-band,
+  .footer-harp,
+  .stop-panel::before,
+  .dialect-panel::before,
+  .duo-bookmark::before,
+  .prayer-name::before,
+  #journey > .section-head h2::before,
+  #gaa > summary h2::before {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
-    box-shadow: none;
   }
 
-  .header-main h1 { color: #fffdf8; }
+  .header-main,
+  .banner-rule { box-shadow: none; }
+
+  .header-main h1 { color: #fffdf7; }
+
+  .brand-harp { color: #d6ad52 !important; background: none !important; }
+  .frieze { background-color: #d6ad52 !important; }
+
+  .knot-frame { color: #0e4d3b !important; opacity: 1 !important; }
+
+  .knot-frame > span,
+  .knot-band,
+  .footer-harp,
+  .stop-panel::before,
+  .dialect-panel::before,
+  .duo-bookmark::before,
+  .prayer-name::before,
+  #journey > .section-head h2::before,
+  #gaa > summary h2::before {
+    background-color: #0e4d3b !important;
+    opacity: 1 !important;
+  }
 
   h2,
   h3 {
