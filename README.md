@@ -30,7 +30,7 @@ The section-divider flanks are [Celtic-knot-basic.svg](https://commons.wikimedia
 
 The divider Claddagh is the [Claddagh Heart](https://infysvg.com/claddagh-heart-121017760) from InfySVG (`https://cdn.infysvg.com/designs/svg/claddagh-heart-121017760.svg`). The original path is kept, the fill is `#d6ad52`, and the file was run through SVGO. InfySVG allows personal and commercial use without attribution; the source is noted here anyway.
 
-The phase-ring wreath is a two-strand plait of 18 links bent into a circle. The band is about 13.5% of the outer radius. The ink is `#8d6728` and the gaps are the cream of the card, `#fffdf7`.
+The phase-ring wreath is 18 links of the same arc-and-diagonal weave as the AnonMoos divider plait, bent into a circle. The band is 13.5% of the outer radius. The ink is `#8d6728` and the under-gaps are the cream of the card, `#fffdf7`.
 
 The Irish palette keeps the Joyce roles: deep green for maroon, darker green for oxblood, saffron for wheat, and a light Atlantic blue for the restricted highlight. Parchment, cream, rule, and ink stay close to the Joyce values. Muted is darkened slightly so small text meets WCAG AA. Atlantic is lightened to `#74C0D4` so the takeaway label meets AA on the green panel. The highlight stays on the takeaway spine and label and on the today marker in the phase strip.
 
