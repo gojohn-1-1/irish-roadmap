@@ -26,7 +26,11 @@ Headlines and figures use Playfair Display Lining. Body, labels, and the footer 
 
 The header harp and the footer harp are the heraldic harp from [Coat of arms of Ireland](https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Ireland.svg) (Wikimedia Commons, public domain, drawing by Setanta Saki). The shield is removed. The original path data is kept and filled with `#d6ad52`. The header uses six of those string paths, thickened so they still read at 24px. The footer uses the full set.
 
-The section-divider flanks are [Celtic-knot-basic.svg](https://commons.wikimedia.org/wiki/File:Celtic-knot-basic.svg) by AnonMoos (Wikimedia Commons, public domain). The original path data is kept. The black strokes are `#8d6728` and the white strokes are the parchment ground `#f6f1e4`. The ring around the current-phase progress mark is [Sasha Kopf's Celtic knot ring](https://commons.wikimedia.org/wiki/File:Sasha_Kopf%27s_Celtic_knot_ring.svg) by Sasha Kopf, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The original path data is kept, the rainbow fills are flattened to `#8d6728`, and the strokes are the cream ground `#fffdf7`. Both files were run through SVGO.
+The section-divider flanks are [Celtic-knot-basic.svg](https://commons.wikimedia.org/wiki/File:Celtic-knot-basic.svg) by AnonMoos (Wikimedia Commons, public domain). The original path data is kept. The black strokes are `#8d6728` and the white strokes are the parchment ground `#f6f1e4`.
+
+The divider Claddagh is the [Claddagh Heart](https://infysvg.com/claddagh-heart-121017760) from InfySVG (`https://cdn.infysvg.com/designs/svg/claddagh-heart-121017760.svg`). The original path is kept, the fill is `#d6ad52`, and the file was run through SVGO. InfySVG allows personal and commercial use without attribution; the source is noted here anyway.
+
+The phase-ring wreath is 18 links of the same arc-and-diagonal weave as the AnonMoos divider plait, bent into a circle. The band is 13.5% of the outer radius. The ink is `#8d6728` and the under-gaps are the cream of the card, `#fffdf7`.
 
 The Irish palette keeps the Joyce roles: deep green for maroon, darker green for oxblood, saffron for wheat, and a light Atlantic blue for the restricted highlight. Parchment, cream, rule, and ink stay close to the Joyce values. Muted is darkened slightly so small text meets WCAG AA. Atlantic is lightened to `#74C0D4` so the takeaway label meets AA on the green panel. The highlight stays on the takeaway spine and label and on the today marker in the phase strip.
 
