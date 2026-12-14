@@ -28,7 +28,7 @@ The header harp and the footer harp are the heraldic harp from [Coat of arms of 
 
 The section-divider flanks are [Celtic-knot-basic.svg](https://commons.wikimedia.org/wiki/File:Celtic-knot-basic.svg) by AnonMoos (Wikimedia Commons, public domain). The original path data is kept. The black strokes are `#8d6728` and the white strokes are the parchment ground `#f6f1e4`.
 
-Wikimedia Commons has no acceptably licensed Claddagh vector (Category:Claddagh rings is photographs). The divider emblem is an original drawing: two hands, a heart, and a three-point crown, one fill `#d6ad52`, run through SVGO.
+The divider Claddagh is the [Claddagh Heart](https://infysvg.com/claddagh-heart-121017760) from InfySVG (`https://cdn.infysvg.com/designs/svg/claddagh-heart-121017760.svg`). The original path is kept, the fill is `#d6ad52`, and the file was run through SVGO. InfySVG allows personal and commercial use without attribution; the source is noted here anyway.
 
 The phase-ring wreath is a two-strand plait of 18 links bent into a circle. The band is about 13.5% of the outer radius. The ink is `#8d6728` and the gaps are the cream of the card, `#fffdf7`.
 
