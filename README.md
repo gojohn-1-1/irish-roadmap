@@ -22,17 +22,21 @@ Published at [https://gojohn-1-1.github.io/irish-roadmap/](https://gojohn-1-1.gi
 
 ## Brand
 
-Headlines and figures use Playfair Display Lining. Body, labels, and the footer use Montserrat. Uncial Antiqua Lining is used only for the words “The takeaway.” Joyce Symbols supplies the list tuft, the open tuft, and the KPI cross. The header brand row uses the white primary logo, the crest locked to “Joyce.” The menu bar uses the white crest with a saffron bar beside the section name. Section titles are plain Playfair labels. The monogram is not used. Licenses are in `assets/fonts/`.
+Headlines, figures, and Irish text use Playfair Display Lining. Body, labels, and the footer use Montserrat. Uncial Antiqua Lining is used for "Irish Roadmap" in the header and for the words "The takeaway." Joyce Symbols supplies the list tuft, the open tuft, and the KPI cross. Licenses are in `assets/fonts/`.
 
-The header harp and the footer harp are the heraldic harp from [Coat of arms of Ireland](https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Ireland.svg) (Wikimedia Commons, public domain, drawing by Setanta Saki). The shield is removed. The original path data is kept and filled with `#d6ad52`. The header uses six of those string paths, thickened so they still read at 24px. The footer uses the full set.
+`css/design.css` loads after `css/styles.css` and holds the current layout: the header bar, the Overview hero and phase timeline, the plan's numbered timeline, and the ornament system.
 
-The section-divider flanks are [Celtic-knot-basic.svg](https://commons.wikimedia.org/wiki/File:Celtic-knot-basic.svg) by AnonMoos (Wikimedia Commons, public domain). The original path data is kept. The black strokes are `#8d6728` and the white strokes are the parchment ground `#f6f1e4`.
+The header is one green bar. On the left are the menu button (the menu opens from the left), the harp, a rule, and the section name. On the right is the white Joyce logo, the crest locked to "Joyce," followed by "Irish Roadmap" in Uncial Antiqua at the same letter size as "Joyce." Font size equals the logo height, because both have an x-height of about 0.54 of that height. Below 760px wide only the logo shows on the right.
+
+The harp is the heraldic harp from [Coat of arms of Ireland](https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Ireland.svg) (Wikimedia Commons, public domain, drawing by Setanta Saki). The shield is removed and the original path data is filled with `#d6ad52`.
+
+The knotwork in `assets/ornaments/` (`interlace`, `triquetra`, `trefoil`, `knot-medal`, each with a saffron version where needed) is generated, not traced. Each strand is a ribbon with a hairline centre, crossings alternate over and under, and the gaps are cut out with an SVG mask so each file sits on any ground. The interlace is a three-strand plait that tiles across. The triquetra is a trefoil knot interlaced with a circle. The medal is two strands braided around a ring.
+
+Ornament rules: knotwork is bronze `#8d6728` on light grounds and saffron `#d6ad52` on green. On light grounds saffron marks progress only. Plain lines use the rule colour. A plaited band runs along the foot of the header and the top of the menu. Section breaks are band, triquetra, band, and the last break has the Claddagh in the centre. Set-apart cards (prayer cards, the takeaway, the level note) share one frame: a single rule line with a small knot at the top centre. The Overview medallion is the knotted ring holding this phase's count and a saffron progress arc.
 
 The divider Claddagh is the [Claddagh Heart](https://infysvg.com/claddagh-heart-121017760) from InfySVG (`https://cdn.infysvg.com/designs/svg/claddagh-heart-121017760.svg`). The original path is kept, the fill is `#d6ad52`, and the file was run through SVGO. InfySVG allows personal and commercial use without attribution; the source is noted here anyway.
 
-The phase-ring wreath is 18 links of the same arc-and-diagonal weave as the AnonMoos divider plait, bent into a circle. The band is 13.5% of the outer radius. The ink is `#8d6728` and the under-gaps are the cream of the card, `#fffdf7`.
-
-The Irish palette keeps the Joyce roles: deep green for maroon, darker green for oxblood, saffron for wheat, and a light Atlantic blue for the restricted highlight. Parchment, cream, rule, and ink stay close to the Joyce values. Muted is darkened slightly so small text meets WCAG AA. Atlantic is lightened to `#74C0D4` so the takeaway label meets AA on the green panel. The highlight stays on the takeaway spine and label and on the today marker in the phase strip.
+The Irish palette keeps the Joyce roles: deep green for maroon, darker green for oxblood, saffron for wheat, and a light Atlantic blue for the restricted highlight. Parchment, cream, rule, and ink stay close to the Joyce values. Muted is darkened slightly so small text meets WCAG AA. Atlantic `#74C0D4` is now kept for the today marker in the phase strip. The takeaway label is saffron, which meets AA on the green panel (4.6:1).
 
 ## CEFR
 

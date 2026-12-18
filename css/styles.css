@@ -205,9 +205,9 @@ button[aria-pressed="true"]:focus-visible,
   margin: 0;
   font-family: var(--sans);
   font-weight: 600;
-  font-size: 0.72rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-size: 0.84rem;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--saffron);
 }
 
@@ -266,9 +266,9 @@ h1 {
 
 .toc a {
   font-weight: 600;
-  font-size: 0.72rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 0.84rem;
+  letter-spacing: 0;
+  text-transform: none;
   text-decoration: none;
   color: var(--primary);
   min-height: 44px;
@@ -291,9 +291,9 @@ h1 {
   color: var(--cream);
   text-decoration: none;
   font-weight: 600;
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 0.84rem;
+  letter-spacing: 0;
+  text-transform: none;
   box-shadow: 0 8px 18px rgba(8, 46, 36, 0.18);
 }
 
@@ -349,9 +349,9 @@ p { margin: 0.75rem 0; }
 .kpi-label {
   margin: 0.35rem 0 0;
   font-weight: 600;
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 0.84rem;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--muted);
 }
 
@@ -385,9 +385,9 @@ p { margin: 0.75rem 0; }
 .panel-label {
   margin: 0;
   font-weight: 600;
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 0.84rem;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--saffron);
 }
 
@@ -573,9 +573,9 @@ button[aria-pressed="true"] {
   align-items: center;
   gap: 0.5rem;
   font-weight: 600;
-  font-size: 0.78rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.84rem;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--primary);
   list-style: none;
 }
@@ -607,10 +607,10 @@ button[aria-pressed="true"] {
 .note-label {
   display: grid;
   gap: 0.25rem;
-  font-size: 0.72rem;
+  font-size: 0.84rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--muted);
 }
 
@@ -658,10 +658,10 @@ button[aria-pressed="true"] {
 
 .note-date {
   margin: 0;
-  font-size: 0.72rem;
+  font-size: 0.84rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--muted);
 }
 
@@ -680,10 +680,10 @@ button[aria-pressed="true"] {
   border: 0;
   box-shadow: none;
   color: var(--muted);
-  font-size: 0.78rem;
+  font-size: 0.84rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   min-height: 44px;
   padding: 0.2rem 0;
 }
@@ -778,9 +778,9 @@ button[aria-pressed="true"] {
   margin: 0;
   font-family: var(--sans);
   font-weight: 600;
-  font-size: 0.78rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 0.84rem;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--muted);
 }
 
@@ -840,10 +840,10 @@ button[aria-pressed="true"] {
   background: transparent;
   border-color: transparent;
   color: var(--muted);
-  font-size: 0.78rem;
+  font-size: 0.84rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   box-shadow: none;
 }
 
@@ -874,9 +874,9 @@ button[aria-pressed="true"] {
   margin: 0;
   font-family: var(--sans);
   font-weight: 600;
-  font-size: 0.78rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.84rem;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--primary);
 }
 
@@ -890,9 +890,9 @@ button[aria-pressed="true"] {
   margin: 0;
   font-family: var(--sans);
   font-weight: 600;
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.84rem;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--muted);
 }
 
@@ -943,10 +943,10 @@ button[aria-pressed="true"] {
   padding: 0.05rem 0.32rem 0.02rem;
   font-family: var(--sans);
   font-weight: 700;
-  font-size: 0.62rem;
-  letter-spacing: 0.08em;
+  font-size: 0.84rem;
+  letter-spacing: 0;
   line-height: 1.4;
-  text-transform: uppercase;
+  text-transform: none;
   color: var(--depth);
   background: rgba(214, 173, 82, 0.5);
   vertical-align: 0.12em;
@@ -982,9 +982,9 @@ button[aria-pressed="true"] {
 .kicker-small {
   margin: 0;
   color: var(--muted);
-  font-size: 0.72rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 0.84rem;
+  letter-spacing: 0;
+  text-transform: none;
   font-weight: 600;
 }
 
@@ -1071,9 +1071,9 @@ th {
   background: var(--primary);
   color: var(--cream);
   font-weight: 600;
-  font-size: 0.78rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.84rem;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 tbody tr:nth-child(even) { background: #f3ecdf; }
@@ -1148,9 +1148,9 @@ ol.seq li + li { margin-top: 0.4rem; }
 .row .lead {
   color: var(--primary);
   font-weight: 600;
-  font-size: 0.72rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 0.84rem;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .row h3 { margin: 0; }
@@ -1217,9 +1217,9 @@ ol.seq li + li { margin-top: 0.4rem; }
 .site-footer p {
   margin: 0;
   font-weight: 600;
-  font-size: 0.72rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-size: 0.84rem;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--muted);
 }
 
@@ -1336,9 +1336,9 @@ ol.seq li + li { margin-top: 0.4rem; }
   table td::before {
     content: attr(data-label);
     font-weight: 600;
-    font-size: 0.72rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-size: 0.84rem;
+    letter-spacing: 0;
+    text-transform: none;
     color: var(--muted);
   }
 }
@@ -1444,9 +1444,9 @@ body::before {
 .current-tab {
   margin: 0;
   font-weight: 600;
-  font-size: 0.78rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-size: 0.84rem;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--cream);
   padding-bottom: 0.15rem;
   box-shadow: inset 0 -2px 0 var(--saffron);
@@ -1510,9 +1510,9 @@ body::before {
 .drawer-title {
   margin: 0;
   font-weight: 600;
-  font-size: 0.72rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-size: 0.84rem;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--saffron);
 }
 
@@ -1522,9 +1522,9 @@ body::before {
   padding: 0.35rem 0.2rem;
   font-family: var(--sans);
   font-weight: 600;
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 0.84rem;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .tab-block { border-top: 1px solid rgba(214, 173, 82, 0.4); }
@@ -1538,9 +1538,9 @@ body::before {
   text-align: left;
   font-family: var(--sans);
   font-weight: 600;
-  font-size: 0.78rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 0.84rem;
+  letter-spacing: 0;
+  text-transform: none;
   padding: 0.85rem 0.7rem;
   min-height: 48px;
 }
@@ -1626,9 +1626,9 @@ body::before {
   margin: 0;
   font-family: var(--sans);
   font-weight: 600;
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 0.84rem;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--muted);
 }
 
@@ -1671,10 +1671,10 @@ body::before {
 }
 .ring-of {
   display: block;
-  font-size: 0.72rem;
+  font-size: 0.84rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--muted);
 }
 .ring svg { width: 4.1rem; height: 4.1rem; display: block; }
@@ -1684,9 +1684,9 @@ body::before {
   margin: 0;
   font-family: var(--sans);
   font-weight: 600;
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.84rem;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--muted);
 }
 .ring circle { fill: none; stroke-width: 3; }
@@ -1719,9 +1719,9 @@ body::before {
   background: var(--cream);
   box-shadow: inset 0 0 0 1px var(--rule);
   font-weight: 600;
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.84rem;
+  letter-spacing: 0;
+  text-transform: none;
   padding: 0.4rem 0.35rem;
 }
 
@@ -1838,9 +1838,9 @@ body::before {
   margin: 0.28rem 0 0;
   font-family: var(--sans);
   font-weight: 600;
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.84rem;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--muted);
 }
 .swatch-dot {
@@ -2168,9 +2168,9 @@ button.play-btn[aria-pressed="true"] .icon-play { display: none; }
   flex: 0 0 auto;
   font-family: var(--sans);
   font-weight: 600;
-  font-size: 0.68rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 0.84rem;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--depth);
   background: var(--saffron);
   padding: 0.28rem 0.5rem;
@@ -2198,10 +2198,10 @@ button.play-btn[aria-pressed="true"] .icon-play { display: none; }
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  font-size: 0.72rem;
+  font-size: 0.84rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--muted);
   list-style: none;
 }
@@ -2259,9 +2259,9 @@ button.play-btn[aria-pressed="true"] .icon-play { display: none; }
 .ref-strip span {
   display: block;
   font-weight: 600;
-  font-size: 0.68rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 0.84rem;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--muted);
 }
 
