@@ -436,36 +436,37 @@ td[lang="ga"], i[lang="ga"], span[lang="ga"]:not(.phrase-ga) { font-size: 1.06em
   border: 1px solid var(--rule);
   border-radius: 2px;
   box-shadow: none;
-  margin-top: 1.6rem;
 }
+/* The knot sits inside the card, centred at the top, with nothing behind
+   it, so no tab sticks up past the border on any screen. The small knot
+   file has a heavier ribbon and wider gaps so it stays sharp at 24px. */
 .insular::after {
   content: "";
   position: absolute;
-  top: -15px;
+  top: 0.7rem;
   left: 50%;
-  width: 44px;
-  height: 28px;
-  margin-left: -22px;
-  background: inherit;
-  background-image: url("../assets/ornaments/trefoil.svg");
-  background-position: center;
-  background-size: 24px 24px;
-  background-repeat: no-repeat;
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  background: url("../assets/ornaments/trefoil-small.svg") center / contain no-repeat;
   pointer-events: none;
 }
 .prayer-card.insular,
 .prayer-card.insular.is-playing { box-shadow: none; }
 .prayer-card.insular.is-playing { border-color: var(--saffron); }
-.prayer-cards { gap: 1.6rem; }
+.prayer-cards { gap: 1.1rem; }
 
 .takeaway.insular {
   border: 1px solid rgba(214, 173, 82, 0.55);
   border-left-width: 1px;
 }
 .takeaway.insular::after,
-.level-callout.insular::after { background-image: url("../assets/ornaments/triquetra-saffron.svg"); }
+.level-callout.insular::after { background-image: url("../assets/ornaments/trefoil-small-saffron.svg"); }
 .level-callout.insular { border: 1px solid rgba(214, 173, 82, 0.55); }
-.insular { padding-top: 1.35rem; }
+.insular,
+.takeaway.insular,
+.prayer-card.insular,
+.level-callout.insular { padding-top: calc(0.7rem + 24px + 0.65rem); }
 .takeaway-label { color: var(--saffron); }
 
 .level-callout.insular { box-shadow: none; padding: 1.1rem 1.2rem; }
