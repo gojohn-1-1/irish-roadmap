@@ -212,6 +212,8 @@
       var n = phase.items.filter(function (item) { return isDone(item.id); }).length;
       var total = phase.items.length;
       el.textContent = n + " of " + total;
+      var pbar = document.querySelector('[data-phase-bar="' + phase.id + '"]');
+      if (pbar) pbar.style.width = (total ? (n / total) * 100 : 0) + "%";
       el.setAttribute("aria-label", n + " of " + total + " milestones in " + phaseTitle(phase));
     });
   }
@@ -278,10 +280,30 @@
     return MONTHS[start.getMonth()] + " " + start.getDate() + ", " + start.getFullYear() + " – " + MONTHS[end.getMonth()] + " " + end.getDate() + ", " + end.getFullYear();
   }
 
+  var MON_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+  function shortRange(phase) {
+    var bounds = phaseRange(phase);
+    var start = bounds.start;
+    var end = bounds.end;
+    if (!start || !end) return phase.dates;
+    var s = MON_SHORT[start.getMonth()] + " " + start.getDate();
+    if (/[A-Za-z]{3}-\d{2}/.test(phase.dates)) {
+      return s + ", " + start.getFullYear() + " to " + MONTHS[end.getMonth()] + " " + end.getFullYear();
+    }
+    if (start.getFullYear() === end.getFullYear() && start.getMonth() === end.getMonth()) {
+      return s + " to " + end.getDate() + ", " + start.getFullYear();
+    }
+    if (start.getFullYear() === end.getFullYear()) {
+      return s + " to " + MON_SHORT[end.getMonth()] + " " + end.getDate() + ", " + start.getFullYear();
+    }
+    return s + ", " + start.getFullYear() + " to " + MON_SHORT[end.getMonth()] + " " + end.getDate() + ", " + end.getFullYear();
+  }
+
   function phaseTitle(phase) {
     var match = phase.name.match(/^(\d+)\s+(.*)$/);
     if (!match) return phase.name;
-    return "Phase " + match[1] + " · " + match[2];
+    return "Phase " + match[1] + ", " + match[2];
   }
 
   function todayDate() {
@@ -346,7 +368,7 @@
     var dateEl = $("now-dates");
     if (phase) {
       if (nameEl) nameEl.textContent = phaseTitle(phase);
-      if (dateEl) dateEl.textContent = formatRange(phase);
+      if (dateEl) dateEl.textContent = shortRange(phase);
       var phaseDone = phase.items.filter(function (item) { return isDone(item.id); }).length;
       var phaseTotal = phase.items.length;
       var phaseNum = $("phase-done");
@@ -361,9 +383,23 @@
     }
     setRing("all-ring", c.done, c.total, c.done + " of " + c.total + " milestones");
 
+    document.querySelectorAll("[data-hero-phase]").forEach(function (line) {
+      var mine = phase ? String(phase.id) === line.getAttribute("data-hero-phase") : line.getAttribute("data-hero-phase") === "4";
+      line.hidden = !mine;
+    });
+    R.phases.forEach(function (p) {
+      var fill = document.querySelector('[data-phase-fill="' + p.id + '"]');
+      if (!fill) return;
+      var n = p.items.filter(function (item) { return isDone(item.id); }).length;
+      fill.style.width = (p.items.length ? (n / p.items.length) * 100 : 0) + "%";
+    });
+    var heroCount = $("hero-count");
+    if (heroCount) heroCount.textContent = c.done + " of " + c.total + " milestones";
     document.querySelectorAll("[data-phase-link]").forEach(function (link) {
       var on = phase && String(phase.id) === link.getAttribute("data-phase-link");
       link.classList.toggle("is-now", !!on);
+      var panel = $("phase-" + link.getAttribute("data-phase-link"));
+      if (panel) panel.classList.toggle("is-now", !!on);
       if (on) link.setAttribute("aria-current", "true");
       else link.removeAttribute("aria-current");
     });
@@ -380,36 +416,38 @@
 
     var slot = $("next-slot");
     if (slot) {
-      var keepFocus = document.activeElement && document.activeElement.id === "next-tick";
-      var next = null;
-      R.allItems.some(function (item) {
-        if (!isDone(item.id)) { next = item; return true; }
-        return false;
-      });
+      var focusId = document.activeElement && document.activeElement.classList && document.activeElement.classList.contains("next-input") ? "first" : null;
+      var nextItems = R.allItems.filter(function (item) { return !isDone(item.id); }).slice(0, 3);
       slot.textContent = "";
-      if (!next) {
+      if (!nextItems.length) {
         var doneNote = document.createElement("p");
         doneNote.textContent = "All " + c.total + " milestones are ticked.";
         slot.appendChild(doneNote);
       } else {
-        var label = document.createElement("label");
-        label.className = "tick next-tick";
-        var input = document.createElement("input");
-        input.type = "checkbox";
-        input.id = "next-tick";
-        input.setAttribute("data-id", next.id);
-        input.setAttribute("aria-describedby", "next-text");
-        input.addEventListener("change", function () {
-          setDone(next.id, input.checked);
-          setMessage("");
+        var ul = document.createElement("ul");
+        ul.className = "next-list";
+        nextItems.forEach(function (next, i) {
+          var li = document.createElement("li");
+          var label = document.createElement("label");
+          label.className = "tick next-tick";
+          var input = document.createElement("input");
+          input.type = "checkbox";
+          input.className = "next-input";
+          input.id = i === 0 ? "next-tick" : "next-tick-" + i;
+          input.setAttribute("data-id", next.id);
+          input.addEventListener("change", function () {
+            setDone(next.id, input.checked);
+            setMessage("");
+          });
+          var span = document.createElement("span");
+          span.textContent = next.text;
+          label.appendChild(input);
+          label.appendChild(span);
+          li.appendChild(label);
+          ul.appendChild(li);
         });
-        var span = document.createElement("span");
-        span.id = "next-text";
-        span.textContent = next.text;
-        label.appendChild(input);
-        label.appendChild(span);
-        slot.appendChild(label);
-        if (keepFocus) input.focus();
+        slot.appendChild(ul);
+        if (focusId) { var first = $("next-tick"); if (first) first.focus(); }
       }
     }
     var checkEl = $("next-check");
@@ -727,9 +765,14 @@
       var titles = document.createElement("div");
       var kicker = document.createElement("p");
       kicker.className = "kicker-small";
-      kicker.textContent = phase.dates + " · " + phase.level;
+      kicker.textContent = shortRange(phase) + ". " + phase.level;
       var title = document.createElement("h3");
-      title.textContent = phase.name;
+      var num = document.createElement("span");
+      num.className = "phase-num";
+      num.setAttribute("aria-hidden", "true");
+      num.textContent = String(phase.id);
+      art.appendChild(num);
+      title.textContent = phase.name.replace(/^\d+\s+/, "");
       titles.appendChild(kicker);
       titles.appendChild(title);
       var count = document.createElement("p");
@@ -743,15 +786,22 @@
         list.appendChild(tickItem(item, { badge: true }));
       });
       art.appendChild(head);
-      var duo = renderDuoPhase(phase);
-      if (duo) art.appendChild(duo);
+      var bar = document.createElement("div");
+      bar.className = "phase-bar";
+      bar.setAttribute("aria-hidden", "true");
+      var barFill = document.createElement("span");
+      barFill.setAttribute("data-phase-bar", String(phase.id));
+      bar.appendChild(barFill);
+      art.appendChild(bar);
+      art.appendChild(list);
       var folds = document.createElement("div");
       folds.className = "phase-folds";
+      var duo = renderDuoPhase(phase);
+      if (duo) folds.appendChild(duo);
       folds.appendChild(renderStudyNotes(phase));
       var aims = renderAims(phase);
       if (aims) folds.appendChild(aims);
       art.appendChild(folds);
-      art.appendChild(list);
       root.appendChild(art);
       if (gaaBox && gaa.length) {
         var block = document.createElement("div");
@@ -773,10 +823,11 @@
   function renderDuoPhase(phase) {
     var note = phase.duolingo;
     if (!note) return null;
-    var block = document.createElement("section");
-    block.className = "duo-phase";
-    block.setAttribute("aria-labelledby", "duo-phase-" + phase.id);
-    var heading = document.createElement("h4");
+    var block = document.createElement("details");
+    block.className = "duo-phase fold-lite";
+    var summary = document.createElement("summary");
+    block.appendChild(summary);
+    var heading = document.createElement("span");
     heading.className = "duo-kicker";
     heading.id = "duo-phase-" + phase.id;
     heading.textContent = "Duolingo in this phase";
@@ -801,7 +852,7 @@
       wrap.appendChild(dd);
       list.appendChild(wrap);
     });
-    block.appendChild(heading);
+    summary.appendChild(heading);
     block.appendChild(list);
     return block;
   }
@@ -1076,7 +1127,7 @@
   }
 
   function backgroundNodes() {
-    return [document.querySelector(".header-main"), document.querySelector(".banner-rule"), document.querySelector(".page"), document.querySelector(".to-top")];
+    return [document.querySelector(".bar-brand"), document.querySelector(".current-tab"), document.querySelector(".page"), document.querySelector(".to-top")];
   }
 
   function lockScroll() {

@@ -1,0 +1,505 @@
+/* Design preview layer. Loaded after styles.css. */
+
+:root {
+  --track: #e6dcc7;
+  --step--1: 0.85rem;
+  --step-1: 1.3125rem;   /* 21px: Irish lines */
+  --step-2: 1.65rem;     /* 26.5px */
+  --step-3: 2.0625rem;   /* 33px */
+}
+
+/* ---------- One header bar ---------- */
+.site-header.bar-header {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--primary);
+  color: var(--cream);
+  padding-top: env(safe-area-inset-top, 0px);
+  border-bottom: 0;
+}
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-height: 64px;
+}
+.bar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 44px;
+  color: var(--cream);
+  text-decoration: none;
+}
+.bar-crest { height: 38px; width: auto; display: block; }
+.bar-title {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.35rem;
+  line-height: 1;
+  letter-spacing: 0.005em;
+}
+.bar .current-tab {
+  margin: 0;
+  padding: 0 0 0 0.9rem;
+  border-left: 1px solid rgba(214, 173, 82, 0.6);
+  box-shadow: none;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: rgba(255, 253, 247, 0.86);
+  line-height: 1.6;
+}
+.bar .menu-btn {
+  margin-left: -0.5rem;
+  padding: 0 0.6rem 0 0.5rem;
+  width: auto;
+  height: 44px;
+  gap: 0.6rem;
+  padding: 0 0.35rem 0 0.6rem;
+  background: transparent;
+  border: 0;
+  color: var(--cream);
+}
+.bar .menu-btn:hover { color: var(--saffron); background: transparent; }
+.menu-word { font-family: var(--sans); font-weight: 600; font-size: 0.95rem; }
+.bar a:focus-visible,
+.bar button:focus-visible { outline: 2px solid var(--saffron); outline-offset: 3px; }
+
+@media (max-width: 640px) {
+  .bar { min-height: 56px; gap: 0.6rem; }
+  .bar-crest { height: 32px; }
+  .bar-title { display: none; }
+  .bar .current-tab { padding-left: 0.6rem; font-size: 1rem; font-family: var(--serif); font-weight: 700; color: var(--cream); }
+  .menu-word { display: none; }
+}
+
+/* ---------- Overview hero ---------- */
+.dash { gap: 0; margin-top: 0; }
+.hero { padding: clamp(2rem, 5vw, 3.5rem) 0 1.75rem; }
+.hero-phase {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.75rem;
+  margin: 0;
+  font-size: 0.98rem;
+  color: var(--muted);
+}
+.hero .now-name { margin: 0; font-family: var(--sans); font-weight: 600; font-size: inherit; color: var(--primary); }
+.hero .now-dates { margin: 0; }
+.hero-sep { width: 1px; height: 1em; background: var(--rule); }
+.hero-kicker { margin: 1.6rem 0 0.25rem; font-size: var(--step--1); color: var(--muted); }
+.hero-lines { list-style: none; margin: 0; padding: 0; }
+.hero-line[hidden] { display: none; }
+.hero-line { display: flex; align-items: center; gap: 0.9rem; padding: 0; }
+.hero-line .phrase-copy { padding-top: 0; gap: 0.45rem; }
+.hero-line .phrase-ga {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(2.1rem, 5.6vw, 3.25rem);
+  line-height: 1.08;
+  color: var(--primary);
+}
+.hero-line .phrase-gloss { font-size: 1.05rem; color: var(--muted); }
+.hero-line button.play-btn {
+  width: 60px; height: 60px; min-width: 60px; min-height: 60px; flex: 0 0 60px;
+  background: var(--primary);
+  color: var(--cream);
+  border-radius: 50%;
+}
+.hero-line button.play-btn::before { display: none; }
+.hero-line button.play-btn:hover { background: var(--depth); }
+.hero-line button.play-btn svg { width: 22px; height: 22px; }
+.hero-audio { margin: 0.9rem 0 0 calc(60px + 0.9rem); }
+.speed-switch button {
+  min-height: 44px;
+  padding: 0 0.85rem;
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  color: var(--muted);
+  box-shadow: none;
+  font-size: 0.88rem;
+}
+.speed-switch button[aria-pressed="true"] { border-color: var(--primary); color: var(--primary); font-weight: 600; }
+
+/* timeline */
+.timeline { margin-top: 2.5rem; }
+.timeline .track { display: flex; gap: 3px; min-width: 0; width: 100%; position: relative; }
+.timeline .track a {
+  position: relative;
+  flex-basis: 0;
+  flex-shrink: 1;
+  min-width: 0;
+  min-height: 44px;
+  display: block;
+  padding: 16px 0 0;
+  background: transparent;
+  box-shadow: none;
+  text-align: left;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--muted);
+  text-decoration: none;
+}
+.timeline .track a::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 6px;
+  background: var(--track);
+}
+.timeline .track a.is-now { background: transparent; color: var(--primary); box-shadow: none; }
+.timeline .track a.is-now::before { background: #cbd8cf; }
+.timeline .track a:hover { color: var(--primary); }
+.seg-fill {
+  position: absolute;
+  top: 0; left: 0;
+  height: 6px;
+  width: 0;
+  background: var(--saffron);
+  z-index: 1;
+  transition: width 200ms ease-out;
+}
+.seg-num { display: none; font-family: var(--serif); font-weight: 700; font-size: 1rem; }
+.timeline .today-pin {
+  top: -4px;
+  width: 14px;
+  height: 14px;
+  z-index: 2;
+  background: var(--atlantic);
+  box-shadow: 0 0 0 2px var(--parchment), 0 0 0 3px var(--primary);
+}
+.timeline-ends {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0.6rem 0 0;
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+.hero-count { color: var(--ink); font-weight: 600; }
+@media (max-width: 700px) {
+  .seg-name { display: none; }
+  .seg-num { display: block; }
+  .timeline .track a.is-now .seg-num::after { content: " now"; font-family: var(--sans); font-size: 0.8rem; font-weight: 600; }
+  .hero-audio { margin-left: 0; }
+}
+
+/* ---------- Up next and the week ---------- */
+.dash-pair {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.25rem;
+  padding: 2rem 0 0.5rem;
+  border-top: 1px solid var(--rule);
+}
+@media (min-width: 900px) { .dash-pair { grid-template-columns: 1fr 1fr; gap: 3rem; } }
+.dash-card, .dash .dash-card { background: transparent; box-shadow: none; padding: 0; border: 0; }
+.dash-pair h2 { margin: 0 0 0.5rem; font-size: var(--step-2); }
+.next-list { list-style: none; margin: 0; padding: 0; }
+.next-list li { border-bottom: 1px solid var(--rule); }
+.next-list .tick { padding: 0.8rem 0; }
+.next-check { margin: 0.9rem 0 0; font-size: 0.92rem; color: var(--muted); }
+
+.week-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.week-total { margin: 0; font-family: var(--serif); font-weight: 700; font-size: 1.25rem; color: var(--primary); }
+.week-bar { height: 10px; margin: 0.4rem 0 0.9rem; }
+.week-tiles { grid-template-columns: 1fr 1fr; gap: 0 1.5rem; }
+.week-tile,
+.dash .week-tile {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.4rem 0;
+  background: transparent;
+  box-shadow: none;
+  border-bottom: 1px dotted var(--rule);
+}
+.week-tile .week-name { order: 1; margin: 0; font-size: 0.92rem; }
+.week-tile .week-min { order: 2; font-family: var(--sans); font-weight: 600; font-size: 0.92rem; color: var(--ink); }
+.week-unit { font-size: 0.85rem; font-weight: 500; color: var(--muted); }
+.week-note { font-size: 0.92rem; }
+
+/* ---------- Takeaway and the reference ---------- */
+.takeaway, .takeaway.insular { box-shadow: none; margin: 2.25rem 0 0.5rem; padding: 1.25rem 1.4rem; }
+.takeaway p:last-child { font-family: var(--serif); font-size: var(--step-1); line-height: 1.35; }
+.ref-divider { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
+.dash-label { text-transform: none; letter-spacing: 0; font-size: var(--step--1); }
+
+/* ---------- Cards: one quiet edge, no double frame ---------- */
+.now-card.insular,
+.prayer-card.insular,
+.stop-panel,
+.duo-bookmark { background-image: none; }
+.prayer-card.insular { border: 1px solid var(--rule); box-shadow: none; }
+
+/* ---------- Plan: numbered vertical timeline ---------- */
+#phase-list, #phase-list[data-mile-filter] { display: block; }
+#phase-list .stop-panel + .stop-panel { margin-top: 0; }
+#phase-list .stop-panel {
+  position: relative;
+  background: transparent;
+  border: 0;
+  padding: 0 0 2.25rem 3.4rem;
+}
+#phase-list .stop-panel::before {
+  content: "";
+  position: absolute;
+  left: calc(1.2rem - 1px);
+  top: 2.6rem;
+  bottom: 0.2rem;
+  width: 2px;
+  background: var(--rule);
+}
+#phase-list .stop-panel:last-child::before { display: none; }
+.phase-num {
+  position: absolute;
+  left: 0; top: 0;
+  width: 2.4rem; height: 2.4rem;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  border: 2px solid var(--primary);
+  background: var(--parchment);
+  color: var(--primary);
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+.stop-panel.is-now .phase-num { background: var(--primary); color: var(--cream); box-shadow: 0 0 0 3px var(--parchment), 0 0 0 4px var(--atlantic); }
+.stop-panel .kicker-small { text-transform: none; letter-spacing: 0; font-size: 0.9rem; font-weight: 500; }
+.stop-panel h3 { margin: 0.15rem 0 0; font-size: var(--step-2); }
+.phase-count { font-family: var(--sans); font-weight: 600; font-size: 0.95rem; color: var(--ink); }
+.phase-bar { height: 6px; background: var(--track); margin: 0.65rem 0 0.25rem; max-width: 30rem; }
+.phase-bar span { display: block; height: 100%; width: 0; background: var(--saffron); transition: width 200ms ease-out; }
+.stop-panel .ticks { margin-top: 0.25rem; }
+.stop-panel .ticks .tick { border-bottom: 1px solid var(--rule); }
+.phase-folds { margin-top: 0.75rem; display: grid; gap: 0.25rem; }
+.duo-phase.fold-lite {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-top: 1px solid var(--rule);
+  box-shadow: none;
+}
+.duo-phase.fold-lite > summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  color: var(--primary);
+}
+.duo-phase .duo-kicker { text-transform: none; letter-spacing: 0; font-size: 0.95rem; font-weight: 600; }
+.duo-phase dl { padding: 0 0 0.75rem 0.75rem; border-left: 3px solid var(--saffron); }
+.duo-phase dt { text-transform: none; letter-spacing: 0; font-size: 0.88rem; }
+.phase-switch button {
+  min-height: 44px;
+  padding: 0 0.9rem;
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  color: var(--primary);
+  box-shadow: none;
+}
+.phase-switch button:hover { border-color: var(--primary); background: transparent; }
+.pick-num { font-family: var(--serif); font-weight: 700; margin-right: 0.2rem; }
+
+/* ---------- Irish leads ---------- */
+[lang="ga"] { font-family: var(--serif); }
+td[lang="ga"], i[lang="ga"], span[lang="ga"]:not(.phrase-ga) { font-size: 1.06em; }
+#phrase-list { list-style: none; padding-left: 0; }
+#phrase-list > li::marker { content: none; }
+#phrase-list .phrase-en { margin-top: 1.6rem; font-size: var(--step--1); color: var(--muted); }
+#phrase-list > li:first-child .phrase-en { margin-top: 0.5rem; }
+.phrase-ga { font-size: var(--step-1); line-height: 1.3; color: var(--ink); }
+.phrase-gloss { font-size: 0.9rem; }
+@media (min-width: 720px) {
+  #phrases .phrase-copy {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+  #phrases .phrase-gloss { flex: 0 0 38%; text-align: right; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seg-fill, .phase-bar span { transition: none; }
+}
+
+/* ================================================================
+   Round 2: Irish ornament system
+   Knotwork is bronze on light grounds and saffron on green grounds.
+   Saffron on light grounds means progress only. Plain lines use --rule.
+   Every knot file has see-through gaps, so it sits on any ground.
+   ================================================================ */
+
+/* Header: menu on the left, the side the drawer opens from, and a
+   plaited band along the foot of the bar. */
+.bar .bar-brand { margin-left: auto; }
+.bar-header::after,
+.drawer-top::after {
+  content: "";
+  display: block;
+  height: 12px;
+  background: url("../assets/ornaments/interlace-saffron.svg") 0 50% / auto 12px repeat-x;
+  border-bottom: 1px solid rgba(214, 173, 82, 0.55);
+}
+.drawer-top { position: relative; padding-bottom: 1.1rem; }
+.drawer-top::after {
+  position: absolute;
+  left: -1.15rem; right: -1.15rem; bottom: 0;
+}
+
+/* Section dividers: band, triquetra, band. */
+.knot-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: min(30rem, 100%);
+  margin: 2.5rem auto 1rem;
+}
+.div-band {
+  flex: 1 1 auto;
+  height: 14px;
+  background: url("../assets/ornaments/interlace.svg") 0 50% / auto 14px repeat-x;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 45%);
+  mask-image: linear-gradient(to right, transparent, #000 45%);
+}
+.div-band.flip {
+  background-position: 100% 50%;
+  -webkit-mask-image: linear-gradient(to left, transparent, #000 45%);
+  mask-image: linear-gradient(to left, transparent, #000 45%);
+}
+.knot-divider .div-triq { height: 2.5rem; width: auto; }
+.knot-divider .div-claddagh { height: 2.1rem; width: auto; }
+.knot-divider.final { margin: 3.5rem auto 1rem; }
+
+/* Hero: the phase medallion, a knotted ring with this phase's count. */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: clamp(1.25rem, 4vw, 3rem);
+}
+.hero > * { grid-column: 1; }
+.hero > .timeline,
+.hero > #progress { grid-column: 1 / -1; }
+.hero-medal {
+  grid-column: 2;
+  grid-row: 1 / span 4;
+  align-self: center;
+  position: relative;
+  width: clamp(8.5rem, 16vw, 11rem);
+  aspect-ratio: 1;
+}
+.medal-knot { position: absolute; inset: 0; width: 100%; height: 100%; }
+.medal-arc {
+  position: absolute;
+  inset: 14%;
+  width: 72%;
+  height: 72%;
+  fill: none;
+  stroke-width: 2.2;
+}
+.medal-arc .ring-track { stroke: var(--track); }
+.medal-arc .ring-arc { stroke: var(--saffron); stroke-linecap: round; transition: stroke-dashoffset 0.4s ease; }
+.medal-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  line-height: 1;
+}
+.medal-num { font-family: var(--serif); font-weight: 700; font-size: clamp(1.9rem, 3.6vw, 2.5rem); color: var(--primary); }
+.medal-of { margin-top: 0.2rem; font-size: 0.84rem; color: var(--muted); }
+@media (max-width: 640px) {
+  .hero-medal { grid-row: 1 / span 2; width: 5.75rem; align-self: start; }
+  .hero > .hero-lines,
+  .hero > .hero-audio { grid-column: 1 / -1; }
+  .medal-num { font-size: 1.35rem; }
+  .medal-of { font-size: 0.75rem; }
+}
+
+/* One insular frame for every set-apart card: a single rule line and a
+   triquetra clasp at the top centre. */
+.insular {
+  position: relative;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  box-shadow: none;
+  margin-top: 1.6rem;
+}
+.insular::after {
+  content: "";
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  width: 44px;
+  height: 28px;
+  margin-left: -22px;
+  background: inherit;
+  background-image: url("../assets/ornaments/trefoil.svg");
+  background-position: center;
+  background-size: 24px 24px;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+.prayer-card.insular,
+.prayer-card.insular.is-playing { box-shadow: none; }
+.prayer-card.insular.is-playing { border-color: var(--saffron); }
+.prayer-cards { gap: 1.6rem; }
+
+.takeaway.insular {
+  border: 1px solid rgba(214, 173, 82, 0.55);
+  border-left-width: 1px;
+}
+.takeaway.insular::after,
+.level-callout.insular::after { background-image: url("../assets/ornaments/triquetra-saffron.svg"); }
+.level-callout.insular { border: 1px solid rgba(214, 173, 82, 0.55); }
+.insular { padding-top: 1.35rem; }
+.takeaway-label { color: var(--saffron); }
+
+.level-callout.insular { box-shadow: none; padding: 1.1rem 1.2rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .medal-arc .ring-arc { transition: none; }
+}
+
+/* Header, round 3: harp, rule and section on the left; on the right the
+   Joyce logo, then "Irish Roadmap" in the same uncial at the same size as
+   the "Joyce" lettering, so it reads Joyce Irish Roadmap.
+   Uncial Antiqua's x-height is 0.54em and the wordmark's x-height is 0.54
+   of the logo's height, so font-size equals the logo height. The logo's
+   letters sit on a line 0.71 of the way down, so the logo drops by 0.29 of
+   its height to share the text's baseline. */
+.bar-harp { display: block; height: 34px; width: auto; flex: 0 0 auto; }
+.bar-brand { --brand-h: 34px; align-items: baseline; gap: 0.3em; font-size: var(--brand-h); }
+.bar-logo { display: block; height: var(--brand-h); width: auto; position: relative; top: calc(var(--brand-h) * 0.29); }
+.bar-title { font-family: var(--uncial); font-weight: 400; font-size: var(--brand-h); line-height: 1; letter-spacing: 0; white-space: nowrap; }
+@media (max-width: 900px) { .bar-brand { --brand-h: 28px; } }
+@media (max-width: 760px) { .bar-title { display: none; } }
+@media (max-width: 640px) {
+  .bar-harp { height: 28px; }
+  .bar-brand { --brand-h: 26px; }
+  .bar { gap: 0.6rem; }
+}
+
+/* "Irish Roadmap" and the "Joyce" wordmark are the same typeface at the
+   same size and stroke width (measured). Live light-on-green text is drawn
+   heavier than the wordmark image on many screens, so draw it with plain
+   grayscale smoothing and take a hair off each stroke. */
+.bar-title {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-stroke: 0.012em var(--primary);
+  paint-order: normal;
+}
