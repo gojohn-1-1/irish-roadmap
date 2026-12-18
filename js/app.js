@@ -1288,11 +1288,13 @@
     bindSwipe();
   }
 
-  /* Swipe the menu in from the left, and back out. The panel follows the
-     finger. A touch must start in the left part of the screen and move
-     mostly sideways; anything that scrolls sideways is left alone. If the
-     phone's own back gesture takes the touch, the page gets a cancel and
-     the menu simply stays shut. */
+  /* Swipe right anywhere on the page to pull the menu in, and swipe left
+     on it to put it away. The panel follows the finger. A swipe can start
+     anywhere, not only at the edge, because Safari keeps the edge for its
+     own back gesture and a page can't take it over. The touch must move
+     mostly sideways; inputs and anything that scrolls sideways keep their
+     own swipe. If the phone's back gesture takes the touch, the page gets
+     a cancel and the menu simply stays shut. */
   function bindSwipe() {
     var drawer = $("site-menu");
     var panel = document.querySelector(".drawer-panel");
@@ -1332,7 +1334,7 @@
       if (e.touches.length !== 1 || blocked(e.target)) return;
       var t = e.touches[0];
       if (!menuOpen) {
-        if (t.clientX > window.innerWidth * 0.45 || scrollsSideways(e.target)) return;
+        if (scrollsSideways(e.target)) return;
       } else if (!drawer.contains(e.target)) {
         return;
       }
