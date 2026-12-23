@@ -1689,6 +1689,20 @@
     }
   }
 
+  function syncAppHeight() {
+    var vv = window.visualViewport;
+    var height = vv && vv.height ? vv.height : window.innerHeight;
+    if (!height) return;
+    document.documentElement.style.setProperty("--app-height", height + "px");
+  }
+
+  syncAppHeight();
+  window.addEventListener("resize", syncAppHeight);
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", syncAppHeight);
+    window.visualViewport.addEventListener("scroll", syncAppHeight);
+  }
+
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);
   } else {

@@ -18,6 +18,8 @@
   color: var(--cream);
   padding-top: env(safe-area-inset-top, 0px);
   border-bottom: 0;
+  /* Paint the green bar into the top bounce without using 100lvh. */
+  box-shadow: 0 -100dvh 0 0 var(--primary);
 }
 .bar {
   display: flex;

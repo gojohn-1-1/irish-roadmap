@@ -63,6 +63,7 @@
 }
 
 :root {
+  --app-height: 100dvh;
   --primary: #0e4d3b;
   --depth: #082e24;
   --saffron: #d6ad52;
@@ -89,20 +90,23 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--primary);
+  /* Parchment matches the page canvas so Safari's bottom bar has no gray strip. */
+  background-color: var(--parchment);
+  min-height: 100dvh;
+  min-height: var(--app-height, 100dvh);
 }
 
 body {
   margin: 0;
-  /* Forest green is what iOS samples for the status bar and the top bounce.
-     The content slab below paints the warm cream, including the bottom bounce. */
-  background-color: var(--primary);
+  background-color: var(--parchment);
   color: var(--ink);
   font-family: var(--sans);
   font-size: 1.0625rem;
   font-weight: 400;
   line-height: 1.6;
   font-variant-numeric: lining-nums;
+  min-height: 100dvh;
+  min-height: var(--app-height, 100dvh);
   padding-left: env(safe-area-inset-left);
   padding-right: env(safe-area-inset-right);
 }
@@ -155,6 +159,7 @@ button[aria-pressed="true"]:focus-visible,
   background-color: var(--parchment);
   min-height: 100vh;
   min-height: 100dvh;
+  min-height: var(--app-height, 100dvh);
 }
 
 .wrap.page > main {
@@ -2559,6 +2564,7 @@ img.footer-harp {
     color: #241c1e;
     font-size: 11pt;
     line-height: 1.45;
+    min-height: 0;
   }
 
   body::before,
@@ -2601,7 +2607,13 @@ img.footer-harp {
   }
 
   .header-main,
-  .banner-rule { box-shadow: none; }
+  .banner-rule,
+  .site-header.bar-header { box-shadow: none; }
+
+  .site-header.bar-header {
+    position: static;
+    padding-top: 0;
+  }
 
   .header-main h1 { color: #fffdf7; }
 
